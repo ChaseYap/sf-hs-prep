@@ -1,0 +1,3573 @@
+[
+  {
+    "id": "hspt-syn-abate",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as ABATE?",
+    "options": [
+      "Subside",
+      "Intensify",
+      "Fabricate",
+      "Provoke"
+    ],
+    "correctIndex": 0,
+    "explanation": "To abate means to become less intense or widespread (to subside).",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-candid",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as CANDID?",
+    "options": [
+      "Frank",
+      "Deceptive",
+      "Timid",
+      "Ornate"
+    ],
+    "correctIndex": 0,
+    "explanation": "Candid means truthful, straightforward, and frank.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-diligent",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as DILIGENT?",
+    "options": [
+      "Industrious",
+      "Negligent",
+      "Erratic",
+      "Apathetic"
+    ],
+    "correctIndex": 0,
+    "explanation": "Diligent describes steady, earnest, and industrious effort.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-ephemeral",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as EPHEMERAL?",
+    "options": [
+      "Fleeting",
+      "Permanent",
+      "Ancient",
+      "Massive"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ephemeral means lasting for a very short time—fleeting.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-frugal",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as FRUGAL?",
+    "options": [
+      "Thrifty",
+      "Extravagant",
+      "Reckless",
+      "Generous"
+    ],
+    "correctIndex": 0,
+    "explanation": "Frugal means economical and thrifty with money or resources.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-gregarious",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as GREGARIOUS?",
+    "options": [
+      "Sociable",
+      "Reclusive",
+      "Hostile",
+      "Somber"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gregarious people are fond of company and naturally sociable.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-haughty",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as HAUGHTY?",
+    "options": [
+      "Arrogant",
+      "Humble",
+      "Anxious",
+      "Courteous"
+    ],
+    "correctIndex": 0,
+    "explanation": "Haughty means arrogantly superior and disdainful.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-impartial",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as IMPARTIAL?",
+    "options": [
+      "Unbiased",
+      "Prejudiced",
+      "Stubborn",
+      "Fragile"
+    ],
+    "correctIndex": 0,
+    "explanation": "Impartial means treating all rivals or disputants equally; unbiased.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-jovial",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as JOVIAL?",
+    "options": [
+      "Cheerful",
+      "Melancholy",
+      "Bitter",
+      "Sluggish"
+    ],
+    "correctIndex": 0,
+    "explanation": "Jovial means cheerful and friendly.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-lucid",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as LUCID?",
+    "options": [
+      "Clear",
+      "Murky",
+      "Complex",
+      "Silent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lucid means expressed clearly and easy to understand.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-meticulous",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as METICULOUS?",
+    "options": [
+      "Precise",
+      "Careless",
+      "Hasty",
+      "Vague"
+    ],
+    "correctIndex": 0,
+    "explanation": "Meticulous means showing great attention to detail; very careful and precise.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-novice",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as NOVICE?",
+    "options": [
+      "Beginner",
+      "Veteran",
+      "Mentor",
+      "Skeptic"
+    ],
+    "correctIndex": 0,
+    "explanation": "A novice is a person new to or inexperienced in a field—a beginner.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-obstinate",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as OBSTINATE?",
+    "options": [
+      "Stubborn",
+      "Compliant",
+      "Flexible",
+      "Hesitant"
+    ],
+    "correctIndex": 0,
+    "explanation": "Obstinate means stubbornly refusing to change one's opinion or course of action.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-prudent",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as PRUDENT?",
+    "options": [
+      "Cautious",
+      "Impulsive",
+      "Foolish",
+      "Boastful"
+    ],
+    "correctIndex": 0,
+    "explanation": "Prudent means acting with or showing care and thought for the future.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-resilient",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as RESILIENT?",
+    "options": [
+      "Adaptable",
+      "Brittle",
+      "Fragile",
+      "Stagnant"
+    ],
+    "correctIndex": 0,
+    "explanation": "Resilient means able to withstand or recover quickly from difficult conditions.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-scrutinize",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as SCRUTINIZE?",
+    "options": [
+      "Examine",
+      "Overlook",
+      "Dismiss",
+      "Conceal"
+    ],
+    "correctIndex": 0,
+    "explanation": "To scrutinize is to examine or inspect closely and thoroughly.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-tenacious",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as TENACIOUS?",
+    "options": [
+      "Persistent",
+      "Yielding",
+      "Indifferent",
+      "Fickle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tenacious means tending to keep a firm hold of something; persistent.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-venerate",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as VENERATE?",
+    "options": [
+      "Revere",
+      "Despise",
+      "Mock",
+      "Abandon"
+    ],
+    "correctIndex": 0,
+    "explanation": "To venerate is to regard with great respect or revere.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-wary",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as WARY?",
+    "options": [
+      "Watchful",
+      "Gullible",
+      "Reckless",
+      "Oblivious"
+    ],
+    "correctIndex": 0,
+    "explanation": "Wary means feeling or showing caution about possible dangers; watchful.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-zealous",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as ZEALOUS?",
+    "options": [
+      "Enthusiastic",
+      "Apathetic",
+      "Reluctant",
+      "Cynical"
+    ],
+    "correctIndex": 0,
+    "explanation": "Zealous means having or showing great energy or enthusiasm in pursuit of a cause.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-alleviate",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as ALLEVIATE?",
+    "options": [
+      "Relieve",
+      "Aggravate",
+      "Complicate",
+      "Endure"
+    ],
+    "correctIndex": 0,
+    "explanation": "To alleviate is to make suffering, deficiency, or a problem less severe (relieve).",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-benevolent",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as BENEVOLENT?",
+    "options": [
+      "Kindhearted",
+      "Malicious",
+      "Selfish",
+      "Stern"
+    ],
+    "correctIndex": 0,
+    "explanation": "Benevolent means well-meaning and kindly.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-concise",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as CONCISE?",
+    "options": [
+      "Brief",
+      "Wordy",
+      "Rambling",
+      "Obscure"
+    ],
+    "correctIndex": 0,
+    "explanation": "Concise means giving a lot of information clearly and in a few words; brief.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-dubious",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as DUBIOUS?",
+    "options": [
+      "Doubtful",
+      "Certain",
+      "Eager",
+      "Transparent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dubious means hesitating or doubting; not to be relied upon.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-eloquent",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as ELOQUENT?",
+    "options": [
+      "Articulate",
+      "Mumbling",
+      "Awkward",
+      "Silent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Eloquent means fluent, persuasive, and articulate in speaking or writing.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-fortify",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as FORTIFY?",
+    "options": [
+      "Strengthen",
+      "Weaken",
+      "Surrender",
+      "Dismantle"
+    ],
+    "correctIndex": 0,
+    "explanation": "To fortify means to strengthen or invigorate mentally or physically.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-inevitable",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as INEVITABLE?",
+    "options": [
+      "Unavoidable",
+      "Preventable",
+      "Unlikely",
+      "Optional"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inevitable means certain to happen; unavoidable.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-placid",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as PLACID?",
+    "options": [
+      "Calm",
+      "Turbulent",
+      "Frantic",
+      "Noisy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Placid means not easily upset or excited; calm and peaceful.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-superficial",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as SUPERFICIAL?",
+    "options": [
+      "Shallow",
+      "Thorough",
+      "Profound",
+      "Essential"
+    ],
+    "correctIndex": 0,
+    "explanation": "Superficial means existing or occurring at or on the surface; shallow.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-tangible",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as TANGIBLE?",
+    "options": [
+      "Concrete",
+      "Abstract",
+      "Imaginary",
+      "Invisible"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tangible means perceptible by touch; clear and definite; concrete.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-abundant",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of ABUNDANT?",
+    "options": [
+      "Scarce",
+      "Plentiful",
+      "Ample",
+      "Overflowing"
+    ],
+    "correctIndex": 0,
+    "explanation": "Abundant means existing in large quantities; its opposite is scarce.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-adverse",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of ADVERSE?",
+    "options": [
+      "Favorable",
+      "Harmful",
+      "Hostile",
+      "Contrary"
+    ],
+    "correctIndex": 0,
+    "explanation": "Adverse means preventing success or development (unfavorable); the opposite is favorable.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-conceal",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of CONCEAL?",
+    "options": [
+      "Reveal",
+      "Disguise",
+      "Shelter",
+      "Withhold"
+    ],
+    "correctIndex": 0,
+    "explanation": "To conceal is to hide; the opposite is to reveal.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-dormant",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of DORMANT?",
+    "options": [
+      "Active",
+      "Slumbering",
+      "Latent",
+      "Still"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dormant means temporarily inactive or asleep; the opposite is active.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-expand",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of EXPAND?",
+    "options": [
+      "Contract",
+      "Swell",
+      "Broaden",
+      "Multiply"
+    ],
+    "correctIndex": 0,
+    "explanation": "To expand is to become larger; to contract is to shrink or become smaller.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-feeble",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of FEEBLE?",
+    "options": [
+      "Robust",
+      "Frail",
+      "Delicate",
+      "Faint"
+    ],
+    "correctIndex": 0,
+    "explanation": "Feeble means lacking physical strength; robust means strong and healthy.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-hostile",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of HOSTILE?",
+    "options": [
+      "Amicable",
+      "Antagonistic",
+      "Bitter",
+      "Fierce"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hostile means unfriendly or antagonistic; amicable means friendly and peaceful.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-innocuous",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of INNOCUOUS?",
+    "options": [
+      "Harmful",
+      "Harmless",
+      "Mild",
+      "Safe"
+    ],
+    "correctIndex": 0,
+    "explanation": "Innocuous means not harmful or offensive; its direct antonym is harmful.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-lenient",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of LENIENT?",
+    "options": [
+      "Strict",
+      "Merciful",
+      "Tolerant",
+      "Gentle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lenient means permissive or merciful; its opposite is strict.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-mundane",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of MUNDANE?",
+    "options": [
+      "Extraordinary",
+      "Ordinary",
+      "Routine",
+      "Dull"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mundane means lacking interest or excitement; extraordinary is its opposite.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-obscure",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of OBSCURE?",
+    "options": [
+      "Famous",
+      "Unclear",
+      "Hidden",
+      "Vague"
+    ],
+    "correctIndex": 0,
+    "explanation": "Obscure means not discovered or known about; famous is its opposite.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-prosper",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of PROSPER?",
+    "options": [
+      "Decline",
+      "Thrive",
+      "Flourish",
+      "Succeed"
+    ],
+    "correctIndex": 0,
+    "explanation": "To prosper is to succeed and thrive; to decline is to diminish or fail.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-rigid",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of RIGID?",
+    "options": [
+      "Flexible",
+      "Stiff",
+      "Unbending",
+      "Firm"
+    ],
+    "correctIndex": 0,
+    "explanation": "Rigid means unable to bend or be forced out of shape; flexible is its opposite.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-sparse",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of SPARSE?",
+    "options": [
+      "Dense",
+      "Meager",
+      "Thin",
+      "Scattered"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sparse means thinly dispersed; dense means closely compacted.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-tranquil",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of TRANQUIL?",
+    "options": [
+      "Chaotic",
+      "Serene",
+      "Peaceful",
+      "Quiet"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tranquil means free from disturbance; chaotic means in complete disorder.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-unanimous",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of UNANIMOUS?",
+    "options": [
+      "Divided",
+      "United",
+      "Agreed",
+      "Harmonious"
+    ],
+    "correctIndex": 0,
+    "explanation": "Unanimous means fully in agreement; divided is the opposite.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-volatile",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of VOLATILE?",
+    "options": [
+      "Stable",
+      "Explosive",
+      "Unpredictable",
+      "Fickle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Volatile means liable to change rapidly and unpredictably; stable is the opposite.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-wither",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of WITHER?",
+    "options": [
+      "Flourish",
+      "Shrivel",
+      "Fade",
+      "Wilt"
+    ],
+    "correctIndex": 0,
+    "explanation": "To wither is to dry up and shrivel; to flourish is to grow vigorously.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-ascend",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of ASCEND?",
+    "options": [
+      "Descend",
+      "Climb",
+      "Soar",
+      "Elevate"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ascend means to go up; descend means to go down.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-opaque",
+    "section": "Verbal Skills",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of OPAQUE?",
+    "options": [
+      "Transparent",
+      "Cloudy",
+      "Murky",
+      "Foggy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Opaque means not able to be seen through; transparent allows light to pass clearly.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-01",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "ARCHITECT is to BLUEPRINT as COMPOSER is to",
+    "options": [
+      "Score",
+      "Symphony",
+      "Conductor",
+      "Instrument"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: An architect creates a blueprint as the written plan; a composer creates a musical score.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-02",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "THERMOMETER is to TEMPERATURE as BAROMETER is to",
+    "options": [
+      "Atmospheric pressure",
+      "Wind speed",
+      "Humidity",
+      "Altitude"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A thermometer measures temperature; a barometer measures atmospheric pressure.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-03",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "DROUGHT is to RAIN as FAMINE is to",
+    "options": [
+      "Food",
+      "Harvest",
+      "Agriculture",
+      "Thirst"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A drought is an acute shortage of rain; a famine is an acute shortage of food.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-04",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "CHAPTER is to NOVEL as STANZA is to",
+    "options": [
+      "Poem",
+      "Library",
+      "Author",
+      "Paragraph"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A chapter is a structural division of a novel; a stanza is a structural division of a poem.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-05",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "SCALPEL is to SURGEON as CHISEL is to",
+    "options": [
+      "Sculptor",
+      "Painter",
+      "Plumber",
+      "Architect"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A scalpel is a precision cutting tool used by a surgeon; a chisel is used by a sculptor.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-06",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "ARID is to PARCHED as DAMP is to",
+    "options": [
+      "Soaked",
+      "Dry",
+      "Breezy",
+      "Dusty"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge (Degree): Parched is an extreme degree of arid (dry); soaked is an extreme degree of damp.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-07",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "BOTANIST is to PLANTS as ORNITHOLOGIST is to",
+    "options": [
+      "Birds",
+      "Insects",
+      "Fossils",
+      "Rocks"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A botanist studies plants; an ornithologist studies birds.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-08",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "PROLOGUE is to BOOK as OVERTURE is to",
+    "options": [
+      "Opera",
+      "Epilogue",
+      "Chapter",
+      "Encore"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A prologue introduces a book; an overture is the orchestral introduction to an opera.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-09",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "FRICTION is to HEAT as SPARK is to",
+    "options": [
+      "Fire",
+      "Smoke",
+      "Water",
+      "Ash"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge (Cause & Effect): Friction produces heat; a spark ignites fire.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-10",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "GALLON is to QUART as YEAR is to",
+    "options": [
+      "Season",
+      "Decade",
+      "Century",
+      "Calendar"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge (4-to-1 Ratio): There are 4 quarts in a gallon, and 4 seasons in a year.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-11",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "ANESTHETIC is to PAIN as ANTIDOTE is to",
+    "options": [
+      "Poison",
+      "Illness",
+      "Surgery",
+      "Symptom"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: An anesthetic counteracts pain; an antidote counteracts poison.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-12",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "SHEPHERD is to FLOCK as CAPTAIN is to",
+    "options": [
+      "Crew",
+      "Ship",
+      "Ocean",
+      "Anchor"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A shepherd leads and cares for a flock; a captain leads a crew.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-13",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "TIMID is to BOLD as FRUGAL is to",
+    "options": [
+      "Extravagant",
+      "Thrifty",
+      "Cautious",
+      "Wealthy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge (Antonyms): Timid is the opposite of bold; frugal is the opposite of extravagant.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-14",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "GILLS are to FISH as LUNGS are to",
+    "options": [
+      "Mammal",
+      "Water",
+      "Fins",
+      "Scales"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: Gills are the breathing organ of a fish; lungs are the breathing organ of a mammal.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-15",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "CONSTELLATION is to STAR as ARCHIPELAGO is to",
+    "options": [
+      "Island",
+      "Ocean",
+      "Peninsula",
+      "Continent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A constellation is a group of stars; an archipelago is a group of islands.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-16",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "PLAGIARISM is to IDEAS as COUNTERFEITING is to",
+    "options": [
+      "Currency",
+      "Art",
+      "Signatures",
+      "Laws"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: Plagiarism is dishonestly copying someone's ideas; counterfeiting is illegally copying currency.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-17",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "OASIS is to DESERT as ISLAND is to",
+    "options": [
+      "Ocean",
+      "Beach",
+      "Palm tree",
+      "Continent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: An oasis is a fertile spot surrounded by desert; an island is land surrounded by ocean.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-18",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "APPRENTICE is to MASTER as STUDENT is to",
+    "options": [
+      "Teacher",
+      "Classroom",
+      "Textbook",
+      "Diploma"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: An apprentice learns from a master; a student learns from a teacher.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-19",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "CONCAVE is to INWARD as CONVEX is to",
+    "options": [
+      "Outward",
+      "Hollow",
+      "Flat",
+      "Circular"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A concave surface curves inward; a convex surface curves outward.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ana-20",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "CHRONOMETER is to TIME as ODOMETER is to",
+    "options": [
+      "Distance",
+      "Speed",
+      "Fuel",
+      "Direction"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bridge: A chronometer measures time; an odometer measures distance traveled.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-cls-01",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word does NOT belong with the others?",
+    "options": [
+      "Architect",
+      "Surgeon",
+      "Dentist",
+      "Pediatrician"
+    ],
+    "correctIndex": 0,
+    "explanation": "Surgeons, dentists and pediatricians all care for patients' health; an architect designs buildings.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-cls-02",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word does NOT belong with the others?",
+    "options": [
+      "Calmly",
+      "Gentle",
+      "Honest",
+      "Polite"
+    ],
+    "correctIndex": 0,
+    "explanation": "Gentle, honest, and polite are adjectives describing character; 'calmly' is the only adverb.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-cls-03",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word does NOT belong with the others?",
+    "options": [
+      "Bravely",
+      "Courage",
+      "Wisdom",
+      "Honesty"
+    ],
+    "correctIndex": 0,
+    "explanation": "Courage, wisdom, and honesty are abstract nouns naming virtues; 'bravely' is an adverb.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-cls-04",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word does NOT belong with the others?",
+    "options": [
+      "Assist",
+      "Hinder",
+      "Obstruct",
+      "Impede"
+    ],
+    "correctIndex": 0,
+    "explanation": "Hinder, obstruct, and impede all mean to block or slow down progress; 'assist' is their antonym.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-cls-05",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word belongs with: penny, nickel, dime",
+    "options": [
+      "Quarter",
+      "Dollar bill",
+      "Wallet",
+      "Bank"
+    ],
+    "correctIndex": 0,
+    "explanation": "Penny, nickel, and dime are U.S. coins; 'quarter' is the most specific match in that exact category.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-cls-06",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word belongs with: sonnet, haiku, limerick",
+    "options": [
+      "Ballad",
+      "Novel",
+      "Essay",
+      "Editorial"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sonnet, haiku, and limerick are poetic forms; a ballad is also a form of poetry.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-cls-07",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word belongs with: meager, scarce, sparse",
+    "options": [
+      "Insufficient",
+      "Abundant",
+      "Adequate",
+      "Plentiful"
+    ],
+    "correctIndex": 0,
+    "explanation": "Meager, scarce, and sparse all describe an inadequate supply; 'insufficient' shares that exact meaning.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-cls-08",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word belongs with: whisper, shout, mumble",
+    "options": [
+      "Yell",
+      "Listen",
+      "Hear",
+      "Silence"
+    ],
+    "correctIndex": 0,
+    "explanation": "Whisper, shout, and mumble are ways of producing vocal speech; 'yell' fits the exact action.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-logic-01",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Fact 1: All Redwood Prep students take Latin.\nFact 2: Maya takes Latin.\nFact 3: Some students who take Latin are in the orchestra.\n\nIf the first three statements are facts, which statement MUST also be a fact?",
+    "options": [
+      "None of the other statements is guaranteed to be a fact",
+      "Maya is a Redwood Prep student",
+      "Maya plays in the orchestra",
+      "All Redwood Prep students are in the orchestra"
+    ],
+    "correctIndex": 0,
+    "explanation": "Knowing all Redwood Prep students take Latin does NOT mean everyone taking Latin attends Redwood Prep (affirming the consequent), nor is Maya guaranteed to be among the 'some' in orchestra.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-logic-02",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Fact 1: No reptile has fur.\nFact 2: All snakes are reptiles.\nFact 3: Some pets are snakes.\n\nIf the first three statements are facts, which statement MUST also be a fact?",
+    "options": [
+      "Some pets do not have fur",
+      "All pets are reptiles",
+      "No pet has fur",
+      "All reptiles are snakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Since some pets are snakes, and all snakes are reptiles with no fur, those pet snakes cannot have fur.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-ant-scrupulous",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word is most nearly the OPPOSITE of SCRUPULOUS?",
+    "options": [
+      "Careless",
+      "Meticulous",
+      "Pedantic",
+      "Conscientious"
+    ],
+    "correctIndex": 0,
+    "explanation": "Scrupulous means diligent, thorough, and extremely attentive to details; its direct antonym is careless.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-syn-elated",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which word most nearly means the same as ELATED?",
+    "options": [
+      "Jubilant",
+      "Fatigued",
+      "Apprehensive",
+      "Indifferent"
+    ],
+    "correctIndex": 0,
+    "explanation": "Elated means ecstatically happy or jubilant.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-order-01",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Elena ran faster than Marcus. Talia ran slower than Marcus. Which statement must be true?",
+    "options": [
+      "Elena ran faster than Talia.",
+      "Talia ran faster than Elena.",
+      "Marcus ran faster than Elena.",
+      "Elena and Talia ran at the same speed."
+    ],
+    "correctIndex": 0,
+    "explanation": "From fastest to slowest: Elena, Marcus, Talia. So Elena ran faster than Talia.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-order-02",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Devon is older than Priya. Lucas is older than Devon. Which statement must be true?",
+    "options": [
+      "Lucas is older than Priya.",
+      "Priya is older than Lucas.",
+      "Devon is the oldest of the three.",
+      "Priya is older than Devon."
+    ],
+    "correctIndex": 0,
+    "explanation": "From oldest to youngest: Lucas, Devon, Priya. So Lucas is older than Priya.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-order-03",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Chloe arrived before Mateo. Nadia arrived after Chloe. Which statement must be true?",
+    "options": [
+      "Chloe arrived first of the three.",
+      "Mateo arrived before Nadia.",
+      "Nadia arrived last of the three.",
+      "Mateo arrived last of the three."
+    ],
+    "correctIndex": 0,
+    "explanation": "Mateo and Nadia both arrived after Chloe, so Chloe was first. The facts never compare Mateo with Nadia, so their order is uncertain.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-order-04",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "The red kite flew higher than the blue kite. The green kite flew higher than the red kite. Which kite flew lowest?",
+    "options": [
+      "The blue kite",
+      "The green kite",
+      "The red kite",
+      "It cannot be determined"
+    ],
+    "correctIndex": 0,
+    "explanation": "From highest to lowest: green, red, blue. The blue kite flew lowest.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-order-05",
+    "section": "Verbal Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Julian has more books than Sora. Sora has more books than Kenji. Kenji has more books than Maya. Which statement must be true?",
+    "options": [
+      "Julian has more books than Maya.",
+      "Maya has more books than Sora.",
+      "Kenji has the fewest books.",
+      "Sora has the most books."
+    ],
+    "correctIndex": 0,
+    "explanation": "From most to fewest: Julian, Sora, Kenji, Maya. Julian has more books than Maya, and Maya (not Kenji) has the fewest.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-quant-01",
+    "section": "Quantitative Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Examine (a), (b), and (c) and find the best answer.\n(a) 5(4 − 2)\n(b) 5 × 4 − 2\n(c) 4(−2 × 5)",
+    "options": [
+      "(b) is greater than (a), and (a) is greater than (c)",
+      "(a), (b), and (c) are equal",
+      "(a) is greater than (b), and (b) is greater than (c)",
+      "(c) is greater than (a) + (b)"
+    ],
+    "correctIndex": 0,
+    "explanation": "(a) = 5 × 2 = 10; (b) = 20 − 2 = 18; (c) = 4 × (−10) = −40. From greatest to least: (b), (a), (c).",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-quant-02",
+    "section": "Quantitative Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Examine (a), (b), and (c) and find the best answer.\n(a) 30% of 70\n(b) 1/4 of 84\n(c) 0.7 × 30",
+    "options": [
+      "(a), (b), and (c) are equal",
+      "(a) is greater than (b)",
+      "(c) is greater than (a)",
+      "(b) is greater than (c)"
+    ],
+    "correctIndex": 0,
+    "explanation": "(a) = 0.3 × 70 = 21; (b) = 84 ÷ 4 = 21; (c) = 0.7 × 30 = 21. All three equal 21.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-quant-03",
+    "section": "Quantitative Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Examine (a), (b), and (c) and find the best answer.\n(a) Two quarters\n(b) Four dimes and two nickels\n(c) One quarter, two dimes, and three pennies",
+    "options": [
+      "(a) and (b) are equal",
+      "(c) is greater than (a)",
+      "(a), (b), and (c) are equal",
+      "(b) is less than (c)"
+    ],
+    "correctIndex": 0,
+    "explanation": "(a) = 2 × 25¢ = 50¢; (b) = 4 × 10¢ + 2 × 5¢ = 50¢; (c) = 25¢ + 20¢ + 3¢ = 48¢. Only (a) and (b) are equal.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-quant-04",
+    "section": "Quantitative Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look at this series: 1, 2, 4, 5, 10, 11, ... What number should come next?",
+    "options": [
+      "22",
+      "12",
+      "20",
+      "23"
+    ],
+    "correctIndex": 0,
+    "explanation": "The pattern alternates +1, ×2 (+1, ×2, +1, ×2, +1). Following 11, multiply by 2: 11 × 2 = 22.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-quant-05",
+    "section": "Quantitative Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look at this series: 3, 7, 15, 31, 63, ... What number should come next?",
+    "options": [
+      "127",
+      "95",
+      "125",
+      "126"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each number is double the one before it, plus 1 (the differences also double: +4, +8, +16, +32). Next: 63 × 2 + 1 = 127.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-quant-06",
+    "section": "Quantitative Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look at this series: 3, 8, 15, 24, 35, ... What number should come next?",
+    "options": [
+      "48",
+      "44",
+      "46",
+      "49"
+    ],
+    "correctIndex": 0,
+    "explanation": "Differences increase by 2 (+5, +7, +9, +11, +13), or n² − 1 (2²−1, 3²−1, ..., 7²−1 = 48).",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-quant-07",
+    "section": "Quantitative Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look at this series: 2, 5, 10, 17, 26, ... What number should come next?",
+    "options": [
+      "37",
+      "35",
+      "36",
+      "39"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each term follows n² + 1 (1²+1, 2²+1, 3²+1, 4²+1, 5²+1). Next is 6² + 1 = 37.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-quant-08",
+    "section": "Quantitative Skills",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "What number is 10 more than 22% of 100?",
+    "options": [
+      "32",
+      "22",
+      "122",
+      "34"
+    ],
+    "correctIndex": 0,
+    "explanation": "22% of 100 is 22. Adding 10 gives 22 + 10 = 32.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-math-01",
+    "section": "Mathematics",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "The square root of 150 is between:",
+    "options": [
+      "12 and 13",
+      "74 and 76",
+      "11 and 12",
+      "13 and 14"
+    ],
+    "correctIndex": 0,
+    "explanation": "12² = 144 and 13² = 169. Since 150 is between 144 and 169, √150 is between 12 and 13. (74 and 76 is the trap of dividing 150 by 2.)",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-math-02",
+    "section": "Mathematics",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "A trail mix uses peanuts and raisins in a ratio of 4 to 3. If a batch uses 28 cups of peanuts, how many cups of raisins does it use?",
+    "options": [
+      "21",
+      "27",
+      "24",
+      "12"
+    ],
+    "correctIndex": 0,
+    "explanation": "28 ÷ 4 = 7 cups in each part of the ratio. Raisins get 3 parts: 3 × 7 = 21 cups.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-math-03",
+    "section": "Mathematics",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Nadia saved 35% of her $40 birthday money. How much did she save?",
+    "options": [
+      "$14",
+      "$35",
+      "$26",
+      "$12"
+    ],
+    "correctIndex": 0,
+    "explanation": "35% of $40 = 0.35 × 40 = $14. ($26 is the part she did not save.)",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-fog-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "San Francisco's iconic summer fog is not merely a weather quirk; it is an essential ecological lifeline for the coast redwood forests of Northern California. As inland valleys heat up during summer afternoons, warm air rises and draws cool, moisture-laden marine air inland through the Golden Gate gap. When this fog brushes against the needles of the towering trees, known to scientists as Sequoia sempervirens, tiny water droplets coalesce and drip to the forest floor—supplying up to forty percent of the trees' annual moisture during months when almost no rain falls.",
+    "prompt": "According to the passage, what primarily draws marine air inland through the Golden Gate during summer?",
+    "options": [
+      "Rising warm air in the heated inland valleys",
+      "Winter storm fronts moving south from Oregon",
+      "Cold ocean currents pushing water onto the shore",
+      "Heavy summer rainfall cooling the coastal hills"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage states: 'As inland valleys heat up during summer afternoons, warm air rises and draws cool, moisture-laden marine air inland.'",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-fog-2",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "San Francisco's iconic summer fog is not merely a weather quirk; it is an essential ecological lifeline for the coast redwood forests of Northern California. As inland valleys heat up during summer afternoons, warm air rises and draws cool, moisture-laden marine air inland through the Golden Gate gap. When this fog brushes against the needles of the towering trees, known to scientists as Sequoia sempervirens, tiny water droplets coalesce and drip to the forest floor—supplying up to forty percent of the trees' annual moisture during months when almost no rain falls.",
+    "prompt": "The author's primary purpose in this passage is to",
+    "options": [
+      "explain how summer fog sustains coastal redwood ecosystems",
+      "argue for stronger conservation laws in San Francisco",
+      "compare redwood trees with other California conifers",
+      "warn travelers about summer visibility near the Golden Gate"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage focuses on the mechanism of fog formation and its critical ecological role in hydrating redwoods during dry summers.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-fog-3",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "San Francisco's iconic summer fog is not merely a weather quirk; it is an essential ecological lifeline for the coast redwood forests of Northern California. As inland valleys heat up during summer afternoons, warm air rises and draws cool, moisture-laden marine air inland through the Golden Gate gap. When this fog brushes against the needles of the towering trees, known to scientists as Sequoia sempervirens, tiny water droplets coalesce and drip to the forest floor—supplying up to forty percent of the trees' annual moisture during months when almost no rain falls.",
+    "prompt": "As used in the passage, 'coalesce' most nearly means",
+    "options": [
+      "combine together",
+      "evaporate rapidly",
+      "freeze solid",
+      "scatter outward"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tiny water droplets gather and combine ('coalesce') on redwood needles until they are heavy enough to drip to the ground.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-sliderule-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "Before modern electronic calculators existed, engineers relied on the slide rule—a mechanical analog computer consisting of sliding logarithmic scales. Remarkably, NASA engineers used slide rules to double-check trajectory calculations during the Apollo moon landings. Because a slide rule displays only the significant digits of a calculation rather than the decimal point, users had to estimate the order of magnitude mentally, sharpening their intuitive number sense.",
+    "prompt": "Why did using a slide rule require strong mental estimation skills?",
+    "options": [
+      "It did not indicate where the decimal point belonged",
+      "It could only perform addition and subtraction",
+      "Its scales faded quickly under bright light",
+      "It rounded every answer to the nearest whole hundred"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage notes that a slide rule shows only significant digits, forcing users to determine the decimal placement mentally.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-sliderule-2",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Before modern electronic calculators existed, engineers relied on the slide rule—a mechanical analog computer consisting of sliding logarithmic scales. Remarkably, NASA engineers used slide rules to double-check trajectory calculations during the Apollo moon landings. Because a slide rule displays only the significant digits of a calculation rather than the decimal point, users had to estimate the order of magnitude mentally, sharpening their intuitive number sense.",
+    "prompt": "Why does the author mention the Apollo moon landings?",
+    "options": [
+      "To emphasize the reliability and capability of slide rules in high-stakes engineering",
+      "To prove that electronic computers had not yet been invented in 1969",
+      "To claim that NASA invented the slide rule",
+      "To criticize NASA for using outdated equipment"
+    ],
+    "correctIndex": 0,
+    "explanation": "Mentioning Apollo illustrates that even complex spaceflight calculations could be verified accurately with a slide rule.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-quake-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "In 1906, following the devastating earthquake and fires in San Francisco, scientists studied the nearly 300-mile surface rupture along the San Andreas Fault. Geologist Andrew Lawson and his team recorded fences and roads crossing the fault that had been offset sideways by as much as twenty feet. From these measurements, Harry Fielding Reid developed the elastic rebound theory, which explains that earthquakes occur when crustal rocks bend under tectonic stress until they abruptly snap back into alignment.",
+    "prompt": "What physical evidence helped scientists formulate the elastic rebound theory?",
+    "options": [
+      "Horizontal offsets in fences and roads crossing the fault",
+      "Deep ocean trenches discovered off the Pacific coast",
+      "Volcanic ash layers found beneath downtown San Francisco",
+      "Satellite GPS readings of tectonic plate velocity"
+    ],
+    "correctIndex": 0,
+    "explanation": "Lawson's team recorded fences and roads that had shifted sideways by as much as twenty feet, and Reid built his theory from those measurements.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-quake-2",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "In 1906, following the devastating earthquake and fires in San Francisco, scientists studied the nearly 300-mile surface rupture along the San Andreas Fault. Geologist Andrew Lawson and his team recorded fences and roads crossing the fault that had been offset sideways by as much as twenty feet. From these measurements, Harry Fielding Reid developed the elastic rebound theory, which explains that earthquakes occur when crustal rocks bend under tectonic stress until they abruptly snap back into alignment.",
+    "prompt": "Based on the passage, elastic rebound occurs when",
+    "options": [
+      "strained rocks suddenly release stored tectonic stress",
+      "magma cools rapidly inside underground caverns",
+      "heavy rainfall lubricates steep coastal hillsides",
+      "ocean tides pull against continental shelves"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reid showed that rocks bend under stress until they abruptly snap back, releasing seismic energy.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-01",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Choose the sentence with correct punctuation and capitalization.",
+    "options": [
+      "Every autumn, my family visits Golden Gate Park to see the Japanese Tea Garden.",
+      "Every Autumn, my family visits Golden Gate park to see the Japanese Tea Garden.",
+      "Every autumn, my family visits golden gate park to see the Japanese tea garden.",
+      "Every autumn my family visits Golden Gate Park, to see the Japanese Tea Garden."
+    ],
+    "correctIndex": 0,
+    "explanation": "Seasons ('autumn') are not capitalized, while proper nouns ('Golden Gate Park', 'Japanese Tea Garden') are capitalized, and a comma follows the introductory phrase.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-02",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which sentence uses the semicolon correctly?",
+    "options": [
+      "The fog rolled over Twin Peaks by noon; consequently, the afternoon ferry was delayed.",
+      "The fog rolled over Twin Peaks by noon; and the afternoon ferry was delayed.",
+      "The fog rolled over Twin Peaks; rolling thickly over the bay.",
+      "Although the fog rolled over Twin Peaks; the ferry departed on time."
+    ],
+    "correctIndex": 0,
+    "explanation": "A semicolon joins two independent clauses without a coordinating conjunction, often paired with a conjunctive adverb like 'consequently'.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-03",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Identify the sentence with correct subject-verb agreement.",
+    "options": [
+      "Neither the robotics coach nor the students were surprised by the tournament results.",
+      "Neither the robotics coach nor the students was surprised by the tournament results.",
+      "The box of vintage baseball cards were stored in the attic.",
+      "Each of the debate finalists have prepared a five-minute rebuttal."
+    ],
+    "correctIndex": 0,
+    "explanation": "With 'neither...nor', the verb agrees with the closer subject ('students' -> 'were').",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-04",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Choose the sentence that uses apostrophes correctly.",
+    "options": [
+      "The committee announced its decision after reviewing all the students' proposals.",
+      "The committee announced it's decision after reviewing all the student's proposals.",
+      "The committee announced its' decision after reviewing all the students proposals.",
+      "The committee announced it's decision after reviewing all the students' proposals."
+    ],
+    "correctIndex": 0,
+    "explanation": "'Its' (no apostrophe) is the possessive pronoun, and 'students'' places the apostrophe after the 's' for plural possession.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-05",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which sentence avoids a misplaced modifier?",
+    "options": [
+      "Covered in morning dew, the soccer field sparkled under the stadium lights.",
+      "Covered in morning dew, the players ran onto the sparkling soccer field.",
+      "Running late for practice, my backpack spilled across the sidewalk.",
+      "She served warm chocolate chip cookies to the guests on paper plates."
+    ],
+    "correctIndex": 0,
+    "explanation": "The introductory participial phrase 'Covered in morning dew' logically modifies 'the soccer field', not 'the players'.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-06",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Select the sentence with correct pronoun case.",
+    "options": [
+      "Between you and me, the quantitative section requires steady pacing.",
+      "Between you and I, the quantitative section requires steady pacing.",
+      "Whom do you think will win the student council election?",
+      "Her and Maya co-authored the science fair paper."
+    ],
+    "correctIndex": 0,
+    "explanation": "'Between' is a preposition, so it takes the objective pronoun 'me' rather than 'I'.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-07",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which sentence demonstrates proper parallel structure?",
+    "options": [
+      "Elena enjoys coding simulations, composing piano pieces, and hiking coastal trails.",
+      "Elena enjoys coding simulations, composing piano pieces, and to hike coastal trails.",
+      "Elena enjoys to code simulations, composing piano pieces, and hiking coastal trails.",
+      "Elena enjoys coding simulations, she composes piano pieces, and hiking coastal trails."
+    ],
+    "correctIndex": 0,
+    "explanation": "Parallel structure requires matching grammatical forms—here, three gerund phrases ('coding...', 'composing...', 'hiking...').",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-08",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Choose the correctly punctuated sentence.",
+    "options": [
+      "San Francisco, which is surrounded on three sides by water, experiences microclimates.",
+      "San Francisco which is surrounded on three sides by water experiences microclimates.",
+      "San Francisco, which is surrounded on three sides by water experiences microclimates.",
+      "San Francisco which is surrounded on three sides by water, experiences microclimates."
+    ],
+    "correctIndex": 0,
+    "explanation": "A nonrestrictive relative clause ('which is surrounded...') must be enclosed by commas on both sides.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-09",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Identify the error-free sentence.",
+    "options": [
+      "Fewer than twenty tickets remained for the spring musical.",
+      "Less than twenty tickets remained for the spring musical.",
+      "The principal complimented the choir on there harmonious performance.",
+      "She could of finished the essay earlier if she had outlined first."
+    ],
+    "correctIndex": 0,
+    "explanation": "'Fewer' is correctly used for countable items ('tickets'), whereas 'less' is for uncountable quantities.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-10",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Choose the sentence with correct capitalization.",
+    "options": [
+      "Next semester, I am taking biology, Spanish, and Algebra II.",
+      "Next semester, I am taking Biology, spanish, and algebra II.",
+      "Next Semester, I am taking biology, Spanish, and Algebra II.",
+      "Next semester, I am taking biology, spanish, and Algebra II."
+    ],
+    "correctIndex": 0,
+    "explanation": "General school subjects such as biology are lowercase. Spanish is capitalized because names of languages always are, and a numbered course title such as Algebra II is capitalized. The word semester stays lowercase.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-11",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "Did you finish the science lab report?",
+      "The museum opens on Saturday March 14.",
+      "Ms. Ortiz drove the debate team to Sacramento.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "A comma belongs between the day of the week and the date: \"Saturday, March 14.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-12",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "My cousin hikes in Muir Woods every spring.",
+      "Our class holds a food drive before thanksgiving.",
+      "We watched the fireworks from Coit Tower twice.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Holidays are proper nouns, so Thanksgiving needs a capital T.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-13",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "My family visits Lake Tahoe every summer.",
+      "Can you show me the way to the library?",
+      "Diego was born on May 3 2011.",
+      "No mistakes"
+    ],
+    "correctIndex": 2,
+    "explanation": "A comma separates the day of the month from the year: \"May 3, 2011.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-14",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "The fox and the crane shared a long, quiet dinner.",
+      "Here's the umbrella you left at school.",
+      "I guessed where the twins had hidden the key.",
+      "No mistakes"
+    ],
+    "correctIndex": 3,
+    "explanation": "All three sentences are capitalized, punctuated and worded correctly, so the answer is No mistakes.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-rvoc-timid",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "a **timid** kitten",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Shy",
+      "Bold",
+      "Playful",
+      "Hungry"
+    ],
+    "correctIndex": 0,
+    "explanation": "Timid means lacking courage or confidence; shy.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-vacant",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "the **vacant** lot next door",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Empty",
+      "Crowded",
+      "Paved",
+      "Expensive"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vacant means not filled or used; empty.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-construct",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "**construct** a garden shed",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Build",
+      "Paint",
+      "Demolish",
+      "Rent"
+    ],
+    "correctIndex": 0,
+    "explanation": "To construct is to build or put together.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-amiable",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "an **amiable** neighbor",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Friendly",
+      "Nosy",
+      "Elderly",
+      "Grumpy"
+    ],
+    "correctIndex": 0,
+    "explanation": "Amiable means pleasant and friendly.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-feasible",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "a **feasible** plan",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Workable",
+      "Costly",
+      "Secret",
+      "Foolish"
+    ],
+    "correctIndex": 0,
+    "explanation": "Feasible means possible to do; workable.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-acquire",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "**acquire** a new skill",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Gain",
+      "Forget",
+      "Teach",
+      "Lose"
+    ],
+    "correctIndex": 0,
+    "explanation": "To acquire is to get or gain something.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-immense",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "an **immense** glacier",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Huge",
+      "Melting",
+      "Ancient",
+      "Frozen"
+    ],
+    "correctIndex": 0,
+    "explanation": "Immense means extremely large; huge.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-deter",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "lights that **deter** burglars",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Discourage",
+      "Catch",
+      "Help",
+      "Invite"
+    ],
+    "correctIndex": 0,
+    "explanation": "To deter is to discourage someone from doing something.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-tedious",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "a **tedious** chore",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Boring",
+      "Quick",
+      "Messy",
+      "Simple"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tedious means long, slow and dull; boring.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-vivid",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "a **vivid** dream",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Vibrant",
+      "Faded",
+      "Brief",
+      "Frightening"
+    ],
+    "correctIndex": 0,
+    "explanation": "Vivid means bright, strong and clear; vibrant.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-implore",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "**implore** the judge for mercy",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Beg",
+      "Scold",
+      "Ignore",
+      "Thank"
+    ],
+    "correctIndex": 0,
+    "explanation": "To implore is to beg someone urgently.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-reluctant",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "a **reluctant** volunteer",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Unwilling",
+      "Eager",
+      "Tireless",
+      "Skilled"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reluctant means unwilling or hesitant.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-arduous",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "an **arduous** climb",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Difficult",
+      "Brief",
+      "Scenic",
+      "Gentle"
+    ],
+    "correctIndex": 0,
+    "explanation": "Arduous means hard and tiring; difficult.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-revise",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "**revise** the essay",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Edit",
+      "Submit",
+      "Praise",
+      "Print"
+    ],
+    "correctIndex": 0,
+    "explanation": "To revise is to change and improve something; edit.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-flawed",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "a **flawed** argument",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Faulty",
+      "Convincing",
+      "Lengthy",
+      "Angry"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flawed means having mistakes or weaknesses; faulty.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-commence",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "**commence** the ceremony",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Begin",
+      "End",
+      "Cancel",
+      "Attend"
+    ],
+    "correctIndex": 0,
+    "explanation": "To commence is to begin.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-courteous",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "a **courteous** reply",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Polite",
+      "Rude",
+      "Hasty",
+      "Written"
+    ],
+    "correctIndex": 0,
+    "explanation": "Courteous means polite and respectful.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-desolate",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "a **desolate** landscape",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Barren",
+      "Lush",
+      "Crowded",
+      "Colorful"
+    ],
+    "correctIndex": 0,
+    "explanation": "Desolate means empty, bleak and lifeless; barren.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-emulate",
+    "section": "Reading",
+    "difficulty": "Advanced",
+    "passage": "**emulate** her hero",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Imitate",
+      "Criticize",
+      "Rescue",
+      "Forget"
+    ],
+    "correctIndex": 0,
+    "explanation": "To emulate is to copy someone you admire; imitate.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-notable",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "a **notable** achievement",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Remarkable",
+      "Minor",
+      "Recent",
+      "Secret"
+    ],
+    "correctIndex": 0,
+    "explanation": "Notable means worth noticing; remarkable.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-salvage",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "**salvage** parts from the wreck",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Save",
+      "Sell",
+      "Discard",
+      "Measure"
+    ],
+    "correctIndex": 0,
+    "explanation": "To salvage is to rescue something from loss or damage; save.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-rvoc-abrupt",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "an **abrupt** stop",
+    "prompt": "Which word means the same or about the same as the bolded word?",
+    "options": [
+      "Sudden",
+      "Gradual",
+      "Smooth",
+      "Planned"
+    ],
+    "correctIndex": 0,
+    "explanation": "Abrupt means sudden and unexpected.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bike-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "For three weekends, Ines worked on the rusted bicycle she had found behind her grandfather's garage. She scrubbed the chain with an old toothbrush, patched both tires, and sanded the frame until patches of the original blue paint showed through. Her grandfather watched from his lawn chair, offering advice only when she asked for it.\n\nOn Sunday afternoon she finally wheeled the bike to the end of the driveway. \"It squeaks,\" she admitted, frowning at the front wheel.\n\nHer grandfather smiled. \"So did I, the first time I rode it,\" he said. \"I bought that bike with my first paycheck in 1971.\"\n\nInes stared at him, then at the bicycle, and suddenly the squeak did not bother her at all.",
+    "prompt": "How did Ines fix up the bicycle?",
+    "options": [
+      "She cleaned the chain, patched the tires, and sanded the frame",
+      "She bought new parts at a bike shop",
+      "She painted the frame bright red",
+      "Her grandfather repaired it for her"
+    ],
+    "correctIndex": 0,
+    "explanation": "The first paragraph lists what she did: scrubbed the chain, patched both tires, and sanded the frame.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bike-2",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "For three weekends, Ines worked on the rusted bicycle she had found behind her grandfather's garage. She scrubbed the chain with an old toothbrush, patched both tires, and sanded the frame until patches of the original blue paint showed through. Her grandfather watched from his lawn chair, offering advice only when she asked for it.\n\nOn Sunday afternoon she finally wheeled the bike to the end of the driveway. \"It squeaks,\" she admitted, frowning at the front wheel.\n\nHer grandfather smiled. \"So did I, the first time I rode it,\" he said. \"I bought that bike with my first paycheck in 1971.\"\n\nInes stared at him, then at the bicycle, and suddenly the squeak did not bother her at all.",
+    "prompt": "Which word best describes Ines's grandfather while she works?",
+    "options": [
+      "Patient",
+      "Impatient",
+      "Bossy",
+      "Uninterested"
+    ],
+    "correctIndex": 0,
+    "explanation": "He watches her and offers advice only when she asks for it, which shows patience. He is not uninterested: he watches the whole time.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bike-3",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "For three weekends, Ines worked on the rusted bicycle she had found behind her grandfather's garage. She scrubbed the chain with an old toothbrush, patched both tires, and sanded the frame until patches of the original blue paint showed through. Her grandfather watched from his lawn chair, offering advice only when she asked for it.\n\nOn Sunday afternoon she finally wheeled the bike to the end of the driveway. \"It squeaks,\" she admitted, frowning at the front wheel.\n\nHer grandfather smiled. \"So did I, the first time I rode it,\" he said. \"I bought that bike with my first paycheck in 1971.\"\n\nInes stared at him, then at the bicycle, and suddenly the squeak did not bother her at all.",
+    "prompt": "Why does the squeak stop bothering Ines at the end?",
+    "options": [
+      "She learns the bicycle has a special history in her family",
+      "Her grandfather fixes the front wheel",
+      "She decides to buy a newer bicycle",
+      "She realizes the squeak came from the chain"
+    ],
+    "correctIndex": 0,
+    "explanation": "Once she learns her grandfather bought the bike with his first paycheck, the bike means more to her than a small squeak.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bike-4",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "For three weekends, Ines worked on the rusted bicycle she had found behind her grandfather's garage. She scrubbed the chain with an old toothbrush, patched both tires, and sanded the frame until patches of the original blue paint showed through. Her grandfather watched from his lawn chair, offering advice only when she asked for it.\n\nOn Sunday afternoon she finally wheeled the bike to the end of the driveway. \"It squeaks,\" she admitted, frowning at the front wheel.\n\nHer grandfather smiled. \"So did I, the first time I rode it,\" he said. \"I bought that bike with my first paycheck in 1971.\"\n\nInes stared at him, then at the bicycle, and suddenly the squeak did not bother her at all.",
+    "prompt": "When her grandfather says, \"So did I, the first time I rode it,\" he is most likely",
+    "options": [
+      "making a gentle joke",
+      "criticizing Ines's work",
+      "complaining about his health",
+      "refusing to help her"
+    ],
+    "correctIndex": 0,
+    "explanation": "He smiles and playfully compares himself to the squeaky bike, which is a light, friendly joke.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bike-5",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "For three weekends, Ines worked on the rusted bicycle she had found behind her grandfather's garage. She scrubbed the chain with an old toothbrush, patched both tires, and sanded the frame until patches of the original blue paint showed through. Her grandfather watched from his lawn chair, offering advice only when she asked for it.\n\nOn Sunday afternoon she finally wheeled the bike to the end of the driveway. \"It squeaks,\" she admitted, frowning at the front wheel.\n\nHer grandfather smiled. \"So did I, the first time I rode it,\" he said. \"I bought that bike with my first paycheck in 1971.\"\n\nInes stared at him, then at the bicycle, and suddenly the squeak did not bother her at all.",
+    "prompt": "Which is the best title for this passage?",
+    "options": [
+      "The Bicycle's Secret",
+      "How to Fix a Flat Tire",
+      "A Race Through Town",
+      "Grandfather's Garage Sale"
+    ],
+    "correctIndex": 0,
+    "explanation": "The story builds to a surprise about where the bicycle came from, so \"The Bicycle's Secret\" fits best.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bees-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "When a honeybee forager discovers a rich patch of flowers, she returns to the hive and performs a \"waggle dance\" on the honeycomb. The dancer runs forward in a straight line while shaking her body from side to side, then circles back and repeats the run.\n\nThe angle of the straight run tells other bees which direction to fly. A run straight up the comb means \"fly toward the sun,\" while a run tilted to the right of straight up means \"fly that same angle to the right of the sun.\" The length of each waggle run signals distance: the longer the waggle, the farther away the flowers.\n\nThe Austrian scientist Karl von Frisch spent decades decoding this language, and in 1973 he shared a Nobel Prize for his discoveries about animal behavior.",
+    "prompt": "According to the passage, what does the length of a waggle run tell other bees?",
+    "options": [
+      "How far away the flowers are",
+      "How many flowers are in the patch",
+      "Which direction the sun is moving",
+      "How much nectar the dancer carried"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage says: \"The length of each waggle run signals distance.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bees-2",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "When a honeybee forager discovers a rich patch of flowers, she returns to the hive and performs a \"waggle dance\" on the honeycomb. The dancer runs forward in a straight line while shaking her body from side to side, then circles back and repeats the run.\n\nThe angle of the straight run tells other bees which direction to fly. A run straight up the comb means \"fly toward the sun,\" while a run tilted to the right of straight up means \"fly that same angle to the right of the sun.\" The length of each waggle run signals distance: the longer the waggle, the farther away the flowers.\n\nThe Austrian scientist Karl von Frisch spent decades decoding this language, and in 1973 he shared a Nobel Prize for his discoveries about animal behavior.",
+    "prompt": "If a dancer's straight run points straight down the comb, the other bees will most likely fly",
+    "options": [
+      "directly away from the sun",
+      "directly toward the sun",
+      "to the right of the sun",
+      "back and forth over the hive"
+    ],
+    "correctIndex": 0,
+    "explanation": "Straight up means toward the sun, so the opposite direction, straight down, means away from the sun.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bees-3",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "When a honeybee forager discovers a rich patch of flowers, she returns to the hive and performs a \"waggle dance\" on the honeycomb. The dancer runs forward in a straight line while shaking her body from side to side, then circles back and repeats the run.\n\nThe angle of the straight run tells other bees which direction to fly. A run straight up the comb means \"fly toward the sun,\" while a run tilted to the right of straight up means \"fly that same angle to the right of the sun.\" The length of each waggle run signals distance: the longer the waggle, the farther away the flowers.\n\nThe Austrian scientist Karl von Frisch spent decades decoding this language, and in 1973 he shared a Nobel Prize for his discoveries about animal behavior.",
+    "prompt": "As used in the passage, \"decoding\" most nearly means",
+    "options": [
+      "figuring out the meaning of",
+      "writing down",
+      "inventing",
+      "hiding"
+    ],
+    "correctIndex": 0,
+    "explanation": "Von Frisch worked out what the dance movements mean, which is what decoding a language is.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bees-4",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "When a honeybee forager discovers a rich patch of flowers, she returns to the hive and performs a \"waggle dance\" on the honeycomb. The dancer runs forward in a straight line while shaking her body from side to side, then circles back and repeats the run.\n\nThe angle of the straight run tells other bees which direction to fly. A run straight up the comb means \"fly toward the sun,\" while a run tilted to the right of straight up means \"fly that same angle to the right of the sun.\" The length of each waggle run signals distance: the longer the waggle, the farther away the flowers.\n\nThe Austrian scientist Karl von Frisch spent decades decoding this language, and in 1973 he shared a Nobel Prize for his discoveries about animal behavior.",
+    "prompt": "The passage is mainly about",
+    "options": [
+      "how honeybees share the location of food",
+      "why flowers produce nectar",
+      "the life of Karl von Frisch",
+      "how bees build their hives"
+    ],
+    "correctIndex": 0,
+    "explanation": "Most of the passage explains how the waggle dance tells other bees the direction and distance of flowers.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-bees-5",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "When a honeybee forager discovers a rich patch of flowers, she returns to the hive and performs a \"waggle dance\" on the honeycomb. The dancer runs forward in a straight line while shaking her body from side to side, then circles back and repeats the run.\n\nThe angle of the straight run tells other bees which direction to fly. A run straight up the comb means \"fly toward the sun,\" while a run tilted to the right of straight up means \"fly that same angle to the right of the sun.\" The length of each waggle run signals distance: the longer the waggle, the farther away the flowers.\n\nThe Austrian scientist Karl von Frisch spent decades decoding this language, and in 1973 he shared a Nobel Prize for his discoveries about animal behavior.",
+    "prompt": "Why does the author mention the Nobel Prize?",
+    "options": [
+      "To show how important von Frisch's discoveries were",
+      "To suggest that bees can win awards",
+      "To explain how the waggle dance began",
+      "To compare bees with other insects"
+    ],
+    "correctIndex": 0,
+    "explanation": "A Nobel Prize is a major honor, so it shows that von Frisch's research was considered very important.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-rail-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "On May 10, 1869, railroad officials gathered at Promontory Summit, Utah, to watch a ceremonial golden spike tapped into the final stretch of track. The moment joined the Central Pacific Railroad, which had built eastward from Sacramento, California, with the Union Pacific Railroad, which had built westward from the Missouri River.\n\nCrossing the Sierra Nevada was the hardest part of the Central Pacific's job. Thousands of Chinese immigrants, who made up most of its workforce, blasted tunnels through solid granite and endured brutal winter snowstorms.\n\nA journey across the country that had once taken months by wagon could now be completed in about a week.",
+    "prompt": "Where did the Central Pacific Railroad start building?",
+    "options": [
+      "Sacramento, California",
+      "Promontory Summit, Utah",
+      "The Missouri River",
+      "The Sierra Nevada"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage says the Central Pacific \"had built eastward from Sacramento, California.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-rail-2",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "On May 10, 1869, railroad officials gathered at Promontory Summit, Utah, to watch a ceremonial golden spike tapped into the final stretch of track. The moment joined the Central Pacific Railroad, which had built eastward from Sacramento, California, with the Union Pacific Railroad, which had built westward from the Missouri River.\n\nCrossing the Sierra Nevada was the hardest part of the Central Pacific's job. Thousands of Chinese immigrants, who made up most of its workforce, blasted tunnels through solid granite and endured brutal winter snowstorms.\n\nA journey across the country that had once taken months by wagon could now be completed in about a week.",
+    "prompt": "According to the passage, what was the hardest part of the Central Pacific's work?",
+    "options": [
+      "Crossing the Sierra Nevada",
+      "Raising money from investors",
+      "Laying track across flat plains",
+      "Making the golden spike"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage states: \"Crossing the Sierra Nevada was the hardest part of the Central Pacific's job.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-rail-3",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "On May 10, 1869, railroad officials gathered at Promontory Summit, Utah, to watch a ceremonial golden spike tapped into the final stretch of track. The moment joined the Central Pacific Railroad, which had built eastward from Sacramento, California, with the Union Pacific Railroad, which had built westward from the Missouri River.\n\nCrossing the Sierra Nevada was the hardest part of the Central Pacific's job. Thousands of Chinese immigrants, who made up most of its workforce, blasted tunnels through solid granite and endured brutal winter snowstorms.\n\nA journey across the country that had once taken months by wagon could now be completed in about a week.",
+    "prompt": "Which conclusion is best supported by the passage?",
+    "options": [
+      "The railroad greatly shortened the time needed to cross the country",
+      "Wagon travel became more popular after 1869",
+      "The Union Pacific hired mostly Chinese workers",
+      "The golden spike held the heaviest trains in place"
+    ],
+    "correctIndex": 0,
+    "explanation": "The last paragraph compares months by wagon with about a week by train. The passage says Chinese workers made up most of the Central Pacific's workforce, not the Union Pacific's.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-rail-4",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "On May 10, 1869, railroad officials gathered at Promontory Summit, Utah, to watch a ceremonial golden spike tapped into the final stretch of track. The moment joined the Central Pacific Railroad, which had built eastward from Sacramento, California, with the Union Pacific Railroad, which had built westward from the Missouri River.\n\nCrossing the Sierra Nevada was the hardest part of the Central Pacific's job. Thousands of Chinese immigrants, who made up most of its workforce, blasted tunnels through solid granite and endured brutal winter snowstorms.\n\nA journey across the country that had once taken months by wagon could now be completed in about a week.",
+    "prompt": "As used in the passage, \"endured\" most nearly means",
+    "options": [
+      "put up with",
+      "avoided",
+      "predicted",
+      "enjoyed"
+    ],
+    "correctIndex": 0,
+    "explanation": "The workers lived through and put up with harsh snowstorms.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-rail-5",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "On May 10, 1869, railroad officials gathered at Promontory Summit, Utah, to watch a ceremonial golden spike tapped into the final stretch of track. The moment joined the Central Pacific Railroad, which had built eastward from Sacramento, California, with the Union Pacific Railroad, which had built westward from the Missouri River.\n\nCrossing the Sierra Nevada was the hardest part of the Central Pacific's job. Thousands of Chinese immigrants, who made up most of its workforce, blasted tunnels through solid granite and endured brutal winter snowstorms.\n\nA journey across the country that had once taken months by wagon could now be completed in about a week.",
+    "prompt": "The author's main purpose is to",
+    "options": [
+      "describe how and when the first transcontinental railroad was completed",
+      "persuade readers to travel by train",
+      "compare wagons with modern cars",
+      "explain how steam engines work"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage gives the date, the place, the two companies and the work involved in finishing the railroad.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-octopus-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "Few animals can vanish as quickly as an octopus. Its skin contains thousands of color-changing cells called chromatophores. Each one is a tiny, stretchy sac of pigment surrounded by muscles. When the muscles pull, the sac stretches open and the color spreads; when they relax, the color shrinks to a dot that is barely visible.\n\nBecause these cells are controlled directly by nerves, an octopus can change its appearance in a fraction of a second. It can also raise small bumps on its skin to match the texture of rocks or coral.\n\nScientists are still puzzled by one fact: most octopuses are thought to be colorblind, yet they match their surroundings with remarkable accuracy.",
+    "prompt": "What makes the color in a chromatophore spread out?",
+    "options": [
+      "Muscles pulling the pigment sac open",
+      "Sunlight warming the skin",
+      "The octopus eating colorful food",
+      "Water flowing into the cell"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage says: \"When the muscles pull, the sac stretches open and the color spreads.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-octopus-2",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Few animals can vanish as quickly as an octopus. Its skin contains thousands of color-changing cells called chromatophores. Each one is a tiny, stretchy sac of pigment surrounded by muscles. When the muscles pull, the sac stretches open and the color spreads; when they relax, the color shrinks to a dot that is barely visible.\n\nBecause these cells are controlled directly by nerves, an octopus can change its appearance in a fraction of a second. It can also raise small bumps on its skin to match the texture of rocks or coral.\n\nScientists are still puzzled by one fact: most octopuses are thought to be colorblind, yet they match their surroundings with remarkable accuracy.",
+    "prompt": "Why can an octopus change color so quickly?",
+    "options": [
+      "Its color cells are controlled directly by nerves",
+      "It has only a few color cells",
+      "Its skin is completely transparent",
+      "It changes color only at night"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage links the speed to the nerves: \"Because these cells are controlled directly by nerves...\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-octopus-3",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Few animals can vanish as quickly as an octopus. Its skin contains thousands of color-changing cells called chromatophores. Each one is a tiny, stretchy sac of pigment surrounded by muscles. When the muscles pull, the sac stretches open and the color spreads; when they relax, the color shrinks to a dot that is barely visible.\n\nBecause these cells are controlled directly by nerves, an octopus can change its appearance in a fraction of a second. It can also raise small bumps on its skin to match the texture of rocks or coral.\n\nScientists are still puzzled by one fact: most octopuses are thought to be colorblind, yet they match their surroundings with remarkable accuracy.",
+    "prompt": "What puzzle does the author describe at the end of the passage?",
+    "options": [
+      "How an animal that is probably colorblind can match colors so well",
+      "Why octopuses live near coral",
+      "How octopuses raise bumps on their skin",
+      "Why chromatophores contain pigment"
+    ],
+    "correctIndex": 0,
+    "explanation": "The last paragraph says octopuses are thought to be colorblind, yet they match their surroundings accurately.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-octopus-4",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "Few animals can vanish as quickly as an octopus. Its skin contains thousands of color-changing cells called chromatophores. Each one is a tiny, stretchy sac of pigment surrounded by muscles. When the muscles pull, the sac stretches open and the color spreads; when they relax, the color shrinks to a dot that is barely visible.\n\nBecause these cells are controlled directly by nerves, an octopus can change its appearance in a fraction of a second. It can also raise small bumps on its skin to match the texture of rocks or coral.\n\nScientists are still puzzled by one fact: most octopuses are thought to be colorblind, yet they match their surroundings with remarkable accuracy.",
+    "prompt": "As used in the passage, \"remarkable\" most nearly means",
+    "options": [
+      "extraordinary",
+      "ordinary",
+      "careless",
+      "occasional"
+    ],
+    "correctIndex": 0,
+    "explanation": "Remarkable means worth noticing because it is unusual; extraordinary.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-octopus-5",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Few animals can vanish as quickly as an octopus. Its skin contains thousands of color-changing cells called chromatophores. Each one is a tiny, stretchy sac of pigment surrounded by muscles. When the muscles pull, the sac stretches open and the color spreads; when they relax, the color shrinks to a dot that is barely visible.\n\nBecause these cells are controlled directly by nerves, an octopus can change its appearance in a fraction of a second. It can also raise small bumps on its skin to match the texture of rocks or coral.\n\nScientists are still puzzled by one fact: most octopuses are thought to be colorblind, yet they match their surroundings with remarkable accuracy.",
+    "prompt": "Which is the best title for this passage?",
+    "options": [
+      "The Octopus: A Master of Disguise",
+      "Life on a Coral Reef",
+      "How Fish Find Food",
+      "Why the Ocean Is Blue"
+    ],
+    "correctIndex": 0,
+    "explanation": "The whole passage explains how octopuses change color and texture to blend in.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-jemison-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "In September 1992, Mae Jemison became the first African American woman to travel into space, flying aboard the space shuttle Endeavour. Her path to orbit was anything but narrow. She earned a degree in chemical engineering from Stanford University, went on to become a medical doctor, and served as a doctor with the Peace Corps in West Africa.\n\nJemison also studied dance for many years, and she has often said that science and the arts both come from human creativity. After leaving NASA, she started a company to develop new technologies and created an international science camp for students.",
+    "prompt": "Which spacecraft did Jemison fly aboard?",
+    "options": [
+      "The space shuttle Endeavour",
+      "The space shuttle Columbia",
+      "Apollo 11",
+      "The International Space Station"
+    ],
+    "correctIndex": 0,
+    "explanation": "The first sentence says she flew \"aboard the space shuttle Endeavour.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-jemison-2",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "In September 1992, Mae Jemison became the first African American woman to travel into space, flying aboard the space shuttle Endeavour. Her path to orbit was anything but narrow. She earned a degree in chemical engineering from Stanford University, went on to become a medical doctor, and served as a doctor with the Peace Corps in West Africa.\n\nJemison also studied dance for many years, and she has often said that science and the arts both come from human creativity. After leaving NASA, she started a company to develop new technologies and created an international science camp for students.",
+    "prompt": "What does the author mean by saying Jemison's path to orbit was \"anything but narrow\"?",
+    "options": [
+      "She had many different interests and careers",
+      "She traveled a long distance to reach NASA",
+      "Her rocket followed a wide flight path",
+      "She almost did not become an astronaut"
+    ],
+    "correctIndex": 0,
+    "explanation": "The sentences that follow list engineering, medicine, the Peace Corps and dance: a wide range of interests.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-jemison-3",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "In September 1992, Mae Jemison became the first African American woman to travel into space, flying aboard the space shuttle Endeavour. Her path to orbit was anything but narrow. She earned a degree in chemical engineering from Stanford University, went on to become a medical doctor, and served as a doctor with the Peace Corps in West Africa.\n\nJemison also studied dance for many years, and she has often said that science and the arts both come from human creativity. After leaving NASA, she started a company to develop new technologies and created an international science camp for students.",
+    "prompt": "Based on the passage, Jemison would most likely agree that",
+    "options": [
+      "students can enjoy both science and the arts",
+      "dance is more important than engineering",
+      "doctors should not become astronauts",
+      "science camps are a waste of time"
+    ],
+    "correctIndex": 0,
+    "explanation": "She studied both, says both come from creativity, and created a science camp for students.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-jemison-4",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "In September 1992, Mae Jemison became the first African American woman to travel into space, flying aboard the space shuttle Endeavour. Her path to orbit was anything but narrow. She earned a degree in chemical engineering from Stanford University, went on to become a medical doctor, and served as a doctor with the Peace Corps in West Africa.\n\nJemison also studied dance for many years, and she has often said that science and the arts both come from human creativity. After leaving NASA, she started a company to develop new technologies and created an international science camp for students.",
+    "prompt": "What did Jemison do with the Peace Corps?",
+    "options": [
+      "She worked as a doctor in West Africa",
+      "She taught dance classes",
+      "She trained astronauts for NASA",
+      "She studied engineering at Stanford"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage says she \"served as a doctor with the Peace Corps in West Africa.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-sleep-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "Many middle and high schools in the United States start classes before 8:00 a.m. That schedule works against teenagers' bodies. During adolescence, the body's internal clock shifts later, so many teens do not feel sleepy until late at night. Waking at 6:00 a.m. leaves them short on sleep, which can hurt their concentration, mood, and health. For these reasons, the American Academy of Pediatrics has recommended that middle and high schools start at 8:30 a.m. or later.\n\nCritics worry that later start times would complicate bus routes and after-school sports. Those problems are real, but they can be solved. A student's ability to learn should come first.",
+    "prompt": "According to the passage, why do many teenagers have trouble falling asleep early?",
+    "options": [
+      "Their body's internal clock shifts later during adolescence",
+      "They drink too much water at night",
+      "Their bedrooms are too bright",
+      "They spend too long on homework"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage says: \"During adolescence, the body's internal clock shifts later.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-sleep-2",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Many middle and high schools in the United States start classes before 8:00 a.m. That schedule works against teenagers' bodies. During adolescence, the body's internal clock shifts later, so many teens do not feel sleepy until late at night. Waking at 6:00 a.m. leaves them short on sleep, which can hurt their concentration, mood, and health. For these reasons, the American Academy of Pediatrics has recommended that middle and high schools start at 8:30 a.m. or later.\n\nCritics worry that later start times would complicate bus routes and after-school sports. Those problems are real, but they can be solved. A student's ability to learn should come first.",
+    "prompt": "Which statement best expresses the author's main argument?",
+    "options": [
+      "Schools should start later so students can get enough sleep",
+      "Teenagers should go to bed earlier",
+      "After-school sports should be canceled",
+      "Bus routes are the biggest problem in schools"
+    ],
+    "correctIndex": 0,
+    "explanation": "The author explains why early starts hurt teens and concludes that learning should come first.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-sleep-3",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Many middle and high schools in the United States start classes before 8:00 a.m. That schedule works against teenagers' bodies. During adolescence, the body's internal clock shifts later, so many teens do not feel sleepy until late at night. Waking at 6:00 a.m. leaves them short on sleep, which can hurt their concentration, mood, and health. For these reasons, the American Academy of Pediatrics has recommended that middle and high schools start at 8:30 a.m. or later.\n\nCritics worry that later start times would complicate bus routes and after-school sports. Those problems are real, but they can be solved. A student's ability to learn should come first.",
+    "prompt": "How does the author respond to the critics' concerns?",
+    "options": [
+      "By admitting the problems are real but arguing they can be solved",
+      "By saying the critics are not telling the truth",
+      "By ignoring the concerns completely",
+      "By agreeing that schools should start earlier"
+    ],
+    "correctIndex": 0,
+    "explanation": "The author writes: \"Those problems are real, but they can be solved.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-sleep-4",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Many middle and high schools in the United States start classes before 8:00 a.m. That schedule works against teenagers' bodies. During adolescence, the body's internal clock shifts later, so many teens do not feel sleepy until late at night. Waking at 6:00 a.m. leaves them short on sleep, which can hurt their concentration, mood, and health. For these reasons, the American Academy of Pediatrics has recommended that middle and high schools start at 8:30 a.m. or later.\n\nCritics worry that later start times would complicate bus routes and after-school sports. Those problems are real, but they can be solved. A student's ability to learn should come first.",
+    "prompt": "The author mentions the American Academy of Pediatrics mainly to",
+    "options": [
+      "support the argument with an expert recommendation",
+      "describe how doctors treat sleep problems",
+      "explain how bus schedules are planned",
+      "show that most schools already start late"
+    ],
+    "correctIndex": 0,
+    "explanation": "A recommendation from a group of children's doctors makes the author's argument more convincing.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-sleep-5",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "Many middle and high schools in the United States start classes before 8:00 a.m. That schedule works against teenagers' bodies. During adolescence, the body's internal clock shifts later, so many teens do not feel sleepy until late at night. Waking at 6:00 a.m. leaves them short on sleep, which can hurt their concentration, mood, and health. For these reasons, the American Academy of Pediatrics has recommended that middle and high schools start at 8:30 a.m. or later.\n\nCritics worry that later start times would complicate bus routes and after-school sports. Those problems are real, but they can be solved. A student's ability to learn should come first.",
+    "prompt": "The tone of the passage is best described as",
+    "options": [
+      "persuasive",
+      "humorous",
+      "mournful",
+      "neutral"
+    ],
+    "correctIndex": 0,
+    "explanation": "The author takes a side and tries to convince the reader, so the tone is persuasive.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-speech-1",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "Mateo had practiced his speech for the student council election so many times that his little sister could recite it from memory. Still, when he stepped onto the auditorium stage, the words seemed to scatter like pigeons.\n\nHe looked out at three hundred faces and spotted his best friend, Jonah, giving him a thumbs-up from the second row. Mateo took a slow breath, glanced at the index card in his hand, and began. His voice shook during the first sentence, steadied by the second, and by the end he was smiling.\n\nHe did not know yet whether he would win, but walking off the stage, he felt taller than when he had walked on.",
+    "prompt": "Why could Mateo's little sister recite his speech?",
+    "options": [
+      "She had heard him practice it many times",
+      "She had written it for him",
+      "She had heard it at an earlier assembly",
+      "Their teacher had read it aloud"
+    ],
+    "correctIndex": 0,
+    "explanation": "He practiced \"so many times that his little sister could recite it from memory.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-speech-2",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Mateo had practiced his speech for the student council election so many times that his little sister could recite it from memory. Still, when he stepped onto the auditorium stage, the words seemed to scatter like pigeons.\n\nHe looked out at three hundred faces and spotted his best friend, Jonah, giving him a thumbs-up from the second row. Mateo took a slow breath, glanced at the index card in his hand, and began. His voice shook during the first sentence, steadied by the second, and by the end he was smiling.\n\nHe did not know yet whether he would win, but walking off the stage, he felt taller than when he had walked on.",
+    "prompt": "The phrase \"the words seemed to scatter like pigeons\" suggests that Mateo",
+    "options": [
+      "suddenly had trouble remembering his speech",
+      "was distracted by birds in the auditorium",
+      "decided to change his speech",
+      "was speaking too loudly"
+    ],
+    "correctIndex": 0,
+    "explanation": "Like pigeons flying off in every direction, the words he had memorized seemed to slip away.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-speech-3",
+    "section": "Reading",
+    "difficulty": "Standard",
+    "passage": "Mateo had practiced his speech for the student council election so many times that his little sister could recite it from memory. Still, when he stepped onto the auditorium stage, the words seemed to scatter like pigeons.\n\nHe looked out at three hundred faces and spotted his best friend, Jonah, giving him a thumbs-up from the second row. Mateo took a slow breath, glanced at the index card in his hand, and began. His voice shook during the first sentence, steadied by the second, and by the end he was smiling.\n\nHe did not know yet whether he would win, but walking off the stage, he felt taller than when he had walked on.",
+    "prompt": "What helped Mateo begin his speech?",
+    "options": [
+      "Seeing his friend's thumbs-up and taking a slow breath",
+      "Hearing the audience cheer his name",
+      "Reading the whole speech from a script",
+      "His sister standing beside him on stage"
+    ],
+    "correctIndex": 0,
+    "explanation": "He spotted Jonah's thumbs-up, took a slow breath, glanced at his card, \"and began.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-speech-4",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Mateo had practiced his speech for the student council election so many times that his little sister could recite it from memory. Still, when he stepped onto the auditorium stage, the words seemed to scatter like pigeons.\n\nHe looked out at three hundred faces and spotted his best friend, Jonah, giving him a thumbs-up from the second row. Mateo took a slow breath, glanced at the index card in his hand, and began. His voice shook during the first sentence, steadied by the second, and by the end he was smiling.\n\nHe did not know yet whether he would win, but walking off the stage, he felt taller than when he had walked on.",
+    "prompt": "What does the last sentence suggest about Mateo?",
+    "options": [
+      "He feels proud of himself whether or not he wins",
+      "He is sure he won the election",
+      "He grew taller during the speech",
+      "He regrets running for student council"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Felt taller\" means he felt proud and confident, even though he did not know the result yet.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-read-speech-5",
+    "section": "Reading",
+    "difficulty": "Challenge",
+    "passage": "Mateo had practiced his speech for the student council election so many times that his little sister could recite it from memory. Still, when he stepped onto the auditorium stage, the words seemed to scatter like pigeons.\n\nHe looked out at three hundred faces and spotted his best friend, Jonah, giving him a thumbs-up from the second row. Mateo took a slow breath, glanced at the index card in his hand, and began. His voice shook during the first sentence, steadied by the second, and by the end he was smiling.\n\nHe did not know yet whether he would win, but walking off the stage, he felt taller than when he had walked on.",
+    "prompt": "How do Mateo's feelings change during the passage?",
+    "options": [
+      "From nervous to confident",
+      "From confident to nervous",
+      "From angry to calm",
+      "From bored to excited"
+    ],
+    "correctIndex": 0,
+    "explanation": "His voice shakes at first, then steadies, and by the end he is smiling.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-15",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "The Golden Gate Bridge opened in 1937.",
+      "My brother and me walked to the bakery.",
+      "Please put the leftovers in the refrigerator.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "Use the subject pronoun I in a compound subject: \"My brother and I walked to the bakery.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-16",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "Each of the dogs has its own bowl.",
+      "We visited Yosemite National Park last July.",
+      "The flowers smells sweet after the rain.",
+      "No mistakes"
+    ],
+    "correctIndex": 2,
+    "explanation": "The plural subject flowers needs the plural verb smell: \"The flowers smell sweet.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-17",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "My aunt lives in Portland, Oregon.",
+      "Have you seen my blue scarf?",
+      "Neither of the cookies was burned.",
+      "No mistakes"
+    ],
+    "correctIndex": 3,
+    "explanation": "All three sentences are correct. Neither is singular, so \"Neither ... was\" is right.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-18",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "Mr. Chen asked, \"who brought the snacks?\"",
+      "The library closes at 6:00 p.m. on Fridays.",
+      "Our class planted three oak trees.",
+      "No mistakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "The first word of a quoted sentence is capitalized: \"Who brought the snacks?\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-19",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "Sara ran quick to catch the bus.",
+      "The museum's new exhibit features dinosaurs.",
+      "I would rather walk than ride.",
+      "No mistakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Ran is a verb, so it needs the adverb quickly: \"Sara ran quickly.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-20",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "The puppy wagged its tail.",
+      "Their going to the beach on Saturday.",
+      "We ate lunch under a shady tree.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "They're (they are) is needed: \"They're going to the beach.\" Their shows ownership.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-21",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "The wind howled all night.",
+      "Dad and I painted the fence.",
+      "Kim has went to the dentist twice this year.",
+      "No mistakes"
+    ],
+    "correctIndex": 2,
+    "explanation": "With has, use the past participle gone: \"Kim has gone to the dentist.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-22",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "We need eggs, flour, and sugar for the cake.",
+      "This is the most beautiful sunset I have ever seen.",
+      "The hikers reached the summit at noon.",
+      "No mistakes"
+    ],
+    "correctIndex": 3,
+    "explanation": "All three sentences are capitalized, punctuated and worded correctly.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-23",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "Lena's bike has a flat tire.",
+      "The students in the band practices every day.",
+      "Turn left at the next corner.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "The subject is students (plural), not band, so the verb is practice: \"The students in the band practice every day.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-24",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "My favorite holiday is Independence Day.",
+      "She speaks French and Japanese.",
+      "The Mississippi river flows into the Gulf of Mexico.",
+      "No mistakes"
+    ],
+    "correctIndex": 2,
+    "explanation": "River is part of the proper name, so it is capitalized: Mississippi River.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-25",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "Between the two puzzles, this one is hardest.",
+      "The baby giggled at the silly faces.",
+      "We waited for the rain to stop.",
+      "No mistakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "When comparing two things, use the comparative form: \"this one is harder.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-26",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "The sun set behind the hills.",
+      "Grandma knitted me a sweater.",
+      "I can't hardly hear the speaker.",
+      "No mistakes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Can't and hardly are both negatives. Write \"I can hardly hear the speaker.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-27",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "Whose backpack is this?",
+      "The crowd cheered when the runner crossed the finish line.",
+      "Ms. Patel teaches science at Lincoln Middle School.",
+      "No mistakes"
+    ],
+    "correctIndex": 3,
+    "explanation": "All three sentences are correct. Whose shows ownership, and school subjects such as science stay lowercase.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-28",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "The scissors are on the desk.",
+      "Laura lay the blanket on the grass.",
+      "We are going to visit our grandparents in May.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "To lay means to put something down; its past tense is laid: \"Laura laid the blanket on the grass.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-29",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "Me and Jada are on the same team.",
+      "The bread was baked this morning.",
+      "Look out for ice on the sidewalk.",
+      "No mistakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Use the subject pronoun: \"Jada and I are on the same team.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-30",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "The cat hid under the bed.",
+      "The news are on at six o'clock.",
+      "Our science fair is next Thursday.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "News is singular even though it ends in s: \"The news is on at six o'clock.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-31",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "On saturday, we visited the farmers' market.",
+      "The bus was late again this morning.",
+      "I borrowed two books from the library.",
+      "No mistakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Days of the week are capitalized: Saturday.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-32",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "The dog barked loudly at the mail carrier.",
+      "Every one of the players were tired.",
+      "We should leave soon.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "The subject is one, which is singular: \"Every one of the players was tired.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-33",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "She doesn't like spicy food.",
+      "My mother works as a nurse.",
+      "The two kittens chased its tails.",
+      "No mistakes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Kittens is plural, so the pronoun must be plural: \"chased their tails.\"",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-34",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in capitalization, punctuation, or usage. If you find no mistake, choose D.",
+    "options": [
+      "I've already finished my homework.",
+      "The airplane landed safely in Denver, Colorado.",
+      "Who is coming to the party?",
+      "No mistakes"
+    ],
+    "correctIndex": 3,
+    "explanation": "All three sentences are capitalized, punctuated and worded correctly.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-35",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "We received a letter from the school.",
+      "The weather was beautiful yesterday.",
+      "She was embarassed by the mistake.",
+      "No mistakes"
+    ],
+    "correctIndex": 2,
+    "explanation": "Embarrassed is spelled with two r's and two s's: e-m-b-a-r-r-a-s-s-e-d.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-36",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "The library is quiet in the morning.",
+      "Our nieghbor has a vegetable garden.",
+      "I finally finished the puzzle.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "The correct spelling is neighbor (e before i).",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-37",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "The goverment passed a new law.",
+      "The museum has a separate entrance.",
+      "Please describe your favorite meal.",
+      "No mistakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Government has an n before the m: g-o-v-e-r-n-m-e-n-t.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-38",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "The necessary supplies arrived on time.",
+      "We will definitely visit again.",
+      "His knowledge of history is impressive.",
+      "No mistakes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Necessary, definitely and knowledge are all spelled correctly.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-39",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "The tomatoes are ripe.",
+      "She keeps a calender on her desk.",
+      "The athlete trained every morning.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "The correct spelling is calendar, ending in -ar.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-40",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "Our class went on a field trip.",
+      "The restaurant was crowded.",
+      "That is truely a great idea.",
+      "No mistakes"
+    ],
+    "correctIndex": 2,
+    "explanation": "True drops its e before -ly: truly.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-41",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "The begining of the movie was slow.",
+      "Wednesday is my busiest day.",
+      "The committee will meet tomorrow.",
+      "No mistakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "Beginning doubles the n: b-e-g-i-n-n-i-n-g.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-42",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "I recommend the vegetable soup.",
+      "We drove through a long tunnel.",
+      "Occasionally, it snows in the mountains.",
+      "No mistakes"
+    ],
+    "correctIndex": 3,
+    "explanation": "Recommend, tunnel and occasionally are all spelled correctly.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-43",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "The judge made a fair decision.",
+      "He was greatful for the help.",
+      "She is a talented musician.",
+      "No mistakes"
+    ],
+    "correctIndex": 1,
+    "explanation": "The correct spelling is grateful.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-44",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Look for errors in spelling. If you find no mistake, choose D.",
+    "options": [
+      "The scientist made an important discovary.",
+      "Our team practices in the gymnasium.",
+      "The parade will go down Market Street.",
+      "No mistakes"
+    ],
+    "correctIndex": 0,
+    "explanation": "The correct spelling is discovery.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-comp-1",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Choose the word or words that best join the two thoughts.\nThe trail was steep and rocky; ___, we reached the top before sunset.",
+    "options": [
+      "nevertheless",
+      "therefore",
+      "for example",
+      "similarly"
+    ],
+    "correctIndex": 0,
+    "explanation": "The second thought is a surprise given the first, so a contrast word is needed: nevertheless.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-comp-2",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Choose the word or words that best join the two thoughts.\nMaya studied every night for a week; ___, she earned the highest score in the class.",
+    "options": [
+      "as a result",
+      "however",
+      "on the other hand",
+      "instead"
+    ],
+    "correctIndex": 0,
+    "explanation": "Her high score was caused by her studying, so a cause-and-effect phrase fits: as a result.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-comp-3",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Choose the word or words that best join the two thoughts.\nThe library will be closed on Monday; ___, the book drop will stay open.",
+    "options": [
+      "however",
+      "therefore",
+      "for instance",
+      "consequently"
+    ],
+    "correctIndex": 0,
+    "explanation": "The second thought contrasts with the first, so however is correct.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-comp-4",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which sentence fits best under the topic \"How to Care for a Houseplant\"?",
+    "options": [
+      "Water it when the top inch of soil feels dry.",
+      "Many plants grow in the rain forest.",
+      "Some people are allergic to flowers.",
+      "Cactuses can live for many years."
+    ],
+    "correctIndex": 0,
+    "explanation": "Only the first sentence gives an instruction for caring for a houseplant.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-comp-5",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which sentence does NOT belong in this paragraph?\n(1) Recycling helps reduce the amount of trash in landfills. (2) Paper, glass, and aluminum can all be recycled. (3) My favorite color is green. (4) Many cities provide special bins for recyclables.",
+    "options": [
+      "Sentence 1",
+      "Sentence 2",
+      "Sentence 3",
+      "Sentence 4"
+    ],
+    "correctIndex": 2,
+    "explanation": "Every sentence is about recycling except sentence 3.",
+    "source": "Practice (original)",
+    "keepOrder": true
+  },
+  {
+    "id": "hspt-lang-comp-6",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which sentence is written most clearly?",
+    "options": [
+      "Carlos fed the dog before he left for school.",
+      "Before leaving for school, the dog was fed by Carlos.",
+      "Carlos, before he left for school, the dog he fed.",
+      "The dog before school by Carlos was fed."
+    ],
+    "correctIndex": 0,
+    "explanation": "The first sentence is clear and direct. In the second, \"Before leaving for school\" wrongly describes the dog.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-comp-7",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which would be the best topic sentence for this paragraph?\n___. Their wings carry them over mountains and oceans. Some travel thousands of miles to spend the winter in warmer places. In spring, many return to the same nesting areas.",
+    "options": [
+      "Many birds make long journeys each year.",
+      "Birds have hollow bones.",
+      "Some people enjoy bird-watching.",
+      "Penguins cannot fly."
+    ],
+    "correctIndex": 0,
+    "explanation": "Every detail in the paragraph is about birds traveling long distances, which the first choice introduces.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-comp-8",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which group of words is a complete sentence?",
+    "options": [
+      "The bus arrived late.",
+      "Running down the hallway.",
+      "Because the bell rang early.",
+      "The tall girl with the red umbrella."
+    ],
+    "correctIndex": 0,
+    "explanation": "Only \"The bus arrived late.\" has a subject and a verb and expresses a complete thought.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-comp-9",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which of these is a run-on sentence?",
+    "options": [
+      "It rained all day we stayed inside.",
+      "It rained all day, so we stayed inside.",
+      "Because it rained all day, we stayed inside.",
+      "It rained all day; we stayed inside."
+    ],
+    "correctIndex": 0,
+    "explanation": "The first choice joins two complete sentences with no punctuation or joining word.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-comp-10",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which sentence would best conclude a paragraph about the benefits of regular exercise?",
+    "options": [
+      "Clearly, staying active helps people feel better in body and mind.",
+      "Some people prefer swimming to running.",
+      "Gyms often charge a monthly fee.",
+      "The first Olympic Games were held in ancient Greece."
+    ],
+    "correctIndex": 0,
+    "explanation": "A conclusion sums up the main idea, the benefits of exercise.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-comma-series",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Choose the sentence that is punctuated correctly.",
+    "options": [
+      "The recipe calls for flour, eggs, milk, and butter.",
+      "The recipe calls for: flour, eggs, milk, and butter.",
+      "The recipe calls for flour eggs milk and butter.",
+      "The recipe, calls for flour, eggs, milk, and butter."
+    ],
+    "correctIndex": 0,
+    "explanation": "Items in a series are separated by commas. No colon or comma belongs between a verb and its object.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-past-perfect",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which sentence uses the correct verb form?",
+    "options": [
+      "By the time we arrived, the movie had already started.",
+      "By the time we arrived, the movie has already started.",
+      "By the time we arrived, the movie already starts.",
+      "By the time we arrived, the movie had already start."
+    ],
+    "correctIndex": 0,
+    "explanation": "An action finished before another past action uses had plus the past participle: had started.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-caps-places",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Choose the sentence with correct capitalization.",
+    "options": [
+      "My grandmother grew up in Texas, near the Rio Grande.",
+      "My Grandmother grew up in Texas, near the Rio Grande.",
+      "My grandmother grew up in texas, near the Rio Grande.",
+      "My grandmother grew up in Texas, near the rio grande."
+    ],
+    "correctIndex": 0,
+    "explanation": "Names of places such as Texas and the Rio Grande are capitalized. Grandmother is lowercase after my.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-quotes",
+    "section": "Language",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which sentence uses quotation marks correctly?",
+    "options": [
+      "\"Wait for me,\" called Ana.",
+      "\"Wait for me\", called Ana.",
+      "\"Wait for me, called Ana.\"",
+      "Wait for me, \"called Ana.\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Quotation marks go around only the spoken words, and the comma goes inside the closing quotation mark.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-affect",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Choose the sentence that uses the correct word.",
+    "options": [
+      "The loud music affected my concentration.",
+      "The loud music effected my concentration.",
+      "The loud music affect my concentration.",
+      "The loud music effects my concentration."
+    ],
+    "correctIndex": 0,
+    "explanation": "Affect is the verb meaning \"to influence,\" and the past tense affected matches the sentence.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "hspt-lang-object-pronoun",
+    "section": "Language",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Choose the sentence that uses the correct pronoun.",
+    "options": [
+      "Ms. Rivera gave Tomas and me the art supplies.",
+      "Ms. Rivera gave Tomas and I the art supplies.",
+      "Ms. Rivera gave Tomas and myself the art supplies.",
+      "Ms. Rivera gave I and Tomas the art supplies."
+    ],
+    "correctIndex": 0,
+    "explanation": "Tomas and me receive the supplies, so the object pronoun me is correct. Test it alone: \"gave me the art supplies.\"",
+    "source": "Practice (original)"
+  }
+]

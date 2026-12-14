@@ -1,0 +1,10 @@
+node_modules/
+dist/
+screenshots/
+*.log
+.env
+.env.*
+# Upload copies of dist/ for Netlify, and local editor/agent settings
+sf-prep-site/
+sf-prep-site.zip
+.claude/

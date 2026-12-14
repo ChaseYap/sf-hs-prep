@@ -1,0 +1,738 @@
+[
+  {
+    "id": "star-alg-01",
+    "section": "Star Math: Algebra & Functions",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Ana claims that for every positive whole number n, the value of n² + n + 11 is a prime number. Which value of n is a counterexample that proves her claim false?",
+    "options": [
+      "n = 10",
+      "n = 3",
+      "n = 4",
+      "n = 6"
+    ],
+    "correctIndex": 0,
+    "explanation": "n = 3 gives 23, n = 4 gives 31 and n = 6 gives 53, which are all prime. n = 10 gives 100 + 10 + 11 = 121 = 11 × 11, which is not prime, so it disproves the claim.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-alg-02",
+    "section": "Star Math: Algebra & Functions",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "What is the y-intercept of the graph of 3x + 4y = 20?",
+    "options": [
+      "5",
+      "20",
+      "20/3",
+      "−5"
+    ],
+    "correctIndex": 0,
+    "explanation": "Set x = 0: 4y = 20, so y = 5. (20/3 is the x-intercept.)",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-alg-03",
+    "section": "Star Math: Algebra & Functions",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "A bike shop charges a $15 helmet fee plus $12 per hour to rent a bike, so the total cost is c = 15 + 12h. Leo paid $75. For how many hours did he rent the bike?",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "correctIndex": 0,
+    "explanation": "75 = 15 + 12h, so 60 = 12h and h = 5 hours.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-alg-04",
+    "section": "Star Math: Algebra & Functions",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which equation is equivalent to 3x − 4(2x − 5) = 9x?",
+    "options": [
+      "−5x + 20 = 9x",
+      "−5x − 20 = 9x",
+      "−5x − 5 = 9x",
+      "11x + 20 = 9x"
+    ],
+    "correctIndex": 0,
+    "explanation": "Distribute −4 to both terms: −4 × 2x = −8x and −4 × (−5) = +20. Then 3x − 8x + 20 = 9x, so −5x + 20 = 9x.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-alg-05",
+    "section": "Star Math: Algebra & Functions",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which number does NOT have a reciprocal?",
+    "options": [
+      "0",
+      "−1",
+      "1",
+      "1/2"
+    ],
+    "correctIndex": 0,
+    "explanation": "Division by zero is undefined, so 0 has no multiplicative inverse (reciprocal).",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-alg-06",
+    "section": "Star Math: Algebra & Functions",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "What is the equation of the line that has a slope of 3 and passes through the point (2, −7)?",
+    "options": [
+      "y = 3x − 13",
+      "y = 3x − 1",
+      "y = 3x − 7",
+      "y = 3x + 13"
+    ],
+    "correctIndex": 0,
+    "explanation": "Use y = mx + b: −7 = 3(2) + b, so b = −13 and the line is y = 3x − 13.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-alg-07",
+    "section": "Star Math: Algebra & Functions",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Given: x² − x − 12 = 0\nStep 1: (x − 4)(x + 3) = 0\nStep 2: x − 4 = 0 or x + 3 = 0\nStep 3: x = 4 or x = −3\n\nWhich property of real numbers justifies Step 2?",
+    "options": [
+      "Zero Product Property",
+      "Distributive Property",
+      "Associative Property of Multiplication",
+      "Commutative Property of Addition"
+    ],
+    "correctIndex": 0,
+    "explanation": "If a product of two factors equals zero, at least one of the factors must equal zero. That is the Zero Product Property.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-alg-08",
+    "section": "Star Math: Algebra & Functions",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Consider the statement: \"The opposite of a number is less than the number.\" When is this statement true?",
+    "options": [
+      "Only when the number is positive",
+      "Always",
+      "Never",
+      "Only when the number is negative"
+    ],
+    "correctIndex": 0,
+    "explanation": "For 5: −5 < 5 (true). For 0: 0 < 0 (false). For −5: 5 < −5 (false). So it is true only for positive numbers.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-alg-09",
+    "section": "Star Math: Algebra & Functions",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "What is the multiplicative inverse of −2?",
+    "options": [
+      "−1/2",
+      "2",
+      "1/2",
+      "−2"
+    ],
+    "correctIndex": 0,
+    "explanation": "A number times its multiplicative inverse equals 1: (−2) × (−1/2) = 1.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-geo-01",
+    "section": "Star Math: Geometry & Data",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "Which set of numbers could be the side lengths of a triangle?",
+    "options": [
+      "4, 6, 9",
+      "3, 4, 8",
+      "5, 5, 10",
+      "2, 7, 10"
+    ],
+    "correctIndex": 0,
+    "explanation": "The two shorter sides must add up to more than the longest side. 4 + 6 = 10 is more than 9. The others fail: 3 + 4 = 7 is not more than 8, 5 + 5 = 10 is not more than 10, and 2 + 7 = 9 is not more than 10.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-geo-02",
+    "section": "Star Math: Geometry & Data",
+    "difficulty": "Standard",
+    "passage": null,
+    "prompt": "A circle has a diameter of 18 centimeters. Point Q is in the same plane as the circle and is 9 centimeters from its center. Which best describes the location of point Q?",
+    "options": [
+      "Point Q must be on the circle",
+      "Point Q must be inside the circle",
+      "Point Q must be outside the circle",
+      "Point Q could be inside or outside the circle"
+    ],
+    "correctIndex": 0,
+    "explanation": "The radius is 18 ÷ 2 = 9 cm. Every point exactly one radius from the center lies on the circle.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-geo-03",
+    "section": "Star Math: Geometry & Data",
+    "difficulty": "Challenge",
+    "passage": null,
+    "prompt": "Which pair of triangles MUST be similar?",
+    "options": [
+      "Two right triangles that each have a 40° angle",
+      "Two isosceles triangles",
+      "Two obtuse triangles",
+      "Two triangles with the same perimeter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each right triangle has angles of 90°, 40° and 50°. Two pairs of equal angles are enough for similarity (AA). The other pairs can have different angles.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-imperturbable",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Advanced",
+    "passage": "Despite the prosecutor's relentless questioning, the witness remained **imperturbable**, answering each query in a calm, measured voice.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Unflappable and calm",
+      "Easily agitated",
+      "Overly talkative",
+      "Visibly confused"
+    ],
+    "correctIndex": 0,
+    "explanation": "The context clues 'Despite... relentless questioning' and 'calm, measured voice' show imperturbable means unable to be upset or excited.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-exacerbate",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "Because the new transit proposal would **exacerbate** downtown congestion rather than ease it, the city council voted to revise the route.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Worsen",
+      "Eliminate",
+      "Measure",
+      "Celebrate"
+    ],
+    "correctIndex": 0,
+    "explanation": "'Rather than ease it' sets up a direct contrast, indicating exacerbate means to make a problem worse.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-accessible",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "Although Dr. Lin's lecture covered advanced quantum mechanics, her use of everyday analogies made the concepts **accessible** to eighth graders.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Easy to understand",
+      "Impossible to reach",
+      "Strictly confidential",
+      "Unnecessarily long"
+    ],
+    "correctIndex": 0,
+    "explanation": "Using everyday analogies helped eighth graders grasp complex ideas, meaning 'accessible' here means comprehensible.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-candor",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Advanced",
+    "passage": "The historian's account was praised for its **candor**, openly acknowledging both the triumphs and the missteps of the expedition's leaders.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Outspoken honesty",
+      "Poetic exaggeration",
+      "Secretive tone",
+      "Chronological order"
+    ],
+    "correctIndex": 0,
+    "explanation": "'Openly acknowledging both the triumphs and the missteps' defines candor as frankness and honesty.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-panacea",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "Rather than offering a **panacea** for every urban housing challenge, the pilot program was designed to test one targeted zoning reform.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Universal cure-all",
+      "Minor obstacle",
+      "Financial penalty",
+      "Temporary shelter"
+    ],
+    "correctIndex": 0,
+    "explanation": "Contrasted with 'one targeted zoning reform', a panacea is a solution or remedy for all difficulties.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-spontaneity",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "The violinist's performance was technically flawless, yet critics felt it lacked the **spontaneity** that makes live music feel thrillingly unpredictable.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Unplanned freshness",
+      "Strict discipline",
+      "Loud volume",
+      "Historical accuracy"
+    ],
+    "correctIndex": 0,
+    "explanation": "The clue 'thrillingly unpredictable' points directly to spontaneity—acting from natural impulse without rigid scripting.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-sustained",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Advanced",
+    "passage": "Once the initial excitement subsided, the committee realized that maintaining the community garden would require **sustained** volunteer effort over many years.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Continuous and steady",
+      "Occasional and brief",
+      "Reluctant and forced",
+      "Experimental and risky"
+    ],
+    "correctIndex": 0,
+    "explanation": "'Over many years' clarifies that sustained means continuing for an extended period without interruption.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-trivial",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "Far from being **trivial**, the half-second improvement in reaction time proved decisive in the championship relay.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Insignificant",
+      "Exhausting",
+      "Controversial",
+      "Predictable"
+    ],
+    "correctIndex": 0,
+    "explanation": "'Far from being..., [it] proved decisive' shows trivial means of little value or importance.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-corroborate",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "To **corroborate** the eyewitness testimony, detectives reviewed timestamped security footage from three neighboring storefronts.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Confirm with evidence",
+      "Contradict publicly",
+      "Dismiss quickly",
+      "Memorize verbatim"
+    ],
+    "correctIndex": 0,
+    "explanation": "Reviewing independent security footage serves to verify or confirm ('corroborate') the testimony.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-mitigate",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Advanced",
+    "passage": "The architect intentionally left the cedar beams exposed, believing their natural grain would **mitigate** the starkness of the concrete walls.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Soften or lessen",
+      "Magnify",
+      "Conceal completely",
+      "Imitate"
+    ],
+    "correctIndex": 0,
+    "explanation": "Warm wood grain softens ('mitigates') the harshness of bare concrete.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-laconic",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "Known for his **laconic** replies, the veteran coach answered a five-minute press question with a single three-word sentence.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Using very few words",
+      "Overly emotional",
+      "Sarcastic and loud",
+      "Carefully rehearsed"
+    ],
+    "correctIndex": 0,
+    "explanation": "Answering a long question with 'a single three-word sentence' shows that laconic means using very few words.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-pragmatic",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "While her opponent relied on dramatic slogans, Maya built her campaign on **pragmatic** policies backed by city budget data.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Practical and realistic",
+      "Idealistic and vague",
+      "Aggressive and risky",
+      "Traditional and rigid"
+    ],
+    "correctIndex": 0,
+    "explanation": "Contrasted with 'dramatic slogans' and supported by budget data, pragmatic means dealing with things sensibly and realistically.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-parks-1",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Challenge",
+    "passage": "While early urban planners viewed city parks merely as ornamental escapes from industrial streets, modern ecologists recognize them as vital biodiversity corridors. In San Francisco, Golden Gate Park's patchwork of meadows, lakes, and wooded groves provides migratory songbirds with essential refueling stops along the Pacific Flyway—proving that even heavily visited urban landscapes can sustain complex food webs.",
+    "prompt": "How does the author contrast past and present views of city parks?",
+    "options": [
+      "From purely decorative spaces to functional habitats supporting wildlife",
+      "From expensive public burdens to profitable tourist attractions",
+      "From dangerous wilderness areas to safe recreational zones",
+      "From private estates to democratic community gardens"
+    ],
+    "correctIndex": 0,
+    "explanation": "The opening sentence contrasts 'ornamental escapes' (past) with 'vital biodiversity corridors' (present).",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-parks-2",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Advanced",
+    "passage": "While early urban planners viewed city parks merely as ornamental escapes from industrial streets, modern ecologists recognize them as vital biodiversity corridors. In San Francisco, Golden Gate Park's patchwork of meadows, lakes, and wooded groves provides migratory songbirds with essential refueling stops along the Pacific Flyway—proving that even heavily visited urban landscapes can sustain complex food webs.",
+    "prompt": "Which inference is best supported by the author's description of the Pacific Flyway?",
+    "options": [
+      "Removing urban green spaces could disrupt bird migration across a broader region",
+      "Migratory birds prefer cities over untouched rural forests",
+      "Golden Gate Park is the only habitat left in Northern California",
+      "Songbirds remain in San Francisco year-round without migrating"
+    ],
+    "correctIndex": 0,
+    "explanation": "Because parks serve as 'essential refueling stops' along a migratory route, losing them would affect migrating populations.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-scifi-1",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Challenge",
+    "passage": "Critics often dismiss science fiction as escapist fantasy detached from real-world concerns. Yet the genre's most enduring works—from Mary Shelley's Frankenstein to Ursula K. Le Guin's The Dispossessed—use speculative worlds as a magnifying glass to examine contemporary ethics, governance, and human responsibility. By estranging readers from familiar settings, science fiction invites them to question assumptions they might otherwise accept uncritically.",
+    "prompt": "What is the rhetorical function of the metaphor 'a magnifying glass' in the second sentence?",
+    "options": [
+      "To show how speculative settings bring real ethical and social issues into sharper focus",
+      "To argue that science fiction writers focus only on tiny, trivial details",
+      "To suggest that historical novels are less accurate than futuristic ones",
+      "To criticize readers who overlook scientific inaccuracies in fiction"
+    ],
+    "correctIndex": 0,
+    "explanation": "A magnifying glass enlarges and clarifies—mirroring how unfamiliar worlds help readers examine real-world ethics more closely.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-scifi-2",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Advanced",
+    "passage": "Critics often dismiss science fiction as escapist fantasy detached from real-world concerns. Yet the genre's most enduring works—from Mary Shelley's Frankenstein to Ursula K. Le Guin's The Dispossessed—use speculative worlds as a magnifying glass to examine contemporary ethics, governance, and human responsibility. By estranging readers from familiar settings, science fiction invites them to question assumptions they might otherwise accept uncritically.",
+    "prompt": "The author's tone toward science fiction can best be described as",
+    "options": [
+      "defensive and appreciative",
+      "skeptical and detached",
+      "nostalgic and melancholic",
+      "sarcastic and dismissive"
+    ],
+    "correctIndex": 0,
+    "explanation": "The author pushes back against critics who dismiss the genre ('Yet...') while praising its ability to spark critical reflection.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-vents-1",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Standard",
+    "passage": "When scientists first explored hydrothermal vents along the Galápagos Rift in 1977, they expected to find a barren seafloor devoid of sunlight. Instead, they encountered dense communities of giant tube worms, clams, and mussels clustered around cracks where warm, mineral-rich water seeped out of the seafloor into the near-freezing deep ocean. Rather than relying on photosynthesis, bacteria at the base of this food web perform chemosynthesis—using the chemical energy in hydrogen sulfide to make food.",
+    "prompt": "Why were scientists surprised by the ecosystems around hydrothermal vents?",
+    "options": [
+      "Complex life was thriving without sunlight to drive photosynthesis",
+      "The ocean water at that depth was completely fresh rather than salty",
+      "The tube worms migrated daily to the ocean surface",
+      "The vent water was too cold for any bacteria to survive"
+    ],
+    "correctIndex": 0,
+    "explanation": "Without sunlight, scientists expected a barren seafloor, not an ecosystem powered by chemical energy (chemosynthesis).",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-vents-2",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Advanced",
+    "passage": "When scientists first explored hydrothermal vents along the Galápagos Rift in 1977, they expected to find a barren seafloor devoid of sunlight. Instead, they encountered dense communities of giant tube worms, clams, and mussels clustered around cracks where warm, mineral-rich water seeped out of the seafloor into the near-freezing deep ocean. Rather than relying on photosynthesis, bacteria at the base of this food web perform chemosynthesis—using the chemical energy in hydrogen sulfide to make food.",
+    "prompt": "What broader scientific principle does this discovery illustrate?",
+    "options": [
+      "Life can adapt to extreme environments using alternative energy pathways",
+      "All marine organisms require warm water to reproduce",
+      "Deep-sea trenches contain more biodiversity than coral reefs",
+      "Photosynthesis is unnecessary for surface plants"
+    ],
+    "correctIndex": 0,
+    "explanation": "The vent communities get their energy from chemicals instead of sunlight, showing that life can find other ways to make food in extreme places.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-meager",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Standard",
+    "passage": "After the long drought, the farmers' harvest was so **meager** that it barely filled a single truck.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Very small in amount",
+      "Unusually large",
+      "Carefully planned",
+      "Sold quickly"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Barely filled a single truck\" after a drought shows the harvest was very small.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-ambivalent",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Advanced",
+    "passage": "Lena felt **ambivalent** about moving to a new city: she was excited to explore, but sad to leave her friends.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Having mixed feelings",
+      "Completely certain",
+      "Extremely angry",
+      "Totally uninterested"
+    ],
+    "correctIndex": 0,
+    "explanation": "She feels both excited and sad, which is what ambivalent means.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-conspicuous",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "Wearing a bright orange jacket in the quiet library, Jamal felt **conspicuous** among the readers dressed in gray and navy.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Easily noticed",
+      "Well hidden",
+      "Very comfortable",
+      "Slightly cold"
+    ],
+    "correctIndex": 0,
+    "explanation": "A bright orange jacket among gray and navy clothes would stand out, so conspicuous means easily noticed.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-benign",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "The doctor reassured the family that the small lump was **benign** and would not spread or cause harm.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Harmless",
+      "Dangerous",
+      "Painful",
+      "Contagious"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"Would not spread or cause harm\" explains that benign means harmless.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-ominous",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Standard",
+    "passage": "The **ominous** dark clouds rolling over the hills warned the hikers that a storm was coming.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Threatening",
+      "Cheerful",
+      "Distant",
+      "Colorful"
+    ],
+    "correctIndex": 0,
+    "explanation": "Clouds that warn of a coming storm are threatening.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-diminish",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Standard",
+    "passage": "As the runners climbed the final hill, their energy began to **diminish**, and several of them slowed to a walk.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Decrease",
+      "Grow",
+      "Return",
+      "Explode"
+    ],
+    "correctIndex": 0,
+    "explanation": "Runners slowing to a walk shows their energy was decreasing.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-resolute",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Challenge",
+    "passage": "Despite three failed attempts, Priya remained **resolute**, practicing the routine until she landed it perfectly.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "Determined",
+      "Discouraged",
+      "Careless",
+      "Forgetful"
+    ],
+    "correctIndex": 0,
+    "explanation": "She kept practicing after failing, which shows she was determined.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-vocab-novel",
+    "section": "Star Reading: Vocab in Context",
+    "difficulty": "Advanced",
+    "passage": "For the egg-drop contest, the engineers proposed a **novel** design that no other team had tried: folded paper instead of foam.",
+    "prompt": "Based on the context of the sentence above, what is the best meaning of the bolded word?",
+    "options": [
+      "New and original",
+      "Long and boring",
+      "Written like a book",
+      "Expensive and complex"
+    ],
+    "correctIndex": 0,
+    "explanation": "\"That no other team had tried\" shows novel here means new and original, not a kind of book.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-keeper-1",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Challenge",
+    "passage": "Every evening for thirty years, Mr. Okafor climbed the 112 steps of the lighthouse to light the lamp. When the town replaced the lamp with an automatic light, the mayor thanked him at a small ceremony and handed him a plaque.\n\nThat night, Mr. Okafor sat on his porch and watched the beam sweep across the water without him. Around nine o'clock, out of habit, he stood up and reached for his coat. Then he laughed softly, hung it back on its hook, and put the kettle on instead.",
+    "prompt": "Why does Mr. Okafor reach for his coat around nine o'clock?",
+    "options": [
+      "He is used to going to light the lamp at that time",
+      "He feels cold sitting on the porch",
+      "He is leaving for the mayor's ceremony",
+      "He wants to take a walk by the water"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage says he reached for it \"out of habit,\" after thirty years of tending the lamp every evening.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-keeper-2",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Advanced",
+    "passage": "Every evening for thirty years, Mr. Okafor climbed the 112 steps of the lighthouse to light the lamp. When the town replaced the lamp with an automatic light, the mayor thanked him at a small ceremony and handed him a plaque.\n\nThat night, Mr. Okafor sat on his porch and watched the beam sweep across the water without him. Around nine o'clock, out of habit, he stood up and reached for his coat. Then he laughed softly, hung it back on its hook, and put the kettle on instead.",
+    "prompt": "What does the way Mr. Okafor \"laughed softly\" suggest?",
+    "options": [
+      "He is accepting the change with gentle humor",
+      "He is angry about losing his job",
+      "He thinks the automatic light is broken",
+      "He is laughing at the mayor's speech"
+    ],
+    "correctIndex": 0,
+    "explanation": "He laughs at his own habit and calmly makes tea instead, which shows quiet acceptance.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-keeper-3",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Challenge",
+    "passage": "Every evening for thirty years, Mr. Okafor climbed the 112 steps of the lighthouse to light the lamp. When the town replaced the lamp with an automatic light, the mayor thanked him at a small ceremony and handed him a plaque.\n\nThat night, Mr. Okafor sat on his porch and watched the beam sweep across the water without him. Around nine o'clock, out of habit, he stood up and reached for his coat. Then he laughed softly, hung it back on its hook, and put the kettle on instead.",
+    "prompt": "Which theme is best supported by the passage?",
+    "options": [
+      "Letting go of a long-held routine can be bittersweet",
+      "Technology always makes people unhappy",
+      "Hard work is rarely rewarded",
+      "Small towns refuse to change"
+    ],
+    "correctIndex": 0,
+    "explanation": "He misses his routine but accepts the change with a laugh: both sad and sweet. His work was rewarded with a plaque.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-keeper-4",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Advanced",
+    "passage": "Every evening for thirty years, Mr. Okafor climbed the 112 steps of the lighthouse to light the lamp. When the town replaced the lamp with an automatic light, the mayor thanked him at a small ceremony and handed him a plaque.\n\nThat night, Mr. Okafor sat on his porch and watched the beam sweep across the water without him. Around nine o'clock, out of habit, he stood up and reached for his coat. Then he laughed softly, hung it back on its hook, and put the kettle on instead.",
+    "prompt": "The detail \"watched the beam sweep across the water without him\" mainly emphasizes",
+    "options": [
+      "that the lighthouse no longer needs Mr. Okafor",
+      "how bright the new light is",
+      "that the lighthouse is broken",
+      "how far the beam can travel"
+    ],
+    "correctIndex": 0,
+    "explanation": "The words \"without him\" stress that the light now works on its own.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-heat-1",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Standard",
+    "passage": "On a summer afternoon, a city can be several degrees warmer than the countryside around it. Scientists call this the urban heat island effect. Dark roofs and asphalt absorb sunlight and release the heat slowly, while tall buildings block breezes and air conditioners pump warm air outside.\n\nSome cities are fighting back by painting roofs white, planting street trees, and replacing parking lots with parks. Trees help in two ways: their shade keeps surfaces cool, and water evaporating from their leaves cools the surrounding air.",
+    "prompt": "According to the passage, why do dark roofs make cities hotter?",
+    "options": [
+      "They absorb sunlight and release the heat slowly",
+      "They reflect sunlight onto the streets",
+      "They trap rainwater on top of buildings",
+      "They blow warm air into the streets"
+    ],
+    "correctIndex": 0,
+    "explanation": "The passage says dark roofs and asphalt \"absorb sunlight and release the heat slowly.\"",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-heat-2",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Challenge",
+    "passage": "On a summer afternoon, a city can be several degrees warmer than the countryside around it. Scientists call this the urban heat island effect. Dark roofs and asphalt absorb sunlight and release the heat slowly, while tall buildings block breezes and air conditioners pump warm air outside.\n\nSome cities are fighting back by painting roofs white, planting street trees, and replacing parking lots with parks. Trees help in two ways: their shade keeps surfaces cool, and water evaporating from their leaves cools the surrounding air.",
+    "prompt": "Which change would the author most likely support for a hot neighborhood?",
+    "options": [
+      "Planting trees along the sidewalks",
+      "Paving a grassy field for parking",
+      "Painting rooftops black",
+      "Adding more air conditioners outdoors"
+    ],
+    "correctIndex": 0,
+    "explanation": "The author lists planting street trees as one way cities are fighting the heat. The other choices would make it worse.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-heat-3",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Advanced",
+    "passage": "On a summer afternoon, a city can be several degrees warmer than the countryside around it. Scientists call this the urban heat island effect. Dark roofs and asphalt absorb sunlight and release the heat slowly, while tall buildings block breezes and air conditioners pump warm air outside.\n\nSome cities are fighting back by painting roofs white, planting street trees, and replacing parking lots with parks. Trees help in two ways: their shade keeps surfaces cool, and water evaporating from their leaves cools the surrounding air.",
+    "prompt": "How is the passage mainly organized?",
+    "options": [
+      "It describes a problem, its causes, and possible solutions",
+      "It tells events in the order they happened",
+      "It compares two cities in different countries",
+      "It argues against a popular opinion"
+    ],
+    "correctIndex": 0,
+    "explanation": "The first paragraph names the problem and its causes; the second describes solutions.",
+    "source": "Practice (original)"
+  },
+  {
+    "id": "star-inf-heat-4",
+    "section": "Star Reading: Inference & Craft",
+    "difficulty": "Challenge",
+    "passage": "On a summer afternoon, a city can be several degrees warmer than the countryside around it. Scientists call this the urban heat island effect. Dark roofs and asphalt absorb sunlight and release the heat slowly, while tall buildings block breezes and air conditioners pump warm air outside.\n\nSome cities are fighting back by painting roofs white, planting street trees, and replacing parking lots with parks. Trees help in two ways: their shade keeps surfaces cool, and water evaporating from their leaves cools the surrounding air.",
+    "prompt": "According to the passage, what are the two ways trees cool a city?",
+    "options": [
+      "Shade and water evaporating from their leaves",
+      "Blocking wind and absorbing heat",
+      "Reflecting sunlight and making rain",
+      "Releasing heat slowly and storing water"
+    ],
+    "correctIndex": 0,
+    "explanation": "The last sentence names both: shade, and water evaporating from the leaves.",
+    "source": "Practice (original)"
+  }
+]

@@ -1,0 +1,345 @@
+/* Only scan src/ for class names; legacy/ must not leak its classes into the bundle. */
+@import "tailwindcss" source(none);
+@source "../src";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   "Bay Glass" tokens (docs/design-plan.md). Every text pair meets WCAG AA;
+   the five shades that failed the brief's values are marked "AA".
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #EDF0F6;
+  --surface: #FAFBFE;
+  --surface-2: #E1E6F1;
+  --ink: #0D1530;
+  --ink-muted: #5A6482;
+  --line: #D5DBE8;          /* dividers only */
+  --field: #77829F;         /* AA: text-field and select edges, 3.07:1 or more on every surface (F.7: was #7D88A6, 2.82 on inset) */
+  --primary: #2D45C9;
+  --primary-ink: #FFFFFF;
+  --reward: #F4B73F;        /* jar glow, streak flame, celebrations only */
+  --reward-edge: #AD780E;   /* AA: outline that keeps the flame visible (3.07:1 or more; F.7: was #B07A0E) */
+  --success: #1A754D;       /* AA (brief #1F8A5B was 3.47:1 on inset) */
+  --error: #B42C49;         /* AA (brief #C2304F was 4.38:1 on inset) */
+  --warning: #B47500;       /* graphics only in light mode (3.06:1 or more), never text (F.7: was #B97800) */
+
+  /* Section colors for dots and bars (AA-adjusted where the brief's hex was under 3:1) */
+  --sec-verbal: #2D45C9;
+  --sec-quant: #AD780E;     /* AA (brief #F4B73F is 1.74:1 on surface; F.7: #B07A0E was 2.98 on inset) */
+  --sec-reading: #1A8C7F;   /* AA (brief #1F9E8F is 2.90:1 on fog) */
+  --sec-math: #D9486B;
+  --sec-language: #8A5CD0;
+
+  /* Marbles: the brief's hexes; their darker rim gives the edge */
+  --marble-verbal: #2D45C9;
+  --marble-quant: #F4B73F;
+  --marble-reading: #1F9E8F;
+  --marble-math: #D9486B;
+  --marble-language: #8A5CD0;
+
+  --tint-success: color-mix(in srgb, var(--success) 9%, var(--surface));
+  --tint-error: color-mix(in srgb, var(--error) 8%, var(--surface));
+  --tint-primary: color-mix(in srgb, var(--primary) 8%, var(--surface));
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0A1022;
+  --surface: #121A33;
+  --surface-2: #19234A;
+  --ink: #E8ECF8;
+  --ink-muted: #98A3C4;
+  --line: #26315A;
+  --field: #636E98;         /* AA: 3.05:1 or more on every dark surface (F.7: was #5D6994, 2.83 on inset) */
+  --primary: #7C8CFF;
+  --primary-ink: #0A1022;
+  --reward: #FFC857;
+  --reward-edge: #FFC857;
+  --success: #4CC38A;
+  --error: #FF6B88;
+  --warning: #E0A63A;
+
+  --sec-verbal: #5B70E0;    /* AA (brief #2D45C9 is 2.30:1 on dark surface) */
+  --sec-quant: #F4B73F;
+  --sec-reading: #1F9E8F;
+  --sec-math: #D9486B;
+  --sec-language: #8A5CD0;
+
+  --marble-verbal: #5B70E0;
+
+  --tint-success: color-mix(in srgb, var(--success) 12%, var(--surface));
+  --tint-error: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --tint-primary: color-mix(in srgb, var(--primary) 14%, var(--surface));
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-line: var(--line);
+  --color-field: var(--field);
+  --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
+  --color-reward: var(--reward);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-tint-success: var(--tint-success);
+  --color-tint-error: var(--tint-error);
+  --color-tint-primary: var(--tint-primary);
+
+  --font-display: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  /* Shape encodes role: pills act (rounded-full), soft holds content, tight holds data. */
+  --radius-tight: 4px;
+  --radius-soft: 12px;
+  --radius-stage: 28px;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    touch-action: manipulation;
+  }
+
+  /* Body copy: 18 px / 1.55 (19 px on the tablet layout). */
+  [data-layout] {
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+  [data-layout="tablet"] {
+    font-size: 1.1875rem;
+  }
+  /* 44 px touch targets for every text field and select on the tablet layout. */
+  [data-layout="tablet"] :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="file"])) {
+    min-height: 2.75rem;
+  }
+  /* A button inside a sentence ("Change goal"): an inline box, so vertical padding grows the
+     tap area (24 px, or 44 px on the tablet layout) without spacing the lines apart. */
+  .text-button {
+    display: inline;
+    padding-block: 3px;
+    border-radius: var(--radius-tight);
+  }
+  [data-layout="tablet"] .text-button {
+    padding-block: 12px;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--primary) 25%, transparent);
+  }
+
+  /* Placeholder text is text: muted ink (4.69:1 or more), not Tailwind's half-transparent ink. */
+  ::placeholder {
+    color: var(--ink-muted);
+    opacity: 1;
+  }
+
+  /* Visible keyboard focus everywhere. */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ---------------- type styles (Bringhurst scale: 12 14 16 18 21 24 36 60) ----------------
+   In the components layer so a utility class on the same element still wins. */
+@layer components {
+/* Buttons press in a little (scale only). Colors change briefly, with or without reduced motion. */
+.press {
+  transition:
+    scale 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.press:active:not(:disabled) {
+  scale: 0.97;
+}
+[data-reduce-motion] .press:active {
+  scale: none;
+}
+
+/* On/off switch (a checkbox with role="switch"). The knob's side says on or off, not only the color. */
+.switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1px solid var(--field);
+  border-radius: 9999px;
+  background: var(--surface-2);
+  cursor: pointer;
+  transition:
+    background-color 150ms ease-out,
+    border-color 150ms ease-out;
+}
+.switch::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: calc(1.5rem - 6px);
+  height: calc(1.5rem - 6px);
+  border-radius: 9999px;
+  background: var(--ink-muted);
+  transition:
+    translate 160ms cubic-bezier(0.2, 0.8, 0.3, 1),
+    background-color 150ms ease-out;
+}
+.switch:checked {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.switch:checked::before {
+  translate: 1.25rem 0;
+  background: var(--primary-ink);
+}
+[data-reduce-motion] .switch::before {
+  transition: background-color 150ms ease-out;
+}
+
+/* Home's one load sequence (first Home of a visit): the jar comes in, its marbles settle, then
+   the rest of the page appears in one short run, all done by about 700 ms. CSS animations of
+   transform and opacity, so the compositor runs them even while the page is still loading.
+   `backwards` holds the first frame during each delay and lets go when done. */
+@keyframes intro-jar {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+}
+@keyframes intro-settle {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(3px);
+  }
+  80% {
+    transform: translateY(-1px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.intro-jar {
+  transform-origin: 50% 100%;
+  animation: intro-jar 320ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+.intro-settle {
+  animation: intro-settle 380ms cubic-bezier(0.3, 0.7, 0.4, 1) 120ms backwards;
+}
+.intro-item {
+  animation: intro-rise 280ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(240ms + var(--i, 0) * 45ms);
+}
+[data-reduce-motion] :is(.intro-jar, .intro-settle, .intro-item) {
+  animation: none;
+}
+
+/* Dashboard entrance (step 8), each time it opens: its blocks rise in turn (5 blocks, done by
+   400 ms), chart lines fade in and the study-time columns grow from the baseline. */
+.rise {
+  animation: intro-rise 240ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+@keyframes chart-in {
+  from {
+    opacity: 0;
+  }
+}
+.chart-in {
+  animation: chart-in 240ms ease-out 120ms backwards;
+}
+@keyframes grow-col {
+  from {
+    transform: scaleY(0);
+  }
+}
+.grow-col {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: grow-col 260ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation-delay: calc(60ms + var(--i, 0) * 6ms); /* 14 columns: done by 400 ms */
+}
+[data-reduce-motion] :is(.rise, .chart-in, .grow-col) {
+  animation: none;
+}
+
+/* Results review rows below the fold are laid out and painted only as they come near the screen,
+   so the results screen's first frames stay cheap. Find in page and screen readers still see them. */
+.review-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 9.5rem;
+}
+
+.t-display {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 720;
+  font-size: 3.75rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.t-count {
+  font-family: var(--font-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.t-title {
+  font-family: var(--font-display);
+  font-stretch: 85%;
+  font-weight: 680;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.t-heading {
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 620;
+  font-size: 1.3125rem;
+  line-height: 1.25;
+}
+.t-question {
+  font-size: 1.3125rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.t-small {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+.t-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+}
