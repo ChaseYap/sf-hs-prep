@@ -206,6 +206,13 @@ The app is a static site: `npm run build` puts everything in `dist/`, and any st
 There is no server. Each browser keeps its own progress and its own Gemini key in localStorage, so the
 person using the link starts fresh and adds her own key if she wants AI questions.
 
+**Live site:** https://sfhsptstartestpractice.netlify.app, built by Netlify from this repository. Every push
+to `main` rebuilds and publishes it; `netlify.toml` holds the build settings (`npm run build`, publish
+`dist`, Node 24). A failed build leaves the last good version live. Older versions can be restored
+from the project's Deploys page in Netlify.
+
+Other ways to host it:
+
 - **Netlify Drop** (quickest): open app.netlify.com/drop and drag the `dist` folder onto the page. To keep
   the link, sign in or create a free account when asked; then the site appears under your account and you
   can rename it (for example `something.netlify.app`).
@@ -214,7 +221,7 @@ person using the link starts fresh and adds her own key if she wants AI question
 - **GitHub Pages**: push the project to a GitHub repository, build, and publish `dist/` (for example
   with the official "Deploy static content to Pages" workflow). The link is `<user>.github.io/<repo>/`.
 
-To update the site later, run `npm run build` again and upload the new `dist/` the same way.
+With a drag-and-drop host, update the site by running `npm run build` again and uploading the new `dist/`.
 The developer HUD stays hidden unless the address ends in `?dev=1`.
 
 ### Import format
