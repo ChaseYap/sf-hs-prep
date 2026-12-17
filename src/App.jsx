@@ -63,9 +63,18 @@ export default function App() {
   const layout = useLayout();
   const motionSetting = useReduceMotion();
   const reduceMotion = motionSetting.reduce;
-  const gemini = useGemini();
-  const progress = useProgress();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  // Why the key drawer opened by itself: Google refused the saved key (shown at the top of it).
+  const [keyProblem, setKeyProblem] = useState('');
+  // No key, or a refused one: every AI button lands in the key drawer instead of waiting.
+  const gemini = useGemini({
+    onKeyProblem: (message) => {
+      setKeyProblem(message);
+      setSettingsOpen(false);
+      setDrawerOpen(true);
+    },
+  });
+  const progress = useProgress();
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const store = useQuestionBank();
@@ -513,7 +522,15 @@ export default function App() {
               setDrawerOpen(true);
             }}
           />
-          <ApiKeyDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} gemini={gemini} />
+          <ApiKeyDrawer
+            open={drawerOpen}
+            onClose={() => {
+              setDrawerOpen(false);
+              setKeyProblem('');
+            }}
+            gemini={gemini}
+            problem={keyProblem}
+          />
 
           {HUD_ENABLED && hudOpen && (
             <Suspense fallback={null}>

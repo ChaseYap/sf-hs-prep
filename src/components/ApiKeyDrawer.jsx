@@ -4,7 +4,10 @@ import { Drawer } from './Drawer.jsx';
 import { Button, FieldLabel, Notice, inputClass } from './ui.jsx';
 
 /** Slide-over for the Google AI Studio key. Same behavior as before; it now shares the Drawer shell. */
-export function ApiKeyDrawer({ open, onClose, gemini }) {
+const KEY_PAGE = 'https://aistudio.google.com/apikey';
+
+/** problem: why the app opened the drawer by itself (Google refused the saved key), or ''. */
+export function ApiKeyDrawer({ open, onClose, gemini, problem = '' }) {
   const [input, setInput] = useState(gemini.apiKey);
   const [show, setShow] = useState(false);
   const [status, setStatus] = useState({ loading: false, ok: null, message: '' });
@@ -14,6 +17,12 @@ export function ApiKeyDrawer({ open, onClose, gemini }) {
     // Only when the drawer opens; gemini.apiKey changes while open come from this drawer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
+
+  useEffect(() => {
+    // An AI button found the saved key refused: say so where the fix is.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (open && problem) setStatus({ loading: false, ok: false, message: problem });
+  }, [open, problem]);
 
   const saveAndTest = async () => {
     const key = gemini.saveKey(input);
@@ -47,8 +56,11 @@ export function ApiKeyDrawer({ open, onClose, gemini }) {
       description="Saved only in this browser."
       footer={
         <>
-          Get a free key at <strong className="text-ink">aistudio.google.com</strong>. The key only leaves this device when the app calls Google's
-          Gemini API.
+          Get a free key at{' '}
+          <a href={KEY_PAGE} target="_blank" rel="noopener noreferrer" className="u-link font-semibold text-ink">
+            aistudio.google.com/apikey
+          </a>
+          . The key only leaves this device when the app calls Google's Gemini API.
         </>
       }
     >

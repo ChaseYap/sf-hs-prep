@@ -12,7 +12,9 @@
     "check": "node scripts/check-bank.mjs",
     "audit": "node scripts/audit.mjs",
     "fps3d": "node scripts/fps3d.mjs",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "shake3d": "node scripts/shake3d.mjs",
+    "aikey": "node scripts/aikey.mjs"
   },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",

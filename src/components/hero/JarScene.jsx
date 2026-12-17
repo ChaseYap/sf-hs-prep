@@ -21,7 +21,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { BallCollider, CuboidCollider, Physics, RigidBody, useAfterPhysicsStep, useBeforePhysicsStep } from '@react-three/rapier';
+import { BallCollider, CuboidCollider, Physics, RigidBody, useAfterPhysicsStep, useBeforePhysicsStep, useRapier } from '@react-three/rapier';
 import { PerformanceMonitor } from '@react-three/drei/core/PerformanceMonitor.js';
 import { AdaptiveDpr } from '@react-three/drei/core/AdaptiveDpr.js';
 import { AdaptiveEvents } from '@react-three/drei/core/AdaptiveEvents.js';
@@ -69,7 +69,20 @@ const PUSH_R = 0.5; // marbles this close to the pointer are pushed away
 const PULL_R = 1.5; // further out, up to here, they drift gently toward it
 const PUSH = 70;
 const PULL = 7;
+// The push comes from a point that follows the mouse: each step it closes this share of the gap,
+// and never moves more than PUSH_STEP (about 5 units a second). A fast flick sweeps through the
+// marbles at that speed instead of jumping, so they get nudged along rather than flung.
+const PUSH_EASE = 0.3;
+const PUSH_STEP = 0.085;
 const MAX_SPEED = 6; // units a second
+// Rising faster than this would carry a marble out of the glass (the height gained is v² / 2g).
+const MAX_UP = 3.8;
+// A click jolts the jar, like tapping it on the table. Only marbles resting on something below
+// them are thrown up; one already in the air feels nothing until it lands. So clicking fast
+// keeps them hopping at the same height instead of throwing them higher each time.
+const JOLT_UP = [2.3, 3.3]; // upward speed a resting marble gets, units a second
+const JOLT_SIDE = 0.9; // the jar's sideways jolt (the same way for every marble), plus a little scatter
+const JOLT_GAP_MS = 180; // a jolted marble is left alone this long, until physics has moved it
 
 const cssColor = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#888888';
 
@@ -201,8 +214,11 @@ function Bed({ ids, slots, count, colors }) {
 // ------------------------------------------------------------------ moving marbles
 function Marbles({ jar, drop, colors, activeCount, apiRef, wake }) {
   const bodies = useRef([]);
-  const pointer = useRef({ active: false, x: 0, y: 0, last: 0 });
+  // x, y: where the mouse is. px, py: the point the push comes from, following it (null: not yet).
+  const pointer = useRef({ active: false, x: 0, y: 0, px: null, py: null, last: 0 });
+  const joltedAt = useRef([]);
   const { camera } = useThree();
+  const { world } = useRapier();
   const k = jar.n - jar.bed;
   // Developer builds and ?dev=1 only: read the moving marbles from the test scripts.
   useEffect(() => {
@@ -238,6 +254,7 @@ function Marbles({ jar, drop, colors, activeCount, apiRef, wake }) {
       const p = pointer.current;
       if (nx === null || nx === undefined) {
         p.active = false;
+        p.px = p.py = null;
         return;
       }
       ray.setFromCamera({ x: nx, y: ny }, camera);
@@ -248,30 +265,77 @@ function Marbles({ jar, drop, colors, activeCount, apiRef, wake }) {
       p.last = performance.now();
       wake();
     };
+
+    // Is this marble resting on something (the floor, the bed, another marble) rather than in
+    // the air? It is if one of its contacts lies below its middle.
+    const below = -MARBLE_R * 0.35;
+    const supported = (b) => {
+      const c = b.collider(0);
+      const y = b.translation().y;
+      let yes = false;
+      world.contactPairsWith(c, (other) => {
+        if (yes) return;
+        world.contactPair(c, other, (m) => {
+          for (let i = 0; !yes && i < m.numSolverContacts(); i++) {
+            if (m.solverContactPoint(i).y - y < below) yes = true;
+          }
+        });
+      });
+      return yes;
+    };
+
     apiRef.current.shake = () => {
       const rand = Math.random;
-      for (const b of bodies.current) {
-        if (!b || !b.isDynamic()) continue;
-        b.setLinvel({ x: (rand() - 0.5) * 3, y: 3.2 + rand() * 2.4, z: (rand() - 0.5) * 3 }, true);
-        b.setAngvel({ x: (rand() - 0.5) * 8, y: (rand() - 0.5) * 8, z: (rand() - 0.5) * 8 }, true);
-      }
+      const now = performance.now();
+      const a = rand() * Math.PI * 2;
+      const side = { x: Math.cos(a) * JOLT_SIDE, z: Math.sin(a) * JOLT_SIDE * 0.5 };
+      bodies.current.forEach((b, j) => {
+        if (!b || !b.isDynamic()) return;
+        if (now - (joltedAt.current[j] || 0) < JOLT_GAP_MS) return;
+        // A sleeping marble is lying on something; an awake one must be touching from below.
+        if (!b.isSleeping() && !supported(b)) return;
+        joltedAt.current[j] = now;
+        const v = b.linvel();
+        const up = JOLT_UP[0] + rand() * (JOLT_UP[1] - JOLT_UP[0]);
+        b.setLinvel(
+          { x: v.x + side.x + (rand() - 0.5) * 0.6, y: Math.max(v.y, 0) + up, z: v.z + side.z + (rand() - 0.5) * 0.6 },
+          true,
+        );
+        const w = b.angvel();
+        b.setAngvel({ x: w.x + (rand() - 0.5) * 6, y: w.y + (rand() - 0.5) * 6, z: w.z + (rand() - 0.5) * 6 }, true);
+      });
       wake();
     };
-  }, [apiRef, camera, wake]);
+  }, [apiRef, camera, wake, world]);
 
   // Pointer push and pull, before each fixed step. It fades out 0.3 to 0.9 s after the pointer
   // stops, so the marbles can settle and sleep under a resting pointer.
   useBeforePhysicsStep(() => {
     const p = pointer.current;
     if (!p.active) return;
+    // The push point follows the mouse at a capped speed (see PUSH_EASE).
+    if (p.px === null) {
+      p.px = p.x;
+      p.py = p.y;
+    } else {
+      let sx = (p.x - p.px) * PUSH_EASE;
+      let sy = (p.y - p.py) * PUSH_EASE;
+      const len = Math.hypot(sx, sy);
+      if (len > PUSH_STEP) {
+        sx *= PUSH_STEP / len;
+        sy *= PUSH_STEP / len;
+      }
+      p.px += sx;
+      p.py += sy;
+    }
     const activity = Math.min(1, Math.max(0, 1 - (performance.now() - p.last - 300) / 600));
     if (activity <= 0) return;
     const dt = 1 / 60;
     for (const b of bodies.current) {
       if (!b || !b.isDynamic()) continue;
       const t = b.translation();
-      const dx = t.x - p.x;
-      const dy = t.y - p.y;
+      const dx = t.x - p.px;
+      const dy = t.y - p.py;
       const d = Math.hypot(dx, dy) || 1e-4;
       if (d > PULL_R) continue;
       const m = b.mass() * dt * activity;
@@ -301,9 +365,11 @@ function Marbles({ jar, drop, colors, activeCount, apiRef, wake }) {
       }
       const v = b.linvel();
       const speed = Math.hypot(v.x, v.y, v.z);
-      if (speed > MAX_SPEED || (t.y > JAR.height + 0.4 && v.y > 0)) {
+      const lid = t.y > JAR.height + 0.1 && v.y > 0;
+      if (speed > MAX_SPEED || v.y > MAX_UP || lid) {
         const k = Math.min(1, MAX_SPEED / speed);
-        b.setLinvel({ x: v.x * k, y: t.y > JAR.height + 0.4 && v.y > 0 ? v.y * 0.5 : v.y * k, z: v.z * k }, true);
+        const vy = lid ? v.y * 0.5 : Math.min(v.y * k, MAX_UP);
+        b.setLinvel({ x: v.x * k, y: vy, z: v.z * k }, true);
       }
       const w = b.angvel();
       const still = speed < 0.12 && Math.hypot(w.x, w.y, w.z) < 0.8;
