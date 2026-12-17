@@ -1,0 +1,99 @@
+/* ------------------------------------------------------------------
+   Brand tokens: palette, fonts, shape and motion. The one file to edit (with src/brand.ts)
+   to swap in a real brand. Every component reads these variables, never raw hex.
+
+   Palette "Porcelain & Ultramarine": cool porcelain neutrals, near-black ink, one ultramarine
+   accent for the primary action, the active tab and progress. Marigold is reserved for rewards
+   (jar glow, streak flame). Every text pair meets WCAG AA (scripts/contrast.mjs checks them live).
+   Marble colors are a categorical palette checked for color-blind separation (all pairs), and
+   always shown with their topic names beside them.
+   ------------------------------------------------------------------ */
+:root {
+  --bg: #EEF0F3;
+  --surface: #F8F9FB;
+  --surface-2: #E3E7EC;
+  --ink: #101318;
+  --ink-muted: #545C69;
+  --line: #D8DDE4;          /* hairlines and dividers only */
+  --field: #7A8492;         /* text-field, select and switch edges: 3:1 or more on every surface */
+  --primary: #2B3AD4;       /* ultramarine: the one accent */
+  --primary-ink: #FFFFFF;
+  --reward: #F0A21A;        /* jar glow, streak flame, celebrations only */
+  --reward-edge: #A8740B;   /* outline that keeps the flame visible */
+  --success: #1A754D;
+  --error: #B42C49;
+  --warning: #A86C00;       /* graphics only in light mode, never text */
+
+  /* Topic colors for dots and bars beside text (3:1 or more on every surface) */
+  --sec-verbal: #3446DB;
+  --sec-quant: #A8740B;
+  --sec-reading: #0E8576;
+  --sec-math: #C63C5A;
+  --sec-language: #2B7CB8;
+
+  /* Marbles: glass in five topic colors (validated as a set) */
+  --marble-verbal: #3446DB;
+  --marble-quant: #F0A21A;
+  --marble-reading: #139E8C;
+  --marble-math: #E34F6A;
+  --marble-language: #5FB4F2;
+
+  --tint-success: color-mix(in srgb, var(--success) 9%, var(--surface));
+  --tint-error: color-mix(in srgb, var(--error) 8%, var(--surface));
+  --tint-primary: color-mix(in srgb, var(--primary) 7%, var(--surface));
+
+  /* Fonts: Newsreader (display, optical sizes) + Atkinson Hyperlegible Next (everything read) */
+  --font-display-family: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --font-text-family: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+
+  /* Shape: pills act, soft holds content, tight holds data */
+  --radius-tight-size: 6px;
+  --radius-soft-size: 14px;
+  --radius-stage-size: 22px;
+
+  /* Motion: one easing and one duration scale everywhere */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 100ms;
+  --dur-small: 180ms;
+  --dur-panel: 280ms;
+  --dur-page: 450ms;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0D0F12;
+  --surface: #15181D;
+  --surface-2: #1D2128;
+  --ink: #E9ECF1;
+  --ink-muted: #9AA3B0;
+  --line: #272C34;
+  --field: #646E7C;
+  --primary: #8E9AFF;
+  --primary-ink: #0D0F12;
+  --reward: #FFC857;
+  --reward-edge: #FFC857;
+  --success: #4CC38A;
+  --error: #FF6B88;
+  --warning: #E0A63A;
+
+  --sec-verbal: #6D7CF5;
+  --sec-quant: #E39A14;
+  --sec-reading: #19A892;
+  --sec-math: #EF5B76;
+  --sec-language: #55B0F0;
+
+  --marble-verbal: #5B6CF3;
+  --marble-quant: #E39A14;
+  --marble-reading: #109E89;
+  --marble-math: #EF5B76;
+  --marble-language: #55B0F0;
+
+  --tint-success: color-mix(in srgb, var(--success) 12%, var(--surface));
+  --tint-error: color-mix(in srgb, var(--error) 12%, var(--surface));
+  --tint-primary: color-mix(in srgb, var(--primary) 12%, var(--surface));
+
+  color-scheme: dark;
+}

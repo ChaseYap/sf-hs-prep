@@ -1,4 +1,6 @@
-# SF High School Prep
+# Ninth
+
+Get ready for ninth grade, one right answer at a time. Free practice for the HSPT and the Lowell Star tests (formerly "SF High School Prep").
 
 HSPT and Lowell Star practice, rebuilt from the single-file app in `legacy/index.html`
 as a Vite + React project for a budget Chromebook.

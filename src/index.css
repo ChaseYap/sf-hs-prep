@@ -1,80 +1,9 @@
 /* Only scan src/ for class names; legacy/ must not leak its classes into the bundle. */
 @import "tailwindcss" source(none);
+@import "./styles/tokens.css";
 @source "../src";
 
 @custom-variant dark (&:where(.dark, .dark *));
-
-/* ------------------------------------------------------------------
-   "Bay Glass" tokens (docs/design-plan.md). Every text pair meets WCAG AA;
-   the five shades that failed the brief's values are marked "AA".
-   ------------------------------------------------------------------ */
-:root {
-  --bg: #EDF0F6;
-  --surface: #FAFBFE;
-  --surface-2: #E1E6F1;
-  --ink: #0D1530;
-  --ink-muted: #5A6482;
-  --line: #D5DBE8;          /* dividers only */
-  --field: #77829F;         /* AA: text-field and select edges, 3.07:1 or more on every surface (F.7: was #7D88A6, 2.82 on inset) */
-  --primary: #2D45C9;
-  --primary-ink: #FFFFFF;
-  --reward: #F4B73F;        /* jar glow, streak flame, celebrations only */
-  --reward-edge: #AD780E;   /* AA: outline that keeps the flame visible (3.07:1 or more; F.7: was #B07A0E) */
-  --success: #1A754D;       /* AA (brief #1F8A5B was 3.47:1 on inset) */
-  --error: #B42C49;         /* AA (brief #C2304F was 4.38:1 on inset) */
-  --warning: #B47500;       /* graphics only in light mode (3.06:1 or more), never text (F.7: was #B97800) */
-
-  /* Section colors for dots and bars (AA-adjusted where the brief's hex was under 3:1) */
-  --sec-verbal: #2D45C9;
-  --sec-quant: #AD780E;     /* AA (brief #F4B73F is 1.74:1 on surface; F.7: #B07A0E was 2.98 on inset) */
-  --sec-reading: #1A8C7F;   /* AA (brief #1F9E8F is 2.90:1 on fog) */
-  --sec-math: #D9486B;
-  --sec-language: #8A5CD0;
-
-  /* Marbles: the brief's hexes; their darker rim gives the edge */
-  --marble-verbal: #2D45C9;
-  --marble-quant: #F4B73F;
-  --marble-reading: #1F9E8F;
-  --marble-math: #D9486B;
-  --marble-language: #8A5CD0;
-
-  --tint-success: color-mix(in srgb, var(--success) 9%, var(--surface));
-  --tint-error: color-mix(in srgb, var(--error) 8%, var(--surface));
-  --tint-primary: color-mix(in srgb, var(--primary) 8%, var(--surface));
-
-  color-scheme: light;
-}
-
-.dark {
-  --bg: #0A1022;
-  --surface: #121A33;
-  --surface-2: #19234A;
-  --ink: #E8ECF8;
-  --ink-muted: #98A3C4;
-  --line: #26315A;
-  --field: #636E98;         /* AA: 3.05:1 or more on every dark surface (F.7: was #5D6994, 2.83 on inset) */
-  --primary: #7C8CFF;
-  --primary-ink: #0A1022;
-  --reward: #FFC857;
-  --reward-edge: #FFC857;
-  --success: #4CC38A;
-  --error: #FF6B88;
-  --warning: #E0A63A;
-
-  --sec-verbal: #5B70E0;    /* AA (brief #2D45C9 is 2.30:1 on dark surface) */
-  --sec-quant: #F4B73F;
-  --sec-reading: #1F9E8F;
-  --sec-math: #D9486B;
-  --sec-language: #8A5CD0;
-
-  --marble-verbal: #5B70E0;
-
-  --tint-success: color-mix(in srgb, var(--success) 12%, var(--surface));
-  --tint-error: color-mix(in srgb, var(--error) 12%, var(--surface));
-  --tint-primary: color-mix(in srgb, var(--primary) 14%, var(--surface));
-
-  color-scheme: dark;
-}
 
 @theme inline {
   --color-bg: var(--bg);
@@ -94,13 +23,14 @@
   --color-tint-error: var(--tint-error);
   --color-tint-primary: var(--tint-primary);
 
-  --font-display: "Bricolage Grotesque Variable", "Arial Narrow", system-ui, sans-serif;
-  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-display: var(--font-display-family);
+  --font-sans: var(--font-text-family);
 
-  /* Shape encodes role: pills act (rounded-full), soft holds content, tight holds data. */
-  --radius-tight: 4px;
-  --radius-soft: 12px;
-  --radius-stage: 28px;
+  --radius-tight: var(--radius-tight-size);
+  --radius-soft: var(--radius-soft-size);
+  --radius-stage: var(--radius-stage-size);
+
+  --ease-brand: var(--ease-out);
 }
 
 @layer base {
@@ -110,6 +40,7 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     touch-action: manipulation;
+    text-rendering: optimizeLegibility;
   }
 
   /* Body copy: 18 px / 1.55 (19 px on the tablet layout). */
@@ -136,32 +67,31 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--primary) 25%, transparent);
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
   }
 
-  /* Placeholder text is text: muted ink (4.69:1 or more), not Tailwind's half-transparent ink. */
+  /* Placeholder text is text: muted ink, not Tailwind's half-transparent ink. */
   ::placeholder {
     color: var(--ink-muted);
     opacity: 1;
   }
 
-  /* Visible keyboard focus everywhere. */
+  /* Visible keyboard focus everywhere, in the accent. */
   :focus-visible {
     outline: 2px solid var(--primary);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
-/* ---------------- type styles (Bringhurst scale: 12 14 16 18 21 24 36 60) ----------------
-   In the components layer so a utility class on the same element still wins. */
 @layer components {
+/* ---------------- press, switch ---------------- */
 /* Buttons press in a little (scale only). Colors change briefly, with or without reduced motion. */
 .press {
   transition:
-    scale 140ms cubic-bezier(0.2, 0.9, 0.3, 1.2),
-    background-color 150ms ease-out,
-    border-color 150ms ease-out,
-    color 150ms ease-out;
+    scale var(--dur-press) var(--ease-out),
+    background-color var(--dur-small) var(--ease-out),
+    border-color var(--dur-small) var(--ease-out),
+    color var(--dur-small) var(--ease-out);
 }
 .press:active:not(:disabled) {
   scale: 0.97;
@@ -182,8 +112,8 @@
   background: var(--surface-2);
   cursor: pointer;
   transition:
-    background-color 150ms ease-out,
-    border-color 150ms ease-out;
+    background-color var(--dur-small) var(--ease-out),
+    border-color var(--dur-small) var(--ease-out);
 }
 .switch::before {
   content: '';
@@ -195,8 +125,8 @@
   border-radius: 9999px;
   background: var(--ink-muted);
   transition:
-    translate 160ms cubic-bezier(0.2, 0.8, 0.3, 1),
-    background-color 150ms ease-out;
+    translate var(--dur-small) var(--ease-out),
+    background-color var(--dur-small) var(--ease-out);
 }
 .switch:checked {
   border-color: var(--primary);
@@ -207,60 +137,272 @@
   background: var(--primary-ink);
 }
 [data-reduce-motion] .switch::before {
-  transition: background-color 150ms ease-out;
+  transition: background-color var(--dur-small) var(--ease-out);
 }
 
-/* Home's one load sequence (first Home of a visit): the jar comes in, its marbles settle, then
-   the rest of the page appears in one short run, all done by about 700 ms. CSS animations of
-   transform and opacity, so the compositor runs them even while the page is still loading.
+/* ---------------- hover depth (pointer devices only) ---------------- */
+/* Text links and text buttons: an underline that draws in from the left. */
+.u-link {
+  position: relative;
+  text-decoration: none;
+}
+.u-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 1px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--dur-panel) var(--ease-out);
+  pointer-events: none;
+}
+.u-link:hover::after,
+.u-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+@media (hover: none) {
+  .u-link {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .u-link::after {
+    display: none;
+  }
+}
+
+/* Cards: a soft light follows the pointer inside, and the card lifts 2 px. The light is one
+   painted circle moved by transform (components/cursor.jsx), never a repainted gradient. */
+.card-light {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    translate var(--dur-panel) var(--ease-out),
+    border-color var(--dur-small) var(--ease-out),
+    scale var(--dur-press) var(--ease-out);
+}
+.card-light > .card-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: -1;
+  width: 22rem;
+  height: 22rem;
+  margin: -11rem 0 0 -11rem;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 11%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-panel) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-light:hover {
+    translate: 0 -2px;
+  }
+  .card-light:hover > .card-glow {
+    opacity: 1;
+  }
+}
+[data-reduce-motion] .card-light:hover {
+  translate: none;
+}
+
+/* ---------------- custom cursor (components/cursor.jsx) ----------------
+   Only on devices with a fine pointer that can hover, and only once the custom cursor has drawn:
+   html[data-custom-cursor] is set by the cursor itself. Form fields keep the system cursor. */
+@media (hover: hover) and (pointer: fine) {
+  html[data-custom-cursor] body,
+  html[data-custom-cursor] body * {
+    cursor: none;
+  }
+  html[data-custom-cursor] body :is(input:not([type="checkbox"], [type="radio"]), textarea, select, [contenteditable="true"]),
+  html[data-custom-cursor] body :is(input:not([type="checkbox"], [type="radio"]), textarea, select, [contenteditable="true"]) * {
+    cursor: auto;
+  }
+}
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+.cursor-dot,
+.cursor-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 9999px;
+}
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--ink);
+  transition: opacity var(--dur-small) var(--ease-out), scale var(--dur-small) var(--ease-out);
+}
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+}
+.cursor-ring-shape {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
+  transition:
+    scale var(--dur-panel) var(--ease-out),
+    opacity var(--dur-small) var(--ease-out),
+    background-color var(--dur-small) var(--ease-out),
+    border-color var(--dur-small) var(--ease-out);
+}
+.cursor-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--primary-ink);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity var(--dur-small) var(--ease-out), scale var(--dur-panel) var(--ease-out);
+}
+.cursor[data-state="link"] .cursor-ring-shape {
+  scale: 1.5;
+  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.cursor[data-state="label"] .cursor-ring-shape {
+  scale: 1.8;
+  border-color: transparent;
+  background: var(--primary);
+}
+.cursor[data-state="label"] .cursor-label {
+  opacity: 1;
+  scale: 1;
+}
+.cursor[data-state="label"] .cursor-dot,
+.cursor[data-state="link"] .cursor-dot {
+  opacity: 0;
+}
+.cursor[data-state="text"] .cursor-ring-shape {
+  scale: 0.45;
+  opacity: 0.5;
+}
+.cursor[data-state="hidden"],
+.cursor[data-state="away"],
+html:not([data-custom-cursor]) .cursor {
+  opacity: 0;
+}
+.cursor[data-pressed] .cursor-ring-shape {
+  scale: 0.85;
+}
+
+/* ---------------- page transitions (View Transitions API) ----------------
+   Only the main area moves: the old screen fades out fast, the new one fades in with an 8 px rise.
+   The header and footer stay put. Never blocks a click. Off with reduced motion (App). */
+main#main {
+  view-transition-name: page;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+/* The old screen is gone in 100 ms; the new one starts 60 ms in, so the two barely overlap
+   (360 ms in all). */
+::view-transition-old(page) {
+  animation: vt-out 100ms var(--ease-in) both;
+}
+::view-transition-new(page) {
+  animation: vt-in 300ms var(--ease-out) 60ms both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* ---------------- Home's load sequence (first Home of a visit) ----------------
+   The headline rises in by line, then the rest of the hero, all done within 600 ms. CSS animations
+   of transform and opacity, so the compositor runs them even while the page is still loading.
    `backwards` holds the first frame during each delay and lets go when done. */
 @keyframes intro-jar {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.95);
-  }
-}
-@keyframes intro-settle {
-  0% {
-    opacity: 0;
-    transform: translateY(-22px);
-  }
-  55% {
-    opacity: 1;
-    transform: translateY(3px);
-  }
-  80% {
-    transform: translateY(-1px);
-  }
-  100% {
-    transform: none;
+    transform: translateY(12px) scale(0.97);
   }
 }
 @keyframes intro-rise {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
+  }
+}
+@keyframes intro-line {
+  from {
+    transform: translateY(105%);
   }
 }
 .intro-jar {
   transform-origin: 50% 100%;
-  animation: intro-jar 320ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation: intro-jar var(--dur-page) var(--ease-out) backwards;
 }
 .intro-settle {
-  animation: intro-settle 380ms cubic-bezier(0.3, 0.7, 0.4, 1) 120ms backwards;
+  animation: intro-rise var(--dur-page) var(--ease-out) 80ms backwards;
 }
 .intro-item {
-  animation: intro-rise 280ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
-  animation-delay: calc(240ms + var(--i, 0) * 45ms);
+  animation: intro-rise var(--dur-panel) var(--ease-out) backwards;
+  animation-delay: calc(160ms + var(--i, 0) * 50ms);
 }
-[data-reduce-motion] :is(.intro-jar, .intro-settle, .intro-item) {
+/* A headline line slides up inside its own clipping box. */
+.intro-mask {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+}
+.intro-mask > .intro-line {
+  display: block;
+  animation: intro-line var(--dur-page) var(--ease-out) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+[data-reduce-motion] :is(.intro-jar, .intro-settle, .intro-item, .intro-line) {
   animation: none;
 }
 
-/* Dashboard entrance (step 8), each time it opens: its blocks rise in turn (5 blocks, done by
-   400 ms), chart lines fade in and the study-time columns grow from the baseline. */
+/* Sections below the first screen rise in once as they come into view (hooks/useReveal.js).
+   Content is only hidden once the observer is armed, so nothing stays invisible without it. */
+[data-reveal="armed"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-page) var(--ease-out),
+    transform var(--dur-page) var(--ease-out);
+}
+
+/* Dashboard entrance, each time it opens: its blocks rise in turn, chart lines fade in and the
+   study-time columns grow from the baseline. */
 .rise {
-  animation: intro-rise 240ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+  animation: intro-rise var(--dur-panel) var(--ease-out) backwards;
   animation-delay: calc(var(--i, 0) * 40ms);
 }
 @keyframes chart-in {
@@ -269,7 +411,7 @@
   }
 }
 .chart-in {
-  animation: chart-in 240ms ease-out 120ms backwards;
+  animation: chart-in var(--dur-panel) var(--ease-out) 120ms backwards;
 }
 @keyframes grow-col {
   from {
@@ -279,51 +421,61 @@
 .grow-col {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: grow-col 260ms cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
-  animation-delay: calc(60ms + var(--i, 0) * 6ms); /* 14 columns: done by 400 ms */
+  animation: grow-col var(--dur-panel) var(--ease-out) backwards;
+  animation-delay: calc(60ms + var(--i, 0) * 6ms);
 }
 [data-reduce-motion] :is(.rise, .chart-in, .grow-col) {
   animation: none;
 }
 
-/* Results review rows below the fold are laid out and painted only as they come near the screen,
-   so the results screen's first frames stay cheap. Find in page and screen readers still see them. */
+/* Results review rows below the fold are laid out and painted only as they come near the screen. */
 .review-row {
   content-visibility: auto;
   contain-intrinsic-size: auto 9.5rem;
 }
 
+/* ---------------- type ----------------
+   Newsreader for display (optical sizes follow the font size), Atkinson Hyperlegible Next for
+   everything she reads and answers. Scale: 12 14 16 18 21 24 32 40 64, plus the hero. */
+.t-hero {
+  font-family: var(--font-display);
+  font-weight: 360;
+  font-size: clamp(4.25rem, 2.6rem + 6.4vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
 .t-display {
   font-family: var(--font-display);
-  font-stretch: 75%;
-  font-weight: 720;
-  font-size: 3.75rem;
+  font-weight: 380;
+  font-size: 4rem;
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums lining-nums;
 }
 .t-count {
   font-family: var(--font-display);
-  font-stretch: 75%;
-  font-weight: 700;
-  font-size: 2.25rem;
+  font-weight: 400;
+  font-size: 2.5rem;
   line-height: 1;
+  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums lining-nums;
 }
 .t-title {
   font-family: var(--font-display);
-  font-stretch: 85%;
-  font-weight: 680;
-  font-size: 2.25rem;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
+  font-weight: 420;
+  font-size: 2.5rem;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  font-variant-numeric: lining-nums;
 }
 .t-heading {
   font-family: var(--font-display);
-  font-stretch: 100%;
-  font-weight: 620;
-  font-size: 1.3125rem;
-  line-height: 1.25;
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  font-variant-numeric: lining-nums;
 }
 .t-question {
   font-size: 1.3125rem;
@@ -342,4 +494,15 @@
 .tnum {
   font-variant-numeric: tabular-nums;
 }
+}
+
+/* Selects: one hairline chevron in place of each browser's own arrow. Unlayered on purpose, so
+   its right padding wins over a px-* utility and the text never runs under the chevron. */
+select {
+  appearance: none;
+  padding-right: 2.25rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237A8492' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  background-size: 12px 8px;
 }

@@ -1,4 +1,6 @@
 import { KeyRound, Settings } from 'lucide-react';
+import { m } from 'motion/react';
+import { brand } from '../brand.ts';
 import { EXAMS, EXAM_IDS } from '../config/exams.js';
 import { useUi } from '../hooks/useSettings.js';
 import { Segmented } from './ui.jsx';
@@ -31,45 +33,56 @@ function HeaderButton({ children, ...props }) {
   );
 }
 
-/** Wordmark, track switch, settings and key; then the study modes as tabs. */
+/** Wordmark, track switch, settings and key; then the study modes as tabs with a sliding line. */
 export function Header({ exam, onExam, mode, onMode, onModeIntent, hasKey, onOpenKey, onOpenSettings }) {
   const { isTablet } = useUi();
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto max-w-6xl px-4">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4">
-          <p className="font-display text-[1.3125rem] font-[720] leading-none [font-stretch:85%]">SF High School Prep</p>
+    <header className="border-b border-line">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 pt-5">
+          <p className="font-display text-[1.75rem] font-[460] leading-none tracking-[-0.03em]">{brand.name}</p>
           <Segmented label="Test track" value={exam} options={EXAM_IDS.map((id) => [id, EXAMS[id].label])} onChange={onExam} />
           <div className="ml-auto flex items-center gap-1">
             <HeaderButton onClick={onOpenSettings}>
-              <Settings aria-hidden="true" size={18} />
+              <Settings aria-hidden="true" size={17} strokeWidth={1.75} />
               Settings
             </HeaderButton>
             <HeaderButton onClick={onOpenKey} aria-label={hasKey ? 'Gemini key, saved' : 'Add key, none saved yet'}>
-              <KeyRound aria-hidden="true" size={18} />
+              <KeyRound aria-hidden="true" size={17} strokeWidth={1.75} />
               {hasKey ? 'Gemini key' : 'Add key'}
-              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${hasKey ? 'bg-success' : 'bg-warning'}`} />
+              <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${hasKey ? 'bg-success' : 'bg-warning'}`} />
             </HeaderButton>
           </div>
         </div>
-        <nav aria-label="Study mode" className="mt-2 flex gap-1 overflow-x-auto">
-          {MODES.map(([id]) => (
-            <button
-              key={id}
-              type="button"
-              aria-current={mode === id ? 'page' : undefined}
-              onClick={() => onMode(id)}
-              // Pointer over, touch or focus: a screen whose code loads on demand starts loading now.
-              onPointerEnter={() => onModeIntent?.(id)}
-              onPointerDown={() => onModeIntent?.(id)}
-              onFocus={() => onModeIntent?.(id)}
-              className={`whitespace-nowrap border-b-2 px-3 font-semibold ${isTablet ? 'py-3.5' : 'py-2.5'} t-small ${
-                mode === id ? 'border-primary text-ink' : 'border-transparent text-ink-muted hover:text-ink'
-              }`}
-            >
-              {modeLabel(id, exam)}
-            </button>
-          ))}
+        <nav aria-label="Study mode" className="-mx-3 mt-3 flex overflow-x-auto">
+          {MODES.map(([id]) => {
+            const active = mode === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => onMode(id)}
+                // Pointer over, touch or focus: a screen whose code loads on demand starts loading now.
+                onPointerEnter={() => onModeIntent?.(id)}
+                onPointerDown={() => onModeIntent?.(id)}
+                onFocus={() => onModeIntent?.(id)}
+                className={`relative whitespace-nowrap px-3 font-semibold transition-colors duration-[180ms] ${isTablet ? 'py-3.5' : 'py-3'} t-small ${
+                  active ? 'text-ink' : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                {modeLabel(id, exam)}
+                {active && (
+                  <m.span
+                    layoutId="nav-line"
+                    aria-hidden="true"
+                    className="absolute inset-x-3 -bottom-px h-[2px] rounded-full bg-primary"
+                    transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+                  />
+                )}
+              </button>
+            );
+          })}
         </nav>
       </div>
     </header>

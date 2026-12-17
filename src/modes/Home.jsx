@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Flame } from 'lucide-react';
 import { useSmoothScroll } from '../hooks/useSmoothScroll.js';
+import { useReveal } from '../hooks/useReveal.js';
 import { finishIntro } from '../lib/introGate.js';
 import { EXAMS, EXAM_IDS, MARBLE_GROUPS } from '../config/exams.js';
 import { dayKey } from '../lib/progress.js';
 import { useUi } from '../hooks/useSettings.js';
 import { groupCountsFrom } from '../lib/jarGeometry.js';
-import { MarbleJar } from '../components/MarbleJar.jsx';
+import { HeroJar } from '../components/hero/HeroJar.jsx';
+import { CountUp } from '../components/anim.jsx';
+import { CardLight } from '../components/pointerFx.jsx';
 
 const KIND = { practice: 'Practice', sprint: 'Sprint', custom: 'Custom test', full: 'Full test' };
 
@@ -30,38 +33,7 @@ let introPlayed = false;
 /** Class and delay step for one item of the load sequence (nothing once it has played). */
 const introItem = (on, i) => (on ? { className: 'intro-item', style: { '--i': i } } : { className: '', style: undefined });
 
-function Jar({ marbles, intro }) {
-  const groups = groupCountsFrom(marbles);
-  const total = Object.values(groups).reduce((a, b) => a + b, 0);
-  const caption = introItem(intro, 0);
-  return (
-    <section aria-labelledby="jar-count" className="rounded-stage border border-line bg-surface px-6 pb-7 pt-8 sm:px-10">
-      <div className={intro ? 'intro-jar' : ''}>
-        <MarbleJar counts={groups} intro={intro} className="mx-auto w-full max-w-[18rem]" />
-      </div>
-      <div className={`mt-6 ${caption.className}`} style={caption.style}>
-        <h2 id="jar-count" className="t-count">
-          {plural(total, 'marble')}
-        </h2>
-        {total === 0 ? (
-          <p className="mt-2 max-w-[40ch] text-ink-muted">Every right answer drops a marble in the jar, colored by its topic.</p>
-        ) : (
-          <ul className="mt-4 grid gap-x-6 gap-y-2 t-small sm:grid-cols-2">
-            {MARBLE_GROUPS.map((g) => (
-              <li key={g.id} className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: g.marble }} />
-                <span className="flex-1">{g.label}</span>
-                <span className="tnum font-semibold">{groups[g.id]}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
-  );
-}
-
-export function Home({ progress, bank, onPractice, onOpenSettings, onOpenProgress, onProgressIntent }) {
+export function Home({ progress, bank, exam, onPractice, onOpenSettings, onOpenProgress, onProgressIntent }) {
   const { isTablet, reduceMotion } = useUi();
   const [intro] = useState(() => !introPlayed && !reduceMotion);
   useEffect(() => {
@@ -76,7 +48,10 @@ export function Home({ progress, bank, onPractice, onOpenSettings, onOpenProgres
     Promise.allSettled(parts.map((a) => a.finished)).then(finishIntro);
   }, [intro]);
   useSmoothScroll();
+  const reveal = useReveal();
   const item = (i) => introItem(intro, i);
+  const groups = groupCountsFrom(progress.marbles);
+  const total = Object.values(groups).reduce((a, b) => a + b, 0);
   const { goal } = progress;
   const answered = progress.today.answered;
   const left = Math.max(0, goal - answered);
@@ -84,65 +59,124 @@ export function Home({ progress, bank, onPractice, onOpenSettings, onOpenProgres
   const streak = progress.streakDays;
   const answeredToday = answered > 0;
   const recent = progress.sessions.slice(0, 5);
+  const hero = item(0);
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,11fr)_minmax(0,9fr)] lg:items-start lg:gap-14">
+    <div>
       <h1 className="sr-only">Home</h1>
-      <Jar marbles={progress.marbles} intro={intro} />
 
-      <div className="space-y-10 lg:pt-4">
-        <section aria-labelledby="goal-title" {...item(1)}>
-          <h2 id="goal-title" className="t-title">
-            {answered} of {plural(goal, 'question')} today
-          </h2>
-          <div
-            role="progressbar"
-            aria-label="Daily goal"
-            aria-valuemin={0}
-            aria-valuemax={goal}
-            aria-valuenow={Math.min(answered, goal)}
-            className="mt-4 h-1.5 overflow-hidden rounded-full bg-surface-2"
-          >
-            <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
+      {/* ---- hero: the jar, its count, today's goal */}
+      <section aria-labelledby="jar-count" className="grid items-center gap-x-12 gap-y-6 md:grid-cols-12">
+        <div className="md:col-span-7 md:order-2">
+          <div className={`mx-auto w-full max-w-[22rem] sm:max-w-[26rem] md:max-w-none ${intro ? 'intro-jar' : ''}`}>
+            <HeroJar counts={groups} intro={intro} />
           </div>
-          <p className="mt-3 t-small text-ink-muted">
-            {left > 0 ? `${plural(left, 'more question')} to reach today's goal.` : 'Goal reached. Anything more is extra practice.'}{' '}
-            <button type="button" onClick={onOpenSettings} className="text-button font-semibold text-primary underline-offset-4 hover:underline">
-              Change goal
-            </button>
-          </p>
-        </section>
+        </div>
 
-        <section aria-label="Tracks" className={`grid gap-3 sm:grid-cols-2 ${item(2).className}`} style={item(2).style}>
-          {EXAM_IDS.map((id) => (
-            <button
+        <div className="md:col-span-5 md:order-1">
+          <div className={hero.className} style={hero.style}>
+            <h2 id="jar-count">
+              <span className={`t-hero ${intro ? 'intro-mask' : 'block'}`}>
+                <span className={intro ? 'intro-line' : 'block'}>
+                  <CountUp value={total} play={intro} duration={0.6} delay={0.15} />
+                </span>
+              </span>
+              <span className={`mt-3 t-title ${intro ? 'intro-mask' : 'block'}`}>
+                <span className={intro ? 'intro-line' : 'block'} style={{ '--i': 1 }}>
+                  {total === 1 ? ' marble' : ' marbles'}
+                </span>
+              </span>
+            </h2>
+            {total === 0 ? (
+              <p className="mt-6 max-w-[34ch] text-ink-muted">Every right answer drops a marble in the jar, colored by its topic.</p>
+            ) : (
+              <ul className="mt-7 grid max-w-[26rem] gap-y-2 t-small">
+                {MARBLE_GROUPS.map((g) => (
+                  <li key={g.id} className="flex items-center gap-3 border-b border-line pb-2 last:border-b-0">
+                    <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: g.marble }} />
+                    <span className="flex-1">{g.label}</span>
+                    <span className="tnum font-semibold">{groups[g.id]}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          <section aria-labelledby="goal-title" className={`mt-10 ${item(1).className}`} style={item(1).style}>
+            <h2 id="goal-title" className="t-heading">
+              {answered} of {plural(goal, 'question')} today
+            </h2>
+            <div
+              role="progressbar"
+              aria-label="Daily goal"
+              aria-valuemin={0}
+              aria-valuemax={goal}
+              aria-valuenow={Math.min(answered, goal)}
+              className="mt-3 h-[3px] max-w-[26rem] overflow-hidden rounded-full bg-line"
+            >
+              <div className="h-full origin-left rounded-full bg-primary" style={{ transform: `scaleX(${pct / 100})` }} />
+            </div>
+            <p className="mt-3 t-small text-ink-muted">
+              {left > 0 ? `${plural(left, 'more question')} to reach today's goal.` : 'Goal reached. Anything more is extra practice.'}{' '}
+              <button type="button" onClick={onOpenSettings} className="text-button u-link font-semibold text-primary">
+                Change goal
+              </button>
+            </p>
+          </section>
+        </div>
+      </section>
+
+      {/* ---- tracks */}
+      <section aria-label="Tracks" className={`mt-16 grid gap-4 sm:grid-cols-2 md:mt-20 ${item(2).className}`} style={item(2).style}>
+        {EXAM_IDS.map((id) => {
+          const current = id === exam;
+          return (
+            <CardLight
               key={id}
+              as="button"
               type="button"
               onClick={() => onPractice(id)}
-              className={`press flex flex-col items-start rounded-soft border border-line bg-surface text-left hover:border-field ${isTablet ? 'p-6' : 'p-5'}`}
+              data-cursor="Start"
+              className={`press group flex min-h-[13rem] flex-col items-start rounded-stage border bg-surface text-left ${
+                current ? 'border-field' : 'border-line hover:border-field'
+              } ${isTablet ? 'p-8' : 'p-7 sm:p-8'}`}
             >
-              <span className="block t-heading">{EXAMS[id].label}</span>
-              <span className="mb-auto mt-1 block t-small text-ink-muted">
+              <span className="block t-title">{EXAMS[id].label}</span>
+              <span className="mb-auto mt-2 block max-w-[32ch] t-small text-ink-muted">
                 {EXAMS[id].tagline}. {plural(bank[id].length, 'question')} to practice.
               </span>
-              <span className="mt-4 block font-semibold text-primary">Practice {EXAMS[id].label}</span>
-            </button>
-          ))}
-        </section>
+              <span
+                className={`mt-8 inline-flex min-h-11 items-center rounded-full px-5 text-base font-semibold transition-colors duration-[180ms] ${
+                  current ? 'bg-primary text-primary-ink' : 'border border-line text-ink group-hover:border-field'
+                }`}
+              >
+                Practice {EXAMS[id].label}
+              </span>
+            </CardLight>
+          );
+        })}
+      </section>
 
-        <section aria-labelledby="streak-title" className={`flex items-start gap-3 ${item(3).className}`} style={item(3).style}>
+      {/* ---- streak and recent */}
+      <div className="mt-16 grid gap-12 md:mt-20 md:grid-cols-12">
+        <section
+          aria-labelledby="streak-title"
+          ref={intro ? undefined : reveal}
+          className={`flex items-start gap-4 md:col-span-5 ${item(3).className}`}
+          style={item(3).style}
+        >
           <Flame
             aria-hidden="true"
-            size={28}
-            strokeWidth={1.75}
-            className="mt-0.5 shrink-0"
+            size={30}
+            strokeWidth={1.5}
+            className="mt-1 shrink-0"
             style={streak > 0 ? { fill: 'var(--reward)', stroke: 'var(--reward-edge)' } : { stroke: 'var(--ink-muted)' }}
           />
           <div>
             <h2 id="streak-title" className="t-heading">
               {streak > 0 ? `${plural(streak, 'day')} in a row` : 'No streak yet'}
             </h2>
-            <p className="mt-0.5 t-small text-ink-muted">
+            <p className="mt-1 t-small text-ink-muted">
               {streak === 0
                 ? 'Answer one question today to start one.'
                 : answeredToday
@@ -152,7 +186,7 @@ export function Home({ progress, bank, onPractice, onOpenSettings, onOpenProgres
           </div>
         </section>
 
-        <section aria-labelledby="recent-title" {...item(4)}>
+        <section aria-labelledby="recent-title" ref={intro ? undefined : reveal} className={`md:col-span-7 ${item(4).className}`} style={item(4).style}>
           <div className="flex items-baseline justify-between gap-4">
             <h2 id="recent-title" className="t-heading">
               Recent
@@ -163,7 +197,7 @@ export function Home({ progress, bank, onPractice, onOpenSettings, onOpenProgres
               onPointerEnter={onProgressIntent}
               onPointerDown={onProgressIntent}
               onFocus={onProgressIntent}
-              className={`t-small font-semibold text-primary underline-offset-4 hover:underline ${isTablet ? 'min-h-11' : 'min-h-8'}`}
+              className={`u-link t-small font-semibold text-primary ${isTablet ? 'min-h-11' : 'min-h-8'}`}
             >
               See all progress
             </button>
@@ -171,9 +205,9 @@ export function Home({ progress, bank, onPractice, onOpenSettings, onOpenProgres
           {recent.length === 0 ? (
             <p className="mt-2 t-small text-ink-muted">Your practice and tests will show up here.</p>
           ) : (
-            <ul className="mt-2 divide-y divide-line border-y border-line">
+            <ul className="mt-3 divide-y divide-line border-y border-line">
               {recent.map((s) => (
-                <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto_6.5rem] items-baseline gap-4 py-2.5 t-small">
+                <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto_6.5rem] items-baseline gap-4 py-3 t-small">
                   <span className="font-semibold">
                     {KIND[s.kind]}, {EXAMS[s.exam].label}
                   </span>

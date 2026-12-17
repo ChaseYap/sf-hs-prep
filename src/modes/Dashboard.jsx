@@ -99,7 +99,8 @@ function Weakest({ weakest, onPractice }) {
         <ul className="mt-3 divide-y divide-line">
           {weakest.map((w, i) => (
             <li key={w.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 py-3 first:pt-0 last:pb-0">
-              <div className="min-w-0 flex-1">
+              {/* basis 16rem: on a phone the button wraps under the text instead of squeezing it */}
+              <div className="min-w-0 flex-1 basis-64">
                 <SectionTag section={w.id} />
                 <p className="mt-0.5 t-small text-ink-muted tnum">
                   {w.accuracy}% right over {plural(w.answered, 'question')}

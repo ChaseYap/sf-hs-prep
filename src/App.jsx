@@ -1,5 +1,9 @@
 import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { LazyMotion, MotionConfig } from 'motion/react';
+import { brand } from './brand.ts';
+import { afterIntro } from './lib/introGate.js';
+import { finePointer, pageEnter } from './components/pointerFx.jsx';
 import { loadMotionFeatures } from './components/anim.jsx';
 import { EXAMS, SIM_LANGUAGE_MINUTES_DEFAULT, SPRINT_COUNT, SPRINT_TOTAL_SECONDS, defaultCustomConfig } from './config/exams.js';
 import { UiContext, useLayout, useReduceMotion, useTheme } from './hooks/useSettings.js';
@@ -68,7 +72,25 @@ export default function App() {
   const { bank } = store;
   const [exam, setExam] = useState('HSPT'); // 'HSPT' | 'STAR'
   // 'HOME' | 'INFINITE' | 'SPRINT' | 'CUSTOM' | 'EXAM' (Full test or Adaptive) | 'DASHBOARD' | 'IMPORT'
-  const [mode, setModeNow] = useState('HOME');
+  const [mode, setModeState] = useState('HOME');
+  // Screen changes cross-fade with an 8 px rise (View Transitions API, under 400 ms; see
+  // main#main in index.css). Without the API, Motion's WAAPI animate plays the same entrance.
+  // Never with reduced animations. The DOM updates at once (flushSync), so input is never held.
+  const reduceRef = useRef(reduceMotion);
+  reduceRef.current = reduceMotion;
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+  const mainRef = useRef(null);
+  const setModeNow = useCallback((m) => {
+    if (modeRef.current === m || reduceRef.current) {
+      setModeState(m);
+    } else if (document.startViewTransition) {
+      document.startViewTransition(() => flushSync(() => setModeState(m)));
+    } else {
+      setModeState(m);
+      requestAnimationFrame(() => pageEnter(mainRef.current));
+    }
+  }, []);
   // Lazy screens: the first time, their code loads before the screen switches, so they render at
   // once: a Suspense fallback would hold the screen back about 300 ms (React's reveal throttle).
   // A newer choice cancels a switch still waiting for the code.
@@ -86,7 +108,7 @@ export default function App() {
       () => req === modeRequest.current && setModeNow(m),
       () => req === modeRequest.current && setModeNow(m), // offline: the Suspense path retries
     );
-  }, []);
+  }, [setModeNow]);
 
   const { recordPracticeAnswer, recordTest } = progress;
   const practice = useInfinitePractice(bank, exam, {
@@ -132,6 +154,21 @@ export default function App() {
   const genRequest = useRef(0);
 
   const [regen, setRegen] = useState({ loading: false, status: '', error: '' });
+
+  // The custom cursor: mouse and trackpad only, never with reduced animations, loaded after
+  // Home's load sequence.
+  const [Cursor, setCursor] = useState(null);
+  useEffect(() => {
+    if (reduceMotion || !finePointer()) return undefined;
+    let cancelled = false;
+    afterIntro
+      .then(() => import('./components/cursor.jsx'))
+      .then((mod) => !cancelled && setCursor(() => mod.default))
+      .catch(() => {}); // the system cursor is fine
+    return () => {
+      cancelled = true;
+    };
+  }, [reduceMotion]);
 
   const [hudOpen, setHudOpen] = useState(false);
   const [hudTarget, setHudTarget] = useState(25);
@@ -391,11 +428,12 @@ export default function App() {
             onOpenSettings={() => setSettingsOpen(true)}
           />
 
-          <main id="main" className={`mx-auto w-full flex-1 ${maxW} px-4 ${mode === 'HOME' ? 'py-8 lg:py-10' : 'py-6'}`}>
+          <main ref={mainRef} id="main" className={`mx-auto w-full flex-1 ${maxW} px-4 sm:px-6 ${mode === 'HOME' ? 'pb-20 pt-10 lg:pt-14' : 'py-8'}`}>
             {mode === 'HOME' && (
               <Home
                 progress={progress}
                 bank={bank}
+                exam={exam}
                 onPractice={(id) => {
                   if (id) switchExam(id);
                   setMode('INFINITE');
@@ -449,6 +487,18 @@ export default function App() {
             )}
           </main>
 
+          <footer className="border-t border-line">
+            <div className={`mx-auto flex w-full ${maxW} flex-wrap items-baseline gap-x-6 gap-y-1 px-4 py-8 sm:px-6`}>
+              <p className="font-display text-xl font-[460] tracking-[-0.02em]">{brand.name}</p>
+              <p className="t-small text-ink-muted">{brand.tagline}</p>
+              {brand.links.source && (
+                <a href={brand.links.source} target="_blank" rel="noopener noreferrer" className="u-link t-small text-ink-muted">
+                  Source code
+                </a>
+              )}
+            </div>
+          </footer>
+
           <SettingsDrawer
             open={settingsOpen}
             onClose={() => setSettingsOpen(false)}
@@ -482,6 +532,7 @@ export default function App() {
               />
             </Suspense>
           )}
+          {Cursor && !reduceMotion && <Cursor />}
           {HUD_ENABLED && fpsOn && (
             <Suspense fallback={null}>
               <FpsMeter />

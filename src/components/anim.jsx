@@ -41,7 +41,7 @@ export const motionReady = () => featuresReady;
 /** A press: settles in about 150 ms. */
 export const SPRING_PRESS = { type: 'spring', stiffness: 700, damping: 30, mass: 0.6 };
 /** Entrances and view changes. */
-export const EASE_OUT = [0.22, 0.9, 0.3, 1];
+export const EASE_OUT = [0.22, 1, 0.36, 1]; // --ease-out in styles/tokens.css
 const easeOutCubic = (t) => 1 - (1 - t) ** 3;
 
 /** A check mark whose stroke draws in (set `draw` false to show it already drawn). */

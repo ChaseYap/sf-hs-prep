@@ -48,8 +48,9 @@ function installHelpers() {
     ctx.fillStyle = '#000';
     ctx.fillStyle = css;
     ctx.fillRect(0, 0, 1, 1);
+    // getImageData already gives straight (not premultiplied) color: only alpha needs scaling.
     const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
-    return a ? [r / (a / 255), g / (a / 255), b / (a / 255), a / 255] : [0, 0, 0, 0];
+    return a ? [r, g, b, a / 255] : [0, 0, 0, 0];
   };
   const over = (top, under) => {
     const a = top[3];
@@ -67,11 +68,17 @@ function installHelpers() {
     return (x + 0.05) / (y + 0.05);
   };
   const hex = (c) => `#${c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
-  /** The opaque color behind an element: its own and its ancestors' backgrounds, stacked. */
+  /** The opaque color behind an element: its own and its ancestors' backgrounds, stacked. A
+   *  positioned layer marked data-backdrop (the sliding pill of a segmented switch) is painted
+   *  under its parent's content, so it counts as part of that parent's background. */
   const behind = (el, includeSelf = true) => {
     const layers = [];
     let image = false;
     for (let n = includeSelf ? el : el.parentElement; n; n = n.parentElement) {
+      const backdrop = n.querySelector(':scope > [data-backdrop]');
+      const bc = backdrop ? rgba(getComputedStyle(backdrop).backgroundColor) : [0, 0, 0, 0];
+      if (bc[3] > 0) layers.push(bc);
+      if (bc[3] >= 1) break;
       const cs = getComputedStyle(n);
       if (cs.backgroundImage && cs.backgroundImage !== 'none') image = true;
       const c = rgba(cs.backgroundColor);

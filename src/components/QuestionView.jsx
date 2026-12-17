@@ -29,12 +29,13 @@ export function Passage({ text, className = '' }) {
 
 // Each answer state changes the edge, the background and the letter key; right and wrong
 // also add an icon and a word, so color is never the only cue.
+// A 1 px hairline at rest; an answered state doubles it with an inset ring, so nothing shifts.
 const STATE = {
-  idle: { box: 'border-line bg-surface hover:border-field', key: 'bg-surface-2 text-ink' },
-  picked: { box: 'border-primary bg-tint-primary', key: 'bg-primary text-primary-ink' },
-  correct: { box: 'border-success bg-tint-success', key: 'bg-success text-surface' },
-  wrong: { box: 'border-error bg-tint-error', key: 'bg-error text-surface' },
-  dim: { box: 'border-line bg-surface text-ink-muted', key: 'bg-surface-2 text-ink-muted' },
+  idle: { box: 'border-line bg-surface hover:border-field', key: 'border border-line text-ink' },
+  picked: { box: 'border-primary bg-tint-primary shadow-[inset_0_0_0_1px_var(--primary)]', key: 'bg-primary text-primary-ink' },
+  correct: { box: 'border-success bg-tint-success shadow-[inset_0_0_0_1px_var(--success)]', key: 'bg-success text-surface' },
+  wrong: { box: 'border-error bg-tint-error shadow-[inset_0_0_0_1px_var(--error)]', key: 'bg-error text-surface' },
+  dim: { box: 'border-line bg-surface text-ink-muted', key: 'border border-line text-ink-muted' },
 };
 
 // Her pick presses in (a spring, about 150 ms); a wrong pick shakes (250 ms). The right answer's
@@ -60,9 +61,9 @@ function OptionButton({ index, text, state, mine, onSelect, disabled }) {
       initial={false}
       animate={variant}
       variants={MOTION}
-      className={`flex w-full items-center gap-4 rounded-soft border-2 text-left transition-colors duration-150 disabled:cursor-default ${isTablet ? 'min-h-16 px-4 py-3' : 'min-h-14 px-3.5 py-2.5'} ${s.box}`}
+      className={`flex w-full items-center gap-4 rounded-soft border text-left transition-[background-color,border-color,box-shadow] duration-150 disabled:cursor-default ${isTablet ? 'min-h-16 px-4 py-3' : 'min-h-14 px-3.5 py-2.5'} ${s.box}`}
     >
-      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-tight t-small font-bold transition-colors duration-150 ${s.key}`}>{LETTERS[index]}</span>
+      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full t-small font-bold transition-colors duration-150 ${s.key}`}>{LETTERS[index]}</span>
       <span className="flex-1">{text}</span>
       {state === 'correct' && (
         <span className="inline-flex shrink-0 items-center gap-1.5 t-small font-semibold text-success">

@@ -349,6 +349,8 @@ const sectionResults = async (page) => {
     await page.keyboard.press('Enter');
   }
   await page.getByRole('button', { name: 'Finish section' }).first().click();
+  // 55 questions are still blank, so the app asks first.
+  await page.getByRole('button', { name: 'Finish anyway' }).click();
   await page.getByRole('heading', { name: 'Reading results' }).waitFor();
 };
 const fullResultsHud = async (page) => {

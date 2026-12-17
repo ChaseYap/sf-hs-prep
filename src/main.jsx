@@ -1,8 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 // Self-hosted variable fonts (latin subset is the only one downloaded for English text).
-// Bricolage: weight + width axes (wdth.css); the optical-size file would add 53 kB.
-import '@fontsource-variable/bricolage-grotesque/wdth.css';
+// Newsreader: weight + optical-size axes (opsz.css), so the big display sizes get the display cut.
+import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/atkinson-hyperlegible-next/wght.css';
 import './index.css';
 import App from './App.jsx';
@@ -13,7 +13,7 @@ import App from './App.jsx';
 const fontsIn = document.fonts
   ? Promise.all([
       document.fonts.load('1em "Atkinson Hyperlegible Next Variable"'),
-      document.fonts.load('1em "Bricolage Grotesque Variable"'),
+      document.fonts.load('1em "Newsreader Variable"'),
     ]).catch(() => {})
   : Promise.resolve();
 Promise.race([fontsIn, new Promise((r) => setTimeout(r, 400))]).then(() =>

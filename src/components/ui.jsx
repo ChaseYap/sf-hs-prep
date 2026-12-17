@@ -1,21 +1,28 @@
-// Shared building blocks in the Bay Glass system (docs/design-plan.md).
+// Shared building blocks (tokens in styles/tokens.css). Hairlines instead of boxes and shadows.
 // Shape encodes role: pills (rounded-full) act, rounded-soft holds content, rounded-tight holds data.
+import { useId, useRef } from 'react';
+import { m } from 'motion/react';
 import { CircleAlert, Info, TriangleAlert, Check, X } from 'lucide-react';
 import { useUi } from '../hooks/useSettings.js';
 import { sectionColor } from '../config/exams.js';
+import { useMagnetic } from './pointerFx.jsx';
 
 const VARIANTS = {
-  primary: 'rounded-full bg-primary text-primary-ink hover:bg-[color-mix(in_srgb,var(--primary)_88%,var(--ink))]',
-  secondary: 'rounded-full border border-line bg-surface text-ink hover:border-field',
-  quiet: 'rounded-tight text-primary underline-offset-4 hover:underline',
+  primary: 'rounded-full bg-primary text-primary-ink hover:bg-[color-mix(in_srgb,var(--primary)_86%,var(--ink))]',
+  secondary: 'rounded-full border border-line bg-transparent text-ink hover:border-field hover:bg-surface',
+  quiet: 'u-link rounded-tight text-primary',
 };
 
+/** Primary buttons lean toward a nearby mouse pointer (useMagnetic). */
 export function Button({ variant = 'secondary', size, className = '', ...props }) {
   const { isTablet } = useUi();
+  const ref = useRef(null);
+  useMagnetic(ref, variant === 'primary');
   const big = size === 'lg' || isTablet;
-  const pad = variant === 'quiet' ? `${isTablet ? 'min-h-11' : 'min-h-10'} px-1` : big ? 'min-h-12 px-6' : 'min-h-10 px-5';
+  const pad = variant === 'quiet' ? `${isTablet ? 'min-h-11' : 'min-h-10'} px-1` : big ? 'min-h-12 px-7' : 'min-h-11 px-6';
   return (
     <button
+      ref={ref}
       type="button"
       className={`press inline-flex items-center justify-center gap-2 text-base font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${pad} ${VARIANTS[variant]} ${className}`}
       {...props}
@@ -25,7 +32,7 @@ export function Button({ variant = 'secondary', size, className = '', ...props }
 
 export function Card({ className = '', children, ...props }) {
   return (
-    <section className={`rounded-soft border border-line bg-surface p-5 sm:p-6 ${className}`} {...props}>
+    <section className={`rounded-stage border border-line bg-surface p-6 sm:p-8 ${className}`} {...props}>
       {children}
     </section>
   );
@@ -87,23 +94,34 @@ export function FieldLabel({ children, htmlFor }) {
 export const inputBase = 'rounded-tight border border-field bg-surface px-3 text-ink focus:border-primary';
 export const inputClass = `${inputBase} w-full py-2 text-base`;
 
-/** Segmented choice (track switch, theme, layout): a pill group of aria-pressed buttons. */
+/** Segmented choice (track switch, theme, layout): a pill group of aria-pressed buttons whose
+ *  selected pill slides to the new choice. */
 export function Segmented({ label, value, options, onChange, className = '' }) {
   const { isTablet } = useUi();
+  const pill = useId();
   return (
     // On a very narrow screen a long group scrolls inside its own pill instead of widening the page.
-    <div role="group" aria-label={label} className={`inline-flex max-w-full overflow-x-auto rounded-full border border-line bg-surface-2 p-1 ${className}`}>
+    <div role="group" aria-label={label} className={`inline-flex max-w-full overflow-x-auto rounded-full border border-line p-[3px] ${className}`}>
       {options.map(([id, text]) => (
         <button
           key={id}
           type="button"
           aria-pressed={value === id}
           onClick={() => onChange(id)}
-          className={`press shrink-0 whitespace-nowrap rounded-full px-4 t-small font-semibold ${isTablet ? 'min-h-11' : 'min-h-8'} ${
-            value === id ? 'bg-surface text-ink ring-1 ring-line' : 'text-ink-muted hover:text-ink'
+          className={`press relative shrink-0 whitespace-nowrap rounded-full px-4 t-small font-semibold ${isTablet ? 'min-h-11' : 'min-h-8'} ${
+            value === id ? 'text-primary-ink' : 'text-ink-muted hover:text-ink'
           }`}
         >
-          {text}
+          {value === id && (
+            <m.span
+              layoutId={pill}
+              aria-hidden="true"
+              data-backdrop=""
+              className="absolute inset-0 rounded-full bg-ink"
+              transition={{ type: 'spring', stiffness: 500, damping: 40 }}
+            />
+          )}
+          <span className="relative">{text}</span>
         </button>
       ))}
     </div>

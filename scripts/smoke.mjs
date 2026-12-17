@@ -72,7 +72,12 @@ async function run(rate) {
     await fn();
     return Date.now() - t;
   };
-  const nav = (name) => page.getByRole('navigation', { name: 'Study mode' }).getByRole('button', { name, exact: true }).click();
+  // Screens change inside a view transition, a frame after the click: wait until the new one is in.
+  const nav = async (name) => {
+    const button = page.getByRole('navigation', { name: 'Study mode' }).getByRole('button', { name, exact: true });
+    await button.click();
+    await page.waitForFunction((el) => el.getAttribute('aria-current') === 'page', await button.elementHandle());
+  };
   const cardText = () => page.getByText(/^Question \d+ of \d+$/).textContent();
   const nextBtn = () => page.getByRole('button', { name: 'Next question', exact: true });
   const sectionTag = () => page.locator('main [data-section-tag]').first().textContent();
@@ -96,7 +101,7 @@ async function run(rate) {
       await page.getByRole('heading', { name: /questions today$/ }).waitFor();
     });
     const jarMs = await timed(() => page.locator('[data-jar="physics"]').waitFor({ timeout: 20000 }));
-    check('home: the jar switches to Matter.js physics', true);
+    check('home: the jar switches to the 3D physics scene (WebGL canvas)', (await page.locator('main [data-jar="physics"] canvas').count()) === 1);
     check('home: opens on Home with today\'s goal', (await page.getByRole('heading', { name: '0 of 30 questions today' }).count()) === 1);
     check('home: empty jar says how to fill it', (await page.getByText(/^Every right answer drops a marble/).count()) === 1);
     check('home: no streak yet', (await page.getByText('No streak yet').count()) === 1);
@@ -621,14 +626,11 @@ async function run(rate) {
     await nav('Home');
     check('home: goal change shows on Home', (await page.getByRole('heading', { name: /of 20 questions today$/ }).count()) === 1);
     await jarReady('main');
-    const painted = await page.locator('main [data-jar="physics"] canvas').evaluate((c) => {
-      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-      let n = 0;
-      for (let i = 3; i < d.length; i += 4) if (d[i]) n++;
-      return n;
-    });
+    // The 3D jar is WebGL, so its pixels can't be read back like the old 2D canvas: check the
+    // number of marbles the scene was built with (data-marbles) against the saved total instead.
+    const drawn = await page.locator('main [data-jar="physics"]').evaluate((el) => ({ marbles: Number(el.dataset.marbles), webgl: Boolean(el.querySelector('canvas')?.getContext('webgl2')) }));
     const savedMarbles = (await progress()).marbles;
-    check('home: the physics jar draws its marbles (dark mode)', painted > 0 === savedMarbles > 0, `${savedMarbles} marbles, ${painted} pixels drawn`);
+    check('home: the 3D jar holds the saved marbles (dark mode)', drawn.webgl && drawn.marbles === Math.min(savedMarbles, 160), `${savedMarbles} saved, ${drawn.marbles} in the jar, webgl ${drawn.webgl}`);
 
     const longTasks = await page.evaluate(() => window.__longTasks);
 
@@ -638,8 +640,8 @@ async function run(rate) {
     await rmPage.goto(URL);
     await rmPage.getByRole('heading', { name: /questions today$/ }).waitFor();
     await rmPage.waitForTimeout(1500);
-    const rmPhysics = await rmPage.evaluate(() => performance.getEntriesByType('resource').some((r) => /jarPhysics|matter/.test(r.name)));
-    check('reduced motion: static jar, matter-js never downloaded', (await rmPage.getByRole('img', { name: /^Marble jar with/ }).count()) === 1 && !rmPhysics);
+    const rmPhysics = await rmPage.evaluate(() => performance.getEntriesByType('resource').some((r) => /jarPhysics|matter|JarScene|rapier/.test(r.name)));
+    check('reduced motion: static jar, no physics or 3D code downloaded', (await rmPage.getByRole('img', { name: /^Marble jar with/ }).count()) === 1 && !rmPhysics);
     check('reduced motion: no load sequence, and Lenis never downloaded', (await rmPage.locator('main .intro-jar, main .intro-item').count()) === 0 && !(await loaded(rmPage, /smoothScroll/)));
     // Answering changes state at once: the panel is already its full size, nothing is moving.
     await rmPage.getByRole('button', { name: 'Practice', exact: true }).click();
@@ -681,8 +683,8 @@ async function run(rate) {
       await le.getByRole('heading', { name: /questions today$/ }).waitFor();
       await le.waitForTimeout(1500);
       check(
-        'low-end device (2 cores): animations start reduced, no load sequence, no Lenis',
-        (await le.locator('[data-reduce-motion]').count()) === 1 && (await le.locator('main .intro-jar').count()) === 0 && !(await loaded(le, /smoothScroll|jarPhysics/)),
+        'low-end device (2 cores): animations start reduced, no load sequence, no Lenis, no 3D',
+        (await le.locator('[data-reduce-motion]').count()) === 1 && (await le.locator('main .intro-jar').count()) === 0 && !(await loaded(le, /smoothScroll|jarPhysics|JarScene/)),
       );
       await leContext.close();
 
