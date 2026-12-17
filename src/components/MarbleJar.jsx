@@ -207,8 +207,10 @@ function PhysicsJar({ counts, pour = null, pourKey = '', className = '', paused 
 
 /** Small jar in the corner of the practice screen (and untimed instant-feedback tests). */
 export function CornerJar({ counts, label = 'Your jar', children }) {
+  // On wide screens it sits in the bottom-right corner, raised above the "Powered by Netlify"
+  // badge that Netlify's free plan adds to the same corner (about 56 px tall with its margin).
   return (
-    <aside aria-label={label} className="mx-auto mt-8 flex max-w-[46rem] items-center gap-3 xl:fixed xl:bottom-6 xl:right-6 xl:mt-0">
+    <aside aria-label={label} className="mx-auto mt-8 flex max-w-[46rem] items-center gap-3 xl:fixed xl:bottom-20 xl:right-6 xl:mt-0">
       <MarbleJar counts={counts} className="w-[4.5rem] shrink-0" />
       <div className="t-small">{children}</div>
     </aside>

@@ -15,10 +15,32 @@ import { Reveal } from '../components/anim.jsx';
 
 const selectClass = `${inputBase} py-1.5 t-small`;
 
-/** Small jar and this visit's run of right answers, in the corner, outside the question column. */
+/**
+ * Small jar, then this visit's share of right answers (once she has answered one), then the run
+ * of right answers, in the corner, outside the question column.
+ */
 function Corner({ marbles, stats }) {
+  const pct = stats.answered ? Math.round((stats.correct / stats.answered) * 100) : null;
   return (
     <CornerJar counts={groupCountsFrom(marbles)} label="Your jar and streak">
+      <div className="flex items-center gap-4">
+        {pct !== null && (
+          <p className="border-r border-line pr-4">
+            <span className="block font-display text-[1.75rem] font-[460] leading-none tracking-[-0.02em] tnum">{pct}%</span>
+            <span className="mt-1 block text-ink-muted">correct</span>
+          </p>
+        )}
+        <div>
+          <StreakLines stats={stats} />
+        </div>
+      </div>
+    </CornerJar>
+  );
+}
+
+function StreakLines({ stats }) {
+  return (
+    <>
       <p className="flex items-center gap-1.5 font-semibold">
         <StreakFlame streak={stats.streak} />
         <span className="tnum">{stats.streak} in a row</span>
@@ -26,7 +48,7 @@ function Corner({ marbles, stats }) {
       <p className="tnum text-ink-muted">
         {stats.answered ? `${stats.correct} of ${stats.answered} right, best run ${stats.bestStreak}` : 'Right answers add marbles'}
       </p>
-    </CornerJar>
+    </>
   );
 }
 

@@ -501,7 +501,7 @@ export default function App() {
               <p className="font-display text-xl font-[460] tracking-[-0.02em]">{brand.name}</p>
               <p className="t-small text-ink-muted">{brand.tagline}</p>
               {brand.links.source && (
-                <a href={brand.links.source} target="_blank" rel="noopener noreferrer" className="u-link t-small text-ink-muted">
+                <a href={brand.links.source} target="_blank" rel="noopener noreferrer" className="u-link -my-3 inline-block py-3 t-small text-ink-muted">
                   Source code
                 </a>
               )}
