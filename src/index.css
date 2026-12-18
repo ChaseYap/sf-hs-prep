@@ -370,11 +370,26 @@ html[data-cursor-tone="light"] .cursor-dot {
   margin: 0;
   padding: 0;
 }
+/* The hint follows the heading on the left, never at the right edge: Netlify's "Powered by"
+   badge is pinned to the bottom-right corner and covered it there at first load. */
 .hero-key-head {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 16px;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.hero-key-hint::before {
+  content: '\00B7';
+  margin-inline-end: 12px;
+}
+/* Phones: its own line under the heading, so it stays on the left half of the screen. */
+@media (max-width: 767px) {
+  .hero-key-head {
+    flex-direction: column;
+  }
+  .hero-key-hint::before {
+    content: none;
+  }
 }
 .hero-key button {
   display: inline-flex;
