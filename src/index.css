@@ -310,10 +310,11 @@ html[data-cursor-tone="light"] .cursor-dot {
   overflow: hidden;
   contain: layout paint;
 }
-/* Phones: 4:3. The pile is low and wide, so a square stage would be half empty floor. */
+/* Phones: 16:10. The camera fits the tray by width, so a taller stage only adds empty floor
+   above and below the pile. */
 @media (max-width: 767px) {
   .hero-stage {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
   }
 }
 .hero-still,

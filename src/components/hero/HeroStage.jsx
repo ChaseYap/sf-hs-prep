@@ -5,7 +5,7 @@ import { useUi } from '../../hooks/useSettings.js';
 import { modeLabel } from '../Header.jsx';
 import { DESK, PIECE } from './deskLinks.js';
 // Stills of the settled scene (scripts/stills.mjs makes them): wide for the 12:5 stage, phone for
-// the 4:3 phone stage, in each theme.
+// the 16:10 phone stage, in each theme.
 import wideLight from '../../assets/hero/desk-wide-light.jpg';
 import phoneLight from '../../assets/hero/desk-phone-light.jpg';
 import wideDark from '../../assets/hero/desk-wide-dark.jpg';
@@ -46,7 +46,7 @@ class SceneBoundary extends Component {
 const LATE_MS = 4000;
 const still = (wide, phone, className) => (
   <picture className={className}>
-    <source media="(max-width: 767px)" srcSet={phone} width={780} height={585} />
+    <source media="(max-width: 767px)" srcSet={phone} width={780} height={488} />
     <img className="hero-still" src={wide} alt="" width={1440} height={600} fetchPriority="high" decoding="async" />
   </picture>
 );
