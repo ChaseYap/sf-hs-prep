@@ -6,22 +6,23 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  /* Tailwind names for the semantic roles in styles/tokens.css. Components use only these. */
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
-  --color-ink: var(--ink);
-  --color-ink-muted: var(--ink-muted);
-  --color-line: var(--line);
+  --color-ink: var(--text);
+  --color-ink-muted: var(--text-muted);
+  --color-line: var(--border);
   --color-field: var(--field);
-  --color-primary: var(--primary);
-  --color-primary-ink: var(--primary-ink);
-  --color-reward: var(--reward);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
   --color-success: var(--success);
   --color-error: var(--error);
   --color-warning: var(--warning);
   --color-tint-success: var(--tint-success);
   --color-tint-error: var(--tint-error);
-  --color-tint-primary: var(--tint-primary);
+  --color-tint-accent: var(--tint-accent);
+  --color-scrim: var(--scrim);
 
   --font-display: var(--font-display-family);
   --font-sans: var(--font-text-family);
@@ -36,7 +37,7 @@
 @layer base {
   html {
     background: var(--bg);
-    color: var(--ink);
+    color: var(--text);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     touch-action: manipulation;
@@ -67,18 +68,18 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--primary) 22%, transparent);
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
   }
 
   /* Placeholder text is text: muted ink, not Tailwind's half-transparent ink. */
   ::placeholder {
-    color: var(--ink-muted);
+    color: var(--text-muted);
     opacity: 1;
   }
 
   /* Visible keyboard focus everywhere, in the accent. */
   :focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
 }
@@ -123,18 +124,18 @@
   width: calc(1.5rem - 6px);
   height: calc(1.5rem - 6px);
   border-radius: 9999px;
-  background: var(--ink-muted);
+  background: var(--text-muted);
   transition:
     translate var(--dur-small) var(--ease-out),
     background-color var(--dur-small) var(--ease-out);
 }
 .switch:checked {
-  border-color: var(--primary);
-  background: var(--primary);
+  border-color: var(--accent);
+  background: var(--accent);
 }
 .switch:checked::before {
   translate: 1.25rem 0;
-  background: var(--primary-ink);
+  background: var(--accent-contrast);
 }
 [data-reduce-motion] .switch::before {
   transition: background-color var(--dur-small) var(--ease-out);
@@ -194,7 +195,7 @@
   height: 22rem;
   margin: -11rem 0 0 -11rem;
   border-radius: 9999px;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 11%, transparent), transparent);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--text) 6%, transparent), transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--dur-panel) var(--ease-out);
@@ -211,98 +212,289 @@
   translate: none;
 }
 
-/* ---------------- custom cursor (components/cursor.jsx) ----------------
-   Only on devices with a fine pointer that can hover, and only once the custom cursor has drawn:
-   html[data-custom-cursor] is set by the cursor itself. Form fields keep the system cursor. */
+/* ---------------- custom cursor (components/cursor.jsx, from interactive-3d-hero) ----------------
+   Fine pointers with rich motion only: the cursor sets html[data-cursor="on"] and the system
+   cursor hides, except over text fields. The ring is drawn at its largest (90 px) and scaled
+   down per mode, so it stays sharp at every size. */
+.cursor-root {
+  display: none;
+}
 @media (hover: hover) and (pointer: fine) {
-  html[data-custom-cursor] body,
-  html[data-custom-cursor] body * {
+  html[data-cursor="on"],
+  html[data-cursor="on"] a,
+  html[data-cursor="on"] button,
+  html[data-cursor="on"] summary,
+  html[data-cursor="on"] label,
+  html[data-cursor="on"] [role="button"] {
     cursor: none;
   }
-  html[data-custom-cursor] body :is(input:not([type="checkbox"], [type="radio"]), textarea, select, [contenteditable="true"]),
-  html[data-custom-cursor] body :is(input:not([type="checkbox"], [type="radio"]), textarea, select, [contenteditable="true"]) * {
+  html[data-cursor="on"] input,
+  html[data-cursor="on"] textarea,
+  html[data-cursor="on"] select,
+  html[data-cursor="on"] [contenteditable="true"] {
     cursor: auto;
   }
-}
-.cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 2147483000;
-  pointer-events: none;
+  html[data-cursor="on"] .cursor-root {
+    display: block;
+  }
 }
 .cursor-dot,
 .cursor-ring {
-  position: absolute;
+  position: fixed;
   left: 0;
   top: 0;
-  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 300;
+  will-change: transform;
 }
 .cursor-dot {
   width: 6px;
   height: 6px;
   margin: -3px 0 0 -3px;
-  background: var(--ink);
-  transition: opacity var(--dur-small) var(--ease-out), scale var(--dur-small) var(--ease-out);
+  border-radius: 50%;
+  background: var(--text);
+  transition: background-color var(--dur-small) var(--ease-out);
 }
+/* No will-change on the circle: it would freeze it at its resting raster. The edge is a 2.5 px
+   inset shadow (a border rounds down to 2 px), which reads as 1 px at the resting scale. */
 .cursor-ring {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
+  width: 90px;
+  height: 90px;
+  margin: -45px 0 0 -45px;
 }
-.cursor-ring-shape {
+.cursor-ring-circle {
   position: absolute;
   inset: 0;
-  border-radius: 9999px;
-  border: 1px solid color-mix(in srgb, var(--ink) 45%, transparent);
-  transition:
-    scale var(--dur-panel) var(--ease-out),
-    opacity var(--dur-small) var(--ease-out),
-    background-color var(--dur-small) var(--ease-out),
-    border-color var(--dur-small) var(--ease-out);
+  border-radius: 50%;
+  color: var(--text);
+  box-shadow: inset 0 0 0 2.5px currentColor;
+  transition: color var(--dur-small) var(--ease-out);
+}
+/* Over accent-filled and ink-filled controls the cursor turns to their contrast color. */
+html[data-cursor-tone="light"] .cursor-ring-circle {
+  color: var(--accent-contrast);
+}
+html[data-cursor-tone="light"] .cursor-dot {
+  background: var(--accent-contrast);
 }
 .cursor-label {
   position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--surface);
+  white-space: nowrap;
+  opacity: 0;
+}
+/* Tag: the label hangs below-right of the 36 px resting ring, so the thing pointed at stays in view. */
+[data-cursor-mode="tag"] .cursor-label {
+  left: calc(50% + 18px);
+  top: calc(50% + 18px);
+  transform: translate(2px, 2px);
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--text);
+}
+
+/* ---------------- 3D hero (components/hero, from interactive-3d-hero) ---------------- */
+.hero-stage {
+  position: relative;
+  width: 100%;
+  /* Wide and low: the pile is a band across the desk, so a taller stage is mostly empty floor. */
+  aspect-ratio: 12 / 5;
+  border-radius: var(--radius-stage);
+  overflow: hidden;
+  contain: layout paint;
+}
+/* Phones: 4:3. The pile is low and wide, so a square stage would be half empty floor. */
+@media (max-width: 767px) {
+  .hero-stage {
+    aspect-ratio: 4 / 3;
+  }
+}
+.hero-still,
+.hero-canvas {
+  position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--primary-ink);
+  width: 100%;
+  height: 100%;
+}
+/* will-change keeps the crossfade on the compositor, so it finishes while a slow device's main
+   thread is busy starting the scene. */
+.hero-still {
+  object-fit: cover;
+  transition: opacity var(--dur-panel) var(--ease-out);
+  will-change: opacity;
+}
+.hero-canvas {
   opacity: 0;
-  scale: 0.6;
-  transition: opacity var(--dur-small) var(--ease-out), scale var(--dur-panel) var(--ease-out);
+  transition: opacity var(--dur-panel) var(--ease-out);
+  will-change: opacity;
 }
-.cursor[data-state="link"] .cursor-ring-shape {
-  scale: 1.5;
-  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
-  background: color-mix(in srgb, var(--ink) 5%, transparent);
+.hero-stage[data-live="true"] .hero-still {
+  opacity: 0;
 }
-.cursor[data-state="label"] .cursor-ring-shape {
-  scale: 1.8;
-  border-color: transparent;
-  background: var(--primary);
-}
-.cursor[data-state="label"] .cursor-label {
+.hero-stage[data-live="true"] .hero-canvas {
   opacity: 1;
-  scale: 1;
 }
-.cursor[data-state="label"] .cursor-dot,
-.cursor[data-state="link"] .cursor-dot {
-  opacity: 0;
+/* Dark theme: its own stills (the scene itself reads the dark tokens). */
+.hero-still-dark {
+  display: none;
 }
-.cursor[data-state="text"] .cursor-ring-shape {
-  scale: 0.45;
-  opacity: 0.5;
+.dark .hero-still-light {
+  display: none;
 }
-.cursor[data-state="hidden"],
-.cursor[data-state="away"],
-html:not([data-custom-cursor]) .cursor {
-  opacity: 0;
+.dark .hero-still-dark {
+  display: block;
 }
-.cursor[data-pressed] .cursor-ring-shape {
-  scale: 0.85;
+.hero-figure {
+  display: grid;
+  gap: 14px;
+}
+.hero-key {
+  display: grid;
+  gap: 10px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.hero-key ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.hero-key-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.hero-key button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+  transition:
+    transform var(--dur-small) var(--ease-out),
+    border-color var(--dur-small) var(--ease-out),
+    background-color var(--dur-small) var(--ease-out);
+}
+.hero-key button .piece {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-key button:hover {
+    border-color: var(--text);
+    background: var(--surface);
+    transform: translateY(-1px);
+  }
+}
+/* Lit from the stage: the piece under the pointer, or the one tapped, belongs here. */
+.hero-key button[data-on="true"] {
+  border-color: var(--accent);
+  background: var(--tint-accent);
+}
+/* Touch, and the tablet layout she can choose in Settings: 44 px to tap. */
+@media (pointer: coarse) {
+  .hero-key button {
+    min-height: 44px;
+  }
+}
+[data-layout="tablet"] .hero-key button {
+  min-height: 44px;
+}
+/* The hint is about the live scene, so it shows only once that runs. It keeps its space either
+   way, so nothing moves when it appears. */
+.hero-key-hint {
+  visibility: hidden;
+}
+.hero-stage[data-live="true"] + .hero-key .hero-key-hint {
+  visibility: visible;
+}
+.hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  .hint-fine {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
+}
+/* After a tap on a piece: its name and a button to that screen. */
+.hero-chip {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  max-width: calc(100% - 28px);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+  animation: hero-enter var(--dur-panel) var(--ease-out) backwards;
+}
+.hero-drop {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  /* backwards, not both: a held end state would pin transform and block the press scale. */
+  animation: hero-enter var(--dur-panel) var(--ease-out) backwards;
+}
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+[data-reduce-motion] :is(.hero-chip, .hero-drop) {
+  animation: none;
+}
+
+/* The study-mode tabs: on narrow screens they scroll sideways, so the trailing edge fades out to
+   show there is more. The scrollbar stays hidden; the fade, not a bar, carries the cue. */
+.nav-strip {
+  scrollbar-width: none;
+}
+@media (max-width: 767px) {
+  .nav-strip {
+    padding-right: 2.5rem; /* so the last tab can scroll clear of the fade */
+    mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+  }
+}
+
+/* Home's track rows: the arrow leans toward where the row goes. */
+.track-arrow {
+  transition: transform var(--dur-small) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .track-arrow {
+    transform: translateX(4px);
+  }
 }
 
 /* ---------------- page transitions (View Transitions API) ----------------
@@ -342,12 +534,6 @@ main#main {
    The headline rises in by line, then the rest of the hero, all done within 600 ms. CSS animations
    of transform and opacity, so the compositor runs them even while the page is still loading.
    `backwards` holds the first frame during each delay and lets go when done. */
-@keyframes intro-jar {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.97);
-  }
-}
 @keyframes intro-rise {
   from {
     opacity: 0;
@@ -358,10 +544,6 @@ main#main {
   from {
     transform: translateY(105%);
   }
-}
-.intro-jar {
-  transform-origin: 50% 100%;
-  animation: intro-jar var(--dur-page) var(--ease-out) backwards;
 }
 .intro-settle {
   animation: intro-rise var(--dur-page) var(--ease-out) 80ms backwards;
@@ -381,7 +563,7 @@ main#main {
   animation: intro-line var(--dur-page) var(--ease-out) backwards;
   animation-delay: calc(var(--i, 0) * 70ms);
 }
-[data-reduce-motion] :is(.intro-jar, .intro-settle, .intro-item, .intro-line) {
+[data-reduce-motion] :is(.intro-settle, .intro-item, .intro-line) {
   animation: none;
 }
 
@@ -435,47 +617,46 @@ main#main {
 }
 
 /* ---------------- type ----------------
-   Newsreader for display (optical sizes follow the font size), Atkinson Hyperlegible Next for
-   everything she reads and answers. Scale: 12 14 16 18 21 24 32 40 64, plus the hero. */
+   Bricolage Grotesque for display (its optical sizes follow the font size), Atkinson Hyperlegible
+   Next for everything she reads and answers. Scale: 12 14 16 18 21 24 36 48 64, plus the hero. */
 .t-hero {
   font-family: var(--font-display);
-  font-weight: 360;
-  font-size: clamp(4.25rem, 2.6rem + 6.4vw, 9rem);
-  line-height: 0.9;
+  font-weight: 620;
+  font-size: clamp(2.75rem, 1.4rem + 4.2vw, 5.5rem);
+  line-height: 0.96;
   letter-spacing: -0.04em;
-  font-variant-numeric: lining-nums tabular-nums;
+  text-wrap: balance;
 }
 .t-display {
   font-family: var(--font-display);
-  font-weight: 380;
+  font-weight: 600;
   font-size: 4rem;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums lining-nums;
 }
 .t-count {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2.5rem;
+  font-weight: 600;
+  font-size: 3rem;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   font-variant-numeric: tabular-nums lining-nums;
 }
 .t-title {
   font-family: var(--font-display);
-  font-weight: 420;
-  font-size: 2.5rem;
+  font-weight: 620;
+  font-size: 2.25rem;
   line-height: 1.05;
-  letter-spacing: -0.028em;
-  font-variant-numeric: lining-nums;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 .t-heading {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.5rem;
+  font-weight: 600;
+  font-size: 1.375rem;
   line-height: 1.2;
-  letter-spacing: -0.012em;
-  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
 }
 .t-question {
   font-size: 1.3125rem;
@@ -491,6 +672,16 @@ main#main {
   font-weight: 600;
   line-height: 1.3;
 }
+/* Small uppercase label: at most one for every three sections. */
+.t-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 .tnum {
   font-variant-numeric: tabular-nums;
 }
@@ -501,7 +692,7 @@ main#main {
 select {
   appearance: none;
   padding-right: 2.25rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%237A8492' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2386796F' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.875rem center;
   background-size: 12px 8px;

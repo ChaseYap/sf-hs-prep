@@ -15,7 +15,7 @@ export function Passage({ text, className = '' }) {
       <p>
         {parts.map((p, i) =>
           p.startsWith('**') && p.endsWith('**') ? (
-            <strong key={i} className="rounded-tight bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] px-1 font-bold text-ink">
+            <strong key={i} className="rounded-tight bg-[color-mix(in_srgb,var(--accent)_16%,transparent)] px-1 font-bold text-ink">
               {p.slice(2, -2)}
             </strong>
           ) : (
@@ -32,7 +32,7 @@ export function Passage({ text, className = '' }) {
 // A 1 px hairline at rest; an answered state doubles it with an inset ring, so nothing shifts.
 const STATE = {
   idle: { box: 'border-line bg-surface hover:border-field', key: 'border border-line text-ink' },
-  picked: { box: 'border-primary bg-tint-primary shadow-[inset_0_0_0_1px_var(--primary)]', key: 'bg-primary text-primary-ink' },
+  picked: { box: 'border-accent bg-tint-accent shadow-[inset_0_0_0_1px_var(--accent)]', key: 'bg-accent text-accent-contrast' },
   correct: { box: 'border-success bg-tint-success shadow-[inset_0_0_0_1px_var(--success)]', key: 'bg-success text-surface' },
   wrong: { box: 'border-error bg-tint-error shadow-[inset_0_0_0_1px_var(--error)]', key: 'bg-error text-surface' },
   dim: { box: 'border-line bg-surface text-ink-muted', key: 'border border-line text-ink-muted' },

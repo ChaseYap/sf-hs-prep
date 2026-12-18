@@ -44,7 +44,7 @@ export function Drawer({ open, onClose, title, description, children, footer }) 
   if (!open) return null;
 
   return (
-    <div data-lenis-prevent className="fixed inset-0 z-50 flex justify-end bg-[rgb(10_16_34/0.45)]" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div data-lenis-prevent className="fixed inset-0 z-50 flex justify-end bg-scrim" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={panel}
         role="dialog"

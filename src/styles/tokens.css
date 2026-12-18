@@ -1,57 +1,69 @@
 /* ------------------------------------------------------------------
-   Brand tokens: palette, fonts, shape and motion. The one file to edit (with src/brand.ts)
-   to swap in a real brand. Every component reads these variables, never raw hex.
+   Brand tokens: palette, fonts, shape and motion. The one file to edit (with src/brand.ts) to
+   swap in a real brand. Components use only the semantic roles below (through the Tailwind names
+   in index.css), never the raw scales and never a hex value.
 
-   Palette "Porcelain & Ultramarine": cool porcelain neutrals, near-black ink, one ultramarine
-   accent for the primary action, the active tab and progress. Marigold is reserved for rewards
-   (jar glow, streak flame). Every text pair meets WCAG AA (scripts/contrast.mjs checks them live).
-   Marble colors are a categorical palette checked for color-blind separation (all pairs), and
-   always shown with their topic names beside them.
+   Palette "Bone & Espresso, with Cobalt". Warm paper and warm ink share one hue family (55 to 82
+   in OKLCH), so the page reads as one material. Cobalt is the only saturated color: the primary
+   action, the one highlight on a screen, focus rings and the featured pieces of the 3D hero.
+   Roughly 60 bone, 30 espresso, 10 or less cobalt. Every text pair meets WCAG AA in both themes
+   (scripts/contrast.mjs checks them live in the browser).
    ------------------------------------------------------------------ */
 :root {
-  --bg: #EEF0F3;
-  --surface: #F8F9FB;
-  --surface-2: #E3E7EC;
-  --ink: #101318;
-  --ink-muted: #545C69;
-  --line: #D8DDE4;          /* hairlines and dividers only */
-  --field: #7A8492;         /* text-field, select and switch edges: 3:1 or more on every surface */
-  --primary: #2B3AD4;       /* ultramarine: the one accent */
-  --primary-ink: #FFFFFF;
-  --reward: #F0A21A;        /* jar glow, streak flame, celebrations only */
-  --reward-edge: #A8740B;   /* outline that keeps the flame visible */
-  --success: #1A754D;
-  --error: #B42C49;
-  --warning: #A86C00;       /* graphics only in light mode, never text */
+  /* Raw scales. Hue held steady; chroma eases off toward the ends. */
+  --bone-0: oklch(0.986 0.006 82);   /* #FCFAF6 */
+  --bone-1: oklch(0.968 0.011 82);   /* #F8F4EC base */
+  --bone-2: oklch(0.93 0.014 80);    /* #EDE7DE */
+  --bone-3: oklch(0.885 0.016 78);   /* #DFD8CE */
+  --bone-4: oklch(0.82 0.017 76);    /* #CBC3B8 */
 
-  /* Topic colors for dots and bars beside text (3:1 or more on every surface) */
-  --sec-verbal: #3446DB;
-  --sec-quant: #A8740B;
-  --sec-reading: #0E8576;
-  --sec-math: #C63C5A;
-  --sec-language: #2B7CB8;
+  --espresso-1: oklch(0.585 0.022 62); /* #86796F */
+  --espresso-2: oklch(0.475 0.024 58); /* #67594F */
+  --espresso-3: oklch(0.36 0.024 56);  /* #473A31 */
+  --espresso-4: oklch(0.235 0.022 55); /* #261B14 partner */
+  --espresso-5: oklch(0.185 0.013 55); /* #17110D */
 
-  /* Marbles: glass in five topic colors (validated as a set) */
-  --marble-verbal: #3446DB;
-  --marble-quant: #F0A21A;
-  --marble-reading: #139E8C;
-  --marble-math: #E34F6A;
-  --marble-language: #5FB4F2;
+  --cobalt: oklch(0.48 0.175 258);     /* #0057BA accent */
+  --cobalt-light: oklch(0.745 0.12 258); /* #7CAEF8 accent on dark */
 
-  --tint-success: color-mix(in srgb, var(--success) 9%, var(--surface));
-  --tint-error: color-mix(in srgb, var(--error) 8%, var(--surface));
-  --tint-primary: color-mix(in srgb, var(--primary) 7%, var(--surface));
+  /* Semantic roles (light) */
+  --bg: var(--bone-1);
+  --surface: var(--bone-0);
+  --surface-2: var(--bone-2);
+  --text: var(--espresso-4);
+  --text-muted: var(--espresso-2);
+  --border: var(--bone-3);           /* hairlines only */
+  --field: var(--espresso-1);        /* text-field and control edges: 3:1 or more on every surface */
+  --accent: var(--cobalt);
+  --accent-contrast: var(--bone-0);
+  --focus: var(--cobalt);
+  --success: oklch(0.47 0.1 152);    /* #256A3E */
+  --error: oklch(0.5 0.16 27);       /* #AC312C */
+  --warning: oklch(0.6 0.12 75);     /* graphics only, never text */
 
-  /* Fonts: Newsreader (display, optical sizes) + Atkinson Hyperlegible Next (everything read) */
-  --font-display-family: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --tint-success: color-mix(in oklab, var(--success) 9%, var(--surface));
+  --tint-error: color-mix(in oklab, var(--error) 8%, var(--surface));
+  --tint-accent: color-mix(in oklab, var(--accent) 8%, var(--surface));
+  /* Behind an open drawer: the partner color, so the dim stays warm. */
+  --scrim: oklch(0.185 0.013 55 / 0.42);
+
+  /* The 3D hero's four tones: dark and mid from the partner, light from the base, the accent. */
+  --hero-dark: var(--espresso-4);
+  --hero-mid: var(--espresso-1);
+  --hero-light: var(--bone-0);
+  --hero-accent: var(--cobalt);
+
+  /* Fonts: Bricolage Grotesque for display (weight and optical-size axes), Atkinson Hyperlegible
+     Next for everything she reads and answers (it keeps 0 and O, 1 and l and I apart). */
+  --font-display-family: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-text-family: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
 
-  /* Shape: pills act, soft holds content, tight holds data */
+  /* Shape: pills act, soft holds content, tight holds data. */
   --radius-tight-size: 6px;
-  --radius-soft-size: 14px;
-  --radius-stage-size: 22px;
+  --radius-soft-size: 10px;
+  --radius-stage-size: 16px;
 
-  /* Motion: one easing and one duration scale everywhere */
+  /* Motion: one easing and one duration scale everywhere. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -63,37 +75,32 @@
   color-scheme: light;
 }
 
+/* Dark: designed, not inverted. Espresso grounds, bone type, a lighter cobalt. Elevation is a
+   lighter surface, never a shadow. */
 .dark {
-  --bg: #0D0F12;
-  --surface: #15181D;
-  --surface-2: #1D2128;
-  --ink: #E9ECF1;
-  --ink-muted: #9AA3B0;
-  --line: #272C34;
-  --field: #646E7C;
-  --primary: #8E9AFF;
-  --primary-ink: #0D0F12;
-  --reward: #FFC857;
-  --reward-edge: #FFC857;
-  --success: #4CC38A;
-  --error: #FF6B88;
-  --warning: #E0A63A;
+  --bg: var(--espresso-5);
+  --surface: oklch(0.218 0.015 55);    /* #201814 */
+  --surface-2: oklch(0.258 0.017 56);  /* #2A221C */
+  --text: oklch(0.935 0.012 82);       /* #EDE9E1 */
+  --text-muted: oklch(0.75 0.02 72);   /* #B6ACA1 */
+  --border: oklch(0.305 0.017 58);     /* #362D27 */
+  --field: oklch(0.55 0.02 62);        /* #7A6F66 */
+  --accent: var(--cobalt-light);
+  --accent-contrast: var(--espresso-5);
+  --focus: var(--cobalt-light);
+  --success: oklch(0.76 0.12 152);     /* #72C78B */
+  --error: oklch(0.73 0.13 25);        /* #EE857E */
+  --warning: oklch(0.78 0.12 78);
 
-  --sec-verbal: #6D7CF5;
-  --sec-quant: #E39A14;
-  --sec-reading: #19A892;
-  --sec-math: #EF5B76;
-  --sec-language: #55B0F0;
+  --tint-success: color-mix(in oklab, var(--success) 12%, var(--surface));
+  --tint-error: color-mix(in oklab, var(--error) 12%, var(--surface));
+  --tint-accent: color-mix(in oklab, var(--accent) 12%, var(--surface));
+  --scrim: oklch(0.1 0.01 55 / 0.6);
 
-  --marble-verbal: #5B6CF3;
-  --marble-quant: #E39A14;
-  --marble-reading: #109E89;
-  --marble-math: #EF5B76;
-  --marble-language: #55B0F0;
-
-  --tint-success: color-mix(in srgb, var(--success) 12%, var(--surface));
-  --tint-error: color-mix(in srgb, var(--error) 12%, var(--surface));
-  --tint-primary: color-mix(in srgb, var(--primary) 12%, var(--surface));
+  --hero-dark: oklch(0.16 0.012 55);
+  --hero-mid: var(--espresso-2);
+  --hero-light: var(--bone-2);
+  --hero-accent: oklch(0.6 0.16 258);
 
   color-scheme: dark;
 }

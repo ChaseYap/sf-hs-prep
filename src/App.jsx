@@ -187,7 +187,7 @@ export default function App() {
     setFpsOn(on);
     writeString(KEYS.devFps, on ? 'on' : null);
   };
-  // Whether Force right / Force wrong count as real answers (saved, add marbles) for testing.
+  // Whether Force right / Force wrong count as real answers (saved, counted in progress) for testing.
   // On by default; when off they make the run "Simulated" (labeled, never saved).
   const [countForced, setCountForced] = useState(() => readString(KEYS.devCountForced) !== 'off');
   const toggleCountForced = (on) => {
@@ -447,6 +447,7 @@ export default function App() {
                   if (id) switchExam(id);
                   setMode('INFINITE');
                 }}
+                onNavigate={setMode}
                 onOpenSettings={() => setSettingsOpen(true)}
                 onOpenProgress={() => setMode('DASHBOARD')}
                 onProgressIntent={() => prefetchMode('DASHBOARD')}
@@ -464,7 +465,7 @@ export default function App() {
                 />
               </Suspense>
             )}
-            {mode === 'INFINITE' && <InfinitePractice practice={practice} marbles={progress.marbles} {...shared} />}
+            {mode === 'INFINITE' && <InfinitePractice practice={practice} {...shared} />}
             {mode === 'SPRINT' && <Sprint session={sprint} onStart={startSprint} progress={progress} {...shared} />}
             {mode === 'CUSTOM' && (
               <Suspense fallback={null}>
@@ -485,7 +486,7 @@ export default function App() {
                 {exam === 'HSPT' ? (
                   <FullTest sim={sim} bank={bank} progress={progress} onImport={toImport} {...shared} />
                 ) : (
-                  <Adaptive adaptive={adaptive} bank={bank} marbles={progress.marbles} onImport={toImport} />
+                  <Adaptive adaptive={adaptive} bank={bank} onImport={toImport} />
                 )}
               </Suspense>
             )}

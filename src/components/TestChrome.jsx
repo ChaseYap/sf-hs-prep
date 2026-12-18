@@ -93,7 +93,7 @@ function TimerRing({ secondsLeft, totalSeconds, lowTimeAt }) {
   return (
     <span className="inline-flex items-center gap-2">
       <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true" className="-rotate-90">
-        <circle cx="17" cy="17" r={r} fill="none" stroke="var(--line)" strokeWidth="4" />
+        <circle cx="17" cy="17" r={r} fill="none" stroke="var(--border)" strokeWidth="4" />
         <circle
           cx="17"
           cy="17"
@@ -175,7 +175,7 @@ export function QuestionNavigator({ questions, idx, answers, onGo, correctness =
             aria-current={current ? 'step' : undefined}
             aria-label={`Question ${n + 1}, ${status}`}
             className={`press inline-flex ${isTablet ? 'h-11 min-w-11' : 'h-8 min-w-8'} items-center justify-center gap-0.5 rounded-tight px-1.5 t-small font-semibold tnum ${cls} ${
-              current ? 'ring-2 ring-primary ring-offset-2 ring-offset-bg' : ''
+              current ? 'ring-2 ring-accent ring-offset-2 ring-offset-bg' : ''
             }`}
           >
             {n + 1}

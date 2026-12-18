@@ -1,6 +1,5 @@
 import { memo, useState } from 'react';
 import { Check, Minus, X } from 'lucide-react';
-import { sectionColor } from '../config/exams.js';
 import { formatMinutes, formatSeconds, percent } from '../lib/format.js';
 import { explanationOf } from '../lib/items.js';
 import { m } from 'motion/react';
@@ -19,7 +18,7 @@ const COUNT_S = 0.6;
  * extra: more of the report after the sections (a full test's time by section).
  * reviewDefault: 'ALL' or 'WRONG', which review list shows first (a full test has nearly 300).
  */
-export function ResultsReport({ title, details, report, simulated, primaryAction, ai, jar = null, runKey, extra = null, reviewDefault = 'ALL' }) {
+export function ResultsReport({ title, details, report, simulated, primaryAction, ai, tally = null, runKey, extra = null, reviewDefault = 'ALL' }) {
   const [filter, setFilter] = useState(reviewDefault);
   // First time on this run's results: the score counts up, then the section bars fill one by
   // one, and 80% or better gets one small confetti burst (never for a simulated run).
@@ -30,7 +29,7 @@ export function ResultsReport({ title, details, report, simulated, primaryAction
 
   return (
     <article className="mx-auto max-w-5xl space-y-4">
-      {simulated && <Notice tone="warning">Simulated: made by the dev HUD, not a real attempt. It adds no marbles and is not saved.</Notice>}
+      {simulated && <Notice tone="warning">Simulated: made by the dev HUD, not a real attempt. It is not saved and adds nothing to your progress.</Notice>}
 
       <div className="rounded-soft border border-line bg-surface px-5 py-6 sm:px-8 sm:py-8">
         <header className="flex flex-wrap items-start justify-between gap-4">
@@ -57,7 +56,7 @@ export function ResultsReport({ title, details, report, simulated, primaryAction
               </div>
             ))}
           </dl>
-          {jar && <div className="lg:ml-auto">{jar}</div>}
+          {tally && <div className="pb-1.5 lg:ml-auto">{tally}</div>}
         </div>
 
         <section aria-labelledby="by-section-title" className="mt-8 border-t border-line pt-6">
@@ -76,8 +75,7 @@ export function ResultsReport({ title, details, report, simulated, primaryAction
                   <div aria-hidden="true" className="order-last col-span-3 h-2 rounded-tight bg-surface-2 sm:order-none sm:col-span-1">
                     {/* scaleX, not width: the fill is a transform */}
                     <m.div
-                      className="h-full origin-left rounded-tight"
-                      style={{ background: sectionColor(sec.section) }}
+                      className="h-full origin-left rounded-tight bg-ink"
                       initial={intro && motionReady() ? { scaleX: 0 } : false}
                       animate={{ scaleX: pct / 100 }}
                       transition={{ duration: 0.3, ease: EASE_OUT, delay: COUNT_S + i * 0.1 }}

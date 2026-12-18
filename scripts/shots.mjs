@@ -9,8 +9,10 @@
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
 import { richProgress } from './seedProgress.mjs';
+// Deprecation notices printed by three.js and Rapier themselves (library code, not ours).
+const LIB_NOTICES = /THREE\.Clock: This module has been deprecated|using deprecated parameters for the initialization function/;
 
-const URL = process.env.SMOKE_URL || 'http://localhost:4173/';
+const URL = process.env.SMOKE_URL || 'http://localhost:4173/?dev=1';
 const THEME = process.argv[2] || 'light';
 const OUT = 'screenshots/final';
 fs.mkdirSync(OUT, { recursive: true });
@@ -28,7 +30,7 @@ async function open(viewport, { touch = false } = {}) {
     [THEME, SEED],
   );
   const page = await context.newPage();
-  page.on('console', (m) => ['error', 'warning'].includes(m.type()) && problems.push(m.text()));
+  page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !LIB_NOTICES.test(m.text()) && problems.push(m.text()));
   page.on('pageerror', (e) => problems.push(e.message));
   await page.goto(URL);
   await page.getByRole('navigation', { name: 'Study mode' }).waitFor();
@@ -44,6 +46,13 @@ const save = async (page, name, opts = {}) => {
   await page.screenshot({ path: `${OUT}/${name}-${THEME}.png`, ...opts });
   console.log(`saved ${OUT}/${name}-${THEME}.png`);
 };
+
+/** Home's desk has taken over and come to rest, or (no live scene) the still is up. */
+async function settled(page) {
+  await page.locator('.hero-stage').waitFor();
+  await page.waitForSelector('.hero-stage[data-frameloop="demand"]', { timeout: 20000 }).catch(() => {});
+  await page.waitForTimeout(400);
+}
 
 const SCREENS = [
   ['home', null],
@@ -62,9 +71,8 @@ const SIZES = [
 
 for (const [size, viewport, touch] of SIZES) {
   const { context, page } = await open(viewport, { touch });
-  // Home: wait for the 3D jar and the pour, then park the pointer off the page.
-  await page.locator('main [data-jar="physics"]').waitFor({ timeout: 30000 });
-  await page.waitForTimeout(3500);
+  // Home: wait for the 3D desk to take over and settle (or the still, on the 375 phone context).
+  await settled(page);
   for (const [name, button] of SCREENS) {
     if (button) {
       await page.evaluate(() => window.scrollTo(0, 0));
@@ -74,7 +82,7 @@ for (const [size, viewport, touch] of SIZES) {
     }
     // A screenshot never shows the pointer: hide the custom one too (it would sit where Playwright
     // last left the mouse).
-    await page.evaluate(() => document.querySelector('.cursor')?.setAttribute('data-state', 'away'));
+    await page.evaluate(() => document.querySelector('.cursor-root')?.style.setProperty('display', 'none'));
     // Whole-page shots grow the window to the page's height: Playwright's fullPage capture leaves
     // out SVG charts whose fade-in ran on screen (a capture-only glitch, see screens.mjs).
     if (name !== 'home') {
@@ -90,20 +98,28 @@ for (const [size, viewport, touch] of SIZES) {
 // ---- hover states, 1440 wide
 {
   const { context, page } = await open({ width: 1440, height: 900 });
-  await page.locator('main [data-jar="physics"]').waitFor({ timeout: 30000 });
-  await page.waitForTimeout(3500);
-  const jar = await page.locator('main [data-jar="physics"]').boundingBox();
-  await page.mouse.move(jar.x + jar.width * 0.4, jar.y + jar.height * 0.7, { steps: 8 });
-  await page.waitForTimeout(250);
-  await save(page, 'hover-jar-shake-label');
+  await settled(page);
+  // The desk: the "Push" disc while moving, then the piece's screen named beside the cursor.
+  const stage = await page.locator('.hero-stage').boundingBox();
+  await page.mouse.move(stage.x + 10, stage.y + stage.height - 10);
+  await page.mouse.move(stage.x + stage.width * 0.3, stage.y + stage.height * 0.75, { steps: 10 });
+  await page.waitForTimeout(60);
+  await save(page, 'hover-desk-push', { clip: { x: stage.x, y: stage.y, width: stage.width, height: stage.height } });
+  const chart = await page.evaluate(() => window.__heroDesk?.().find((d) => d && d.kind === 'chart') ?? null);
+  if (chart) {
+    await page.mouse.move(chart.sx, chart.sy, { steps: 12 });
+    await page.waitForTimeout(800);
+    await save(page, 'hover-desk-named', { clip: { x: stage.x, y: stage.y, width: stage.width, height: stage.height + 120 } });
+  }
+  await page.mouse.move(stage.x + stage.width / 2, stage.y - 100);
 
-  const card = page.locator('main button[data-cursor="Start"]').first();
+  const card = page.locator('main button[data-cursor-label="Start"]').first();
   await card.scrollIntoViewIfNeeded();
   await page.waitForTimeout(900);
   const cb = await card.boundingBox();
   await page.mouse.move(cb.x + cb.width * 0.3, cb.y + cb.height * 0.4, { steps: 10 });
   await page.waitForTimeout(450);
-  await save(page, 'hover-track-card', { clip: { x: cb.x - 40, y: cb.y - 40, width: cb.width * 2 + 120, height: cb.height + 80 } });
+  await save(page, 'hover-track-row', { clip: { x: cb.x - 40, y: cb.y - 60, width: cb.width + 80, height: cb.height * 2 + 120 } });
 
   const link = page.getByRole('button', { name: 'See all progress' });
   if (await link.count()) {

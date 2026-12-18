@@ -41,7 +41,7 @@ function ReduceAnimations({ motion }) {
       <p className="mt-1 t-small text-ink-muted">
         {why}{' '}
         {choice !== 'auto' && (
-          <button type="button" onClick={() => setChoice('auto')} className="font-semibold text-primary underline-offset-4 hover:underline">
+          <button type="button" onClick={() => setChoice('auto')} className="font-semibold text-accent underline-offset-4 hover:underline">
             Use the device setting
           </button>
         )}

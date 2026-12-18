@@ -63,7 +63,7 @@ function Tooltip({ x, width, value, detail }) {
   );
 }
 
-const TICK = { fontSize: 12, fill: 'var(--ink-muted)' };
+const TICK = { fontSize: 12, fill: 'var(--text-muted)' };
 
 /**
  * Scores over time: one line, one dot per score (0 to 100%), the latest one labeled.
@@ -88,7 +88,7 @@ export function ScoreChart({ points, label, read, xLabels }) {
         <svg width={width} height={H} aria-hidden="true" className="chart-in block touch-pan-y">
           {[0, 50, 100].map((v) => (
             <g key={v}>
-              <line x1={M.l} x2={width - M.r} y1={y(v)} y2={y(v)} stroke="var(--line)" strokeWidth="1" />
+              <line x1={M.l} x2={width - M.r} y1={y(v)} y2={y(v)} stroke="var(--border)" strokeWidth="1" />
               <text x={M.l - 8} y={y(v) + 4} textAnchor="end" style={TICK}>
                 {v}%
               </text>
@@ -108,16 +108,16 @@ export function ScoreChart({ points, label, read, xLabels }) {
               <polyline
                 points={points.map((p, i) => `${x(i)},${y(p.pct)}`).join(' ')}
                 fill="none"
-                stroke="var(--primary)"
+                stroke="var(--accent)"
                 strokeWidth="2"
                 strokeLinejoin="round"
                 strokeLinecap="round"
               />
             )}
             {points.map((p, i) => (
-              <circle key={p.id} cx={x(i)} cy={y(p.pct)} r={i === active ? 5.5 : 4} fill="var(--primary)" stroke="var(--surface)" strokeWidth="2" />
+              <circle key={p.id} cx={x(i)} cy={y(p.pct)} r={i === active ? 5.5 : 4} fill="var(--accent)" stroke="var(--surface)" strokeWidth="2" />
             ))}
-            <text x={x(n - 1) + 10} y={y(last.pct) + 5} style={{ fontSize: 14, fontWeight: 600, fill: 'var(--ink)' }} className="tnum">
+            <text x={x(n - 1) + 10} y={y(last.pct) + 5} style={{ fontSize: 14, fontWeight: 600, fill: 'var(--text)' }} className="tnum">
               {last.pct}%
             </text>
           </g>
@@ -171,7 +171,7 @@ export function MinutesChart({ days, label, read, xLabels }) {
         <svg width={width} height={H} aria-hidden="true" className="block touch-pan-y">
           {[0, top / 2, top].map((v) => (
             <g key={v}>
-              <line x1={M.l} x2={width - M.r} y1={yOf(v)} y2={yOf(v)} stroke="var(--line)" strokeWidth="1" />
+              <line x1={M.l} x2={width - M.r} y1={yOf(v)} y2={yOf(v)} stroke="var(--border)" strokeWidth="1" />
               <text x={M.l - 8} y={yOf(v) + 4} textAnchor="end" style={TICK}>
                 {v === 0 ? '0' : `${v} min`}
               </text>
@@ -190,7 +190,7 @@ export function MinutesChart({ days, label, read, xLabels }) {
               <path
                 key={days[i].key}
                 d={columnPath(cx(i) - bw / 2, cx(i) + bw / 2, base - h, base)}
-                fill="var(--primary)"
+                fill="var(--accent)"
                 opacity={active === null || active === i ? 1 : 0.55}
                 className="grow-col"
                 style={{ '--i': i }}
@@ -198,7 +198,7 @@ export function MinutesChart({ days, label, read, xLabels }) {
             );
           })}
           {mins[busiest] > 0 && active === null && (
-            <text x={cx(busiest)} y={yOf(mins[busiest]) - 8} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: 'var(--ink)' }} className="tnum">
+            <text x={cx(busiest)} y={yOf(mins[busiest]) - 8} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: 'var(--text)' }} className="tnum">
               {Math.round(mins[busiest])} min
             </text>
           )}
@@ -237,7 +237,7 @@ export function Sparkline({ values, min = 0, max, color, width = 128, height = 3
   });
   return (
     <svg width={width} height={height} aria-hidden="true" className="chart-in block shrink-0">
-      {min === 0 && <line x1={pad} x2={width - pad} y1={height - pad} y2={height - pad} stroke="var(--line)" strokeWidth="1" />}
+      {min === 0 && <line x1={pad} x2={width - pad} y1={height - pad} y2={height - pad} stroke="var(--border)" strokeWidth="1" />}
       <g>
         {runs.map((r) =>
           r.length > 1 ? (

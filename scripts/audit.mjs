@@ -145,7 +145,7 @@ const press = (page, k) =>
  * the states follow on from each other the way she would reach them.
  */
 async function walk(page, at) {
-  await page.getByRole('heading', { name: /questions today$/ }).waitFor();
+  await page.getByRole('heading', { level: 1, name: /^Get ready for the / }).waitFor();
   await at('home');
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('dialog').waitFor();

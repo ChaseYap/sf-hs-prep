@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CUSTOM_COUNTS, CUSTOM_LOW_TIME, CUSTOM_PACES, EXAMS, sectionColor } from '../config/exams.js';
+import { CUSTOM_COUNTS, CUSTOM_LOW_TIME, CUSTOM_PACES, EXAMS } from '../config/exams.js';
 import { formatSeconds } from '../lib/format.js';
 import { buildReport } from '../lib/report.js';
 import { ORIGINS, ORIGIN_IDS, contentKey } from '../lib/items.js';
@@ -8,16 +8,15 @@ import { analyzeCustomPrompt } from '../lib/ai/prompts.js';
 import { Feedback, QuestionView } from '../components/QuestionView.jsx';
 import { PrevNext, QuestionNavigator, TestColumn, TestTopBar } from '../components/TestChrome.jsx';
 import { ResultsReport } from '../components/ResultsReport.jsx';
-import { CornerJar, TestResultsJar } from '../components/MarbleJar.jsx';
+import { CornerStats, TestTally } from '../components/Tally.jsx';
 import { Reveal } from '../components/anim.jsx';
-import { addGroups, groupCountsFrom, groupTotal } from '../lib/jarGeometry.js';
-import { testMarbles } from '../lib/progress.js';
+import { testMarbles, totalMarbles } from '../lib/progress.js';
 import { idleAi } from '../components/AiText.jsx';
 import { Button, FieldLabel, Notice, inputClass } from '../components/ui.jsx';
 
 export function CustomTest(props) {
   const { session } = props;
-  if (session.state.status === 'RUNNING') return <CustomRunning session={session} progress={props.progress} />;
+  if (session.state.status === 'RUNNING') return <CustomRunning session={session} />;
   if (session.state.status === 'FINISHED') return <CustomResults {...props} />;
   return <CustomBuilder {...props} />;
 }
@@ -25,10 +24,10 @@ export function CustomTest(props) {
 // The two-way source choice gets tiles (soft corners: content she picks). Topics are plain
 // checkbox rows, so five ticked topics don't turn into a wall of outlined boxes.
 const tile = (on) =>
-  `flex cursor-pointer items-start gap-3 rounded-soft border-2 px-4 py-3 ${on ? 'border-primary bg-tint-primary' : 'border-line bg-surface hover:border-field'}`;
-const control = 'mt-1 h-4 w-4 shrink-0 accent-[var(--primary)]';
+  `flex cursor-pointer items-start gap-3 rounded-soft border-2 px-4 py-3 ${on ? 'border-accent bg-tint-accent' : 'border-line bg-surface hover:border-field'}`;
+const control = 'mt-1 h-4 w-4 shrink-0 accent-[var(--accent)]';
 const topicRow = 'flex min-h-11 cursor-pointer items-center gap-3 rounded-tight px-2 hover:bg-surface-2';
-const topicBox = 'h-4 w-4 shrink-0 accent-[var(--primary)]';
+const topicBox = 'h-4 w-4 shrink-0 accent-[var(--accent)]';
 
 // ---------------------------------------------------------------------------
 // 1. Builder
@@ -99,7 +98,6 @@ function CustomBuilder({ exam, examBank, config, updateConfig, gen, onStart, gem
             {topics.map((t) => (
               <label key={t} className={topicRow}>
                 <input type="checkbox" checked={config.topics.includes(t)} onChange={() => toggleTopic(t)} className={topicBox} />
-                <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ background: sectionColor(t) }} />
                 <span>{t}</span>
               </label>
             ))}
@@ -215,15 +213,14 @@ function CustomBuilder({ exam, examBank, config, updateConfig, gen, onStart, gem
 // ---------------------------------------------------------------------------
 // 2. Running
 // ---------------------------------------------------------------------------
-/** Untimed tests with answers shown right away drop marbles live, like practice. */
+/** Untimed tests with answers shown right away keep a running count in the corner, like practice. */
 const dropsLive = (state) => state.meta.config.feedbackMode === 'INSTANT' && !state.timed && !state.meta.simulated;
 
-function CustomRunning({ session, progress }) {
+function CustomRunning({ session }) {
   const { state } = session;
   const cfg = state.meta.config;
   const instant = cfg.feedbackMode === 'INSTANT';
-  const earned = groupCountsFrom(testMarbles(state.questions, state.answers));
-  const rightSoFar = groupTotal(earned);
+  const rightSoFar = totalMarbles(testMarbles(state.questions, state.answers));
   const q = state.questions[state.idx];
   const picked = state.answers[state.idx];
   const answered = picked !== undefined;
@@ -283,10 +280,10 @@ function CustomRunning({ session, progress }) {
   return (
     <>
       {column}
-      <CornerJar counts={addGroups(groupCountsFrom(progress.marbles), earned)}>
+      <CornerStats label="This test">
         <p className="font-semibold tnum">{rightSoFar} right so far</p>
-        <p className="text-ink-muted">Marbles are saved when you finish</p>
-      </CornerJar>
+        <p className="text-ink-muted">Saved to your progress when you finish</p>
+      </CornerStats>
     </>
   );
 }
@@ -325,7 +322,7 @@ function CustomResults({ session, exam, gemini, requireKey, progress }) {
       details={`${source}, ${level}, ${timing}.`}
       report={report}
       simulated={state.meta.simulated}
-      jar={<TestResultsJar kind="custom" state={state} progress={progress} live={dropsLive(state)} />}
+      tally={<TestTally kind="custom" state={state} progress={progress} />}
       primaryAction={
         <Button variant="primary" onClick={session.reset}>
           Build another test

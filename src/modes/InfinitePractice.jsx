@@ -7,8 +7,7 @@ import { askWhyPrompt } from '../lib/ai/prompts.js';
 import { ORIGINS, ORIGIN_IDS } from '../lib/items.js';
 import { Feedback, QuestionView } from '../components/QuestionView.jsx';
 import { AiPanel } from '../components/AiText.jsx';
-import { groupCountsFrom } from '../lib/jarGeometry.js';
-import { CornerJar } from '../components/MarbleJar.jsx';
+import { CornerStats } from '../components/Tally.jsx';
 import { Button, inputBase } from '../components/ui.jsx';
 import { Panel, QuestionSwap, Steady } from '../components/TestChrome.jsx';
 import { Reveal } from '../components/anim.jsx';
@@ -16,17 +15,17 @@ import { Reveal } from '../components/anim.jsx';
 const selectClass = `${inputBase} py-1.5 t-small`;
 
 /**
- * Small jar, then this visit's share of right answers (once she has answered one), then the run
- * of right answers, in the corner, outside the question column.
+ * This visit's share of right answers (once she has answered one), then the run of right answers,
+ * in the corner, outside the question column.
  */
-function Corner({ marbles, stats }) {
+function Corner({ stats }) {
   const pct = stats.answered ? Math.round((stats.correct / stats.answered) * 100) : null;
   return (
-    <CornerJar counts={groupCountsFrom(marbles)} label="Your jar and streak">
+    <CornerStats label="This visit">
       <div className="flex items-center gap-4">
         {pct !== null && (
           <p className="border-r border-line pr-4">
-            <span className="block font-display text-[1.75rem] font-[460] leading-none tracking-[-0.02em] tnum">{pct}%</span>
+            <span className="block font-display text-[1.75rem] font-[600] leading-none tracking-[-0.03em] tnum">{pct}%</span>
             <span className="mt-1 block text-ink-muted">correct</span>
           </p>
         )}
@@ -34,7 +33,7 @@ function Corner({ marbles, stats }) {
           <StreakLines stats={stats} />
         </div>
       </div>
-    </CornerJar>
+    </CornerStats>
   );
 }
 
@@ -43,16 +42,16 @@ function StreakLines({ stats }) {
     <>
       <p className="flex items-center gap-1.5 font-semibold">
         <StreakFlame streak={stats.streak} />
-        <span className="tnum">{stats.streak} in a row</span>
+        <span className="tnum">{stats.answered ? `${stats.streak} in a row` : 'No answers yet'}</span>
       </p>
       <p className="tnum text-ink-muted">
-        {stats.answered ? `${stats.correct} of ${stats.answered} right, best run ${stats.bestStreak}` : 'Right answers add marbles'}
+        {stats.answered ? `${stats.correct} of ${stats.answered} right, best run ${stats.bestStreak}` : 'Right answers in a row count up here'}
       </p>
     </>
   );
 }
 
-export function InfinitePractice({ practice, exam, gemini, requireKey, marbles }) {
+export function InfinitePractice({ practice, exam, gemini, requireKey }) {
   const { isTablet } = useUi();
   const { current, selected } = practice;
   const [why, setWhy] = useState({ id: null, loading: false, text: '', error: '' });
@@ -112,7 +111,7 @@ export function InfinitePractice({ practice, exam, gemini, requireKey, marbles }
         <Steady>{filters}</Steady>
         {children}
       </Panel>
-      <Corner marbles={marbles} stats={practice.stats} />
+      <Corner stats={practice.stats} />
     </>
   );
 

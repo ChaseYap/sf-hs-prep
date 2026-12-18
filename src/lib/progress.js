@@ -1,12 +1,12 @@
 // Saved study progress (this browser only): answers per day, recent sessions, and
-// correct answers per section (the jar's marbles). Pure functions; useProgress wraps them.
+// correct answers per section (`marbles`, a name kept from the first version so saved progress still loads). Pure functions; useProgress wraps them.
 // Simulated dev-HUD runs are never passed in here.
 //
 // A day: { answered, correct, seconds, sec: { [section]: { a, c, s } } }, where a = answered,
 // c = right and s = seconds spent on those answered questions. `seconds` is all study time that
 // day, blank test questions included. Days saved before step 8 have no seconds or sec; the
 // dashboard counts them in totals only.
-import { marbleGroupOf } from '../config/exams.js';
+import { isSection } from '../config/exams.js';
 
 export const DEFAULT_GOAL = 30;
 export const GOAL_OPTIONS = [10, 20, 30, 45, 60];
@@ -39,7 +39,7 @@ export function sanitizeProgress(raw) {
         if (v.sec && typeof v.sec === 'object') {
           day.sec = {};
           for (const [s, x] of Object.entries(v.sec)) {
-            if (!marbleGroupOf(s) || !x || typeof x !== 'object') continue;
+            if (!isSection(s) || !x || typeof x !== 'object') continue;
             const a = count(x.a);
             day.sec[s] = { a, c: Math.min(a, count(x.c)), s: count(x.s) };
           }
@@ -65,7 +65,7 @@ export function sanitizeProgress(raw) {
       }));
   }
   if (raw.marbles && typeof raw.marbles === 'object') {
-    for (const [k, v] of Object.entries(raw.marbles)) if (marbleGroupOf(k)) p.marbles[k] = count(v);
+    for (const [k, v] of Object.entries(raw.marbles)) if (isSection(k)) p.marbles[k] = count(v);
   }
   return p;
 }
@@ -91,7 +91,7 @@ const wholeSeconds = (n) => (Number.isFinite(n) && n > 0 ? Math.round(n) : 0);
 
 function addMarbles(marbles, sectionCounts) {
   const next = { ...marbles };
-  for (const [s, n] of Object.entries(sectionCounts)) if (n && marbleGroupOf(s)) next[s] = (next[s] || 0) + n;
+  for (const [s, n] of Object.entries(sectionCounts)) if (n && isSection(s)) next[s] = (next[s] || 0) + n;
   return next;
 }
 

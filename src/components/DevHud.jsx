@@ -18,7 +18,7 @@ export function DevHud({ mode, target, setTarget, onForce, onAutoFinish, onSimul
           <p className="font-semibold">Developer HUD</p>
           <p className="text-ink-muted">Simulated runs are labeled and never saved.</p>
         </div>
-        <button type="button" onClick={onClose} className="min-h-9 rounded-tight px-1 font-semibold text-primary underline-offset-4 hover:underline">
+        <button type="button" onClick={onClose} className="min-h-9 rounded-tight px-1 font-semibold text-accent underline-offset-4 hover:underline">
           Hide
         </button>
       </div>
@@ -37,7 +37,7 @@ export function DevHud({ mode, target, setTarget, onForce, onAutoFinish, onSimul
           <label className="mb-2 flex items-center justify-between gap-3">
             <span>
               <span className="block font-semibold">Forced answers count</span>
-              <span className="block text-ink-muted">{countForced ? 'Saved like real answers: right ones add marbles.' : 'Off: the run is labeled Simulated, no marbles.'}</span>
+              <span className="block text-ink-muted">{countForced ? 'Saved like real answers: they count in your progress.' : 'Off: the run is labeled Simulated and not saved.'}</span>
             </span>
             <input type="checkbox" role="switch" className="switch" checked={countForced} onChange={(e) => onCountForced(e.target.checked)} />
           </label>
@@ -76,7 +76,7 @@ export function DevHud({ mode, target, setTarget, onForce, onAutoFinish, onSimul
               onChange={(e) => setTarget(e.target.value)}
               className="min-h-9 w-16 rounded-tight border border-field bg-surface px-2 text-center tnum"
             />
-            <button type="button" className={`${base} flex-1 bg-primary text-primary-ink`} onClick={() => onAutoFinish(null)}>
+            <button type="button" className={`${base} flex-1 bg-accent text-accent-contrast`} onClick={() => onAutoFinish(null)}>
               Simulate {target} of {SPRINT_COUNT}
             </button>
           </div>

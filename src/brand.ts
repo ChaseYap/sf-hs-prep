@@ -8,7 +8,7 @@ export const brand = {
   /** One line under the wordmark in the footer. */
   tagline: 'Get ready for ninth grade, one right answer at a time.',
   /** For the page's meta description and share text. */
-  description: 'Free practice for the HSPT and the Lowell Star tests, with a marble jar that fills up with every right answer.',
+  description: 'Free practice for the HSPT and the Lowell Star tests: timed sprints, full practice tests and a record of every right answer.',
   /**
    * How the app talks. Calm, direct and specific: second person, plain verbs, short sentences.
    * It encourages with what she did ("18 of 30 questions today"), never with hype or invented
@@ -16,13 +16,12 @@ export const brand = {
    */
   voice: 'Calm, direct, specific.',
   /** Browser UI color (address bar on phones), matching --bg in tokens.css. */
-  themeColor: { light: '#EEF0F3', dark: '#0D0F12' },
+  themeColor: { light: '#F8F4EC', dark: '#17110D' },
   /**
-   * source is shown in the footer. home is the published site's address: fill it in once the
-   * site is on Netlify again (it isn't shown anywhere while empty).
+   * source is shown in the footer. home is the published site's address (not shown in the UI).
    */
   links: {
-    home: '',
+    home: 'https://sf-hs-prep-y5yz.netlify.app',
     source: 'https://github.com/ChaseYap/sf-hs-prep',
   },
 } as const;

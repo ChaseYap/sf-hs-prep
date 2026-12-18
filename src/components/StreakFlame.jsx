@@ -18,7 +18,7 @@ function Sparks({ count, radius, onDone }) {
         return (
           <m.span
             key={i}
-            className="absolute -left-[3px] -top-[3px] h-1.5 w-1.5 rounded-full bg-reward"
+            className="absolute -left-[3px] -top-[3px] h-1.5 w-1.5 rounded-full bg-accent"
             initial={{ x: 0, y: 0, scale: 0.4, opacity: 1 }}
             animate={{ x: Math.cos(a) * radius, y: Math.sin(a) * radius, scale: [0.4, 1, 0.5], opacity: [1, 1, 0] }}
             transition={{ duration: 0.5, ease: [0.2, 0.8, 0.3, 1] }}
@@ -62,7 +62,7 @@ export function StreakFlame({ streak, size = 16 }) {
   return (
     <span className="relative inline-flex shrink-0" style={{ width: size, height: size }}>
       <span ref={flameRef} className="inline-flex" style={{ transform: `scale(${restScale(streak)})`, transformOrigin: '50% 80%' }}>
-        <Flame aria-hidden="true" size={size} strokeWidth={1.75} style={{ fill: 'var(--reward)', stroke: 'var(--reward-edge)' }} />
+        <Flame aria-hidden="true" size={size} strokeWidth={1.75} style={{ fill: 'var(--accent)', stroke: 'var(--accent)' }} />
       </span>
       {burst > 0 && !reduceMotion && <Sparks key={burst} count={burst >= 25 ? 12 : 8} radius={burst >= 10 ? 22 : 18} onDone={() => setBurst(0)} />}
       <span className="sr-only" role="status">

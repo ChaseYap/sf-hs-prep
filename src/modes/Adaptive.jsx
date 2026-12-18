@@ -5,10 +5,9 @@ import { useUi } from '../hooks/useSettings.js';
 import { optionFromKey, shouldYieldToFocused, useModeInput } from '../lib/input.js';
 import { TOP_LEVEL, levelName, levelOf, subjectById, subjectCounts } from '../lib/adaptive.js';
 import { percent } from '../lib/format.js';
-import { groupCountsFrom } from '../lib/jarGeometry.js';
 import { Feedback, QuestionView } from '../components/QuestionView.jsx';
 import { Panel, QuestionSwap, Steady } from '../components/TestChrome.jsx';
-import { CornerJar } from '../components/MarbleJar.jsx';
+import { CornerStats } from '../components/Tally.jsx';
 import { Reveal } from '../components/anim.jsx';
 import { Button, Notice, SectionTag } from '../components/ui.jsx';
 import { useStartAtTop } from './FullTest.jsx';
@@ -18,9 +17,9 @@ const LEVELS = Array.from({ length: TOP_LEVEL }, (_, i) => i + 1);
 const THIN = 30;
 
 /** Adaptive Star practice: pick a subject, answer, and the level follows your answers. */
-export function Adaptive({ adaptive, bank, marbles, onImport }) {
+export function Adaptive({ adaptive, bank, onImport }) {
   useStartAtTop(adaptive.status);
-  if (adaptive.status === 'RUNNING') return <AdaptiveRunning adaptive={adaptive} marbles={marbles} />;
+  if (adaptive.status === 'RUNNING') return <AdaptiveRunning adaptive={adaptive} />;
   if (adaptive.status === 'DONE') return <AdaptiveSummary adaptive={adaptive} />;
   return <AdaptiveSetup adaptive={adaptive} pool={bank.STAR} onImport={onImport} />;
 }
@@ -33,7 +32,7 @@ function LevelMeter({ level, size = 'md' }) {
       <span aria-hidden="true" className="flex items-end gap-1">
         {LEVELS.map((n) => (
           <span key={n} className="relative w-2.5 overflow-hidden rounded-[3px] border border-field" style={{ height: 6 + n * unit }}>
-            <span className={`absolute inset-0 bg-primary transition-opacity duration-200 ease-out ${n <= level ? 'opacity-100' : 'opacity-0'}`} />
+            <span className={`absolute inset-0 bg-accent transition-opacity duration-200 ease-out ${n <= level ? 'opacity-100' : 'opacity-0'}`} />
           </span>
         ))}
       </span>
@@ -68,23 +67,23 @@ function LevelPath({ history, level, max = 16, step = 14, row = 14, labels = fal
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" className="block shrink-0 overflow-visible">
       {LEVELS.map((l) => (
         <g key={l}>
-          <line x1={labels ? left - 8 : 0} x2={width} y1={y(l)} y2={y(l)} stroke="var(--line)" strokeWidth="1" />
+          <line x1={labels ? left - 8 : 0} x2={width} y1={y(l)} y2={y(l)} stroke="var(--border)" strokeWidth="1" />
           {labels && (
-            <text x="0" y={y(l)} dy="0.35em" fontSize="12" fill="var(--ink-muted)" className="tnum">
+            <text x="0" y={y(l)} dy="0.35em" fontSize="12" fill="var(--text-muted)" className="tnum">
               Level {l}
             </text>
           )}
         </g>
       ))}
-      <path d={d} fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinejoin="round" />
+      <path d={d} fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinejoin="round" />
       {shown.map((h, i) => (
         <circle
           key={i}
           cx={left + i * step}
           cy={y(h.target)}
           r={h.correct ? 5 : 4}
-          fill={h.correct ? 'var(--primary)' : 'var(--surface)'}
-          stroke={h.correct ? 'var(--surface)' : 'var(--primary)'}
+          fill={h.correct ? 'var(--accent)' : 'var(--surface)'}
+          stroke={h.correct ? 'var(--surface)' : 'var(--accent)'}
           strokeWidth="2"
         />
       ))}
@@ -150,7 +149,7 @@ function AdaptiveSetup({ adaptive, pool, onImport }) {
                   <TriangleAlert aria-hidden="true" size={16} strokeWidth={2.25} className="mt-px shrink-0 text-warning" />
                   <span>
                     Only {s.total} so far, so a session ends once you've seen them all.{' '}
-                    <button type="button" onClick={onImport} className="text-button font-semibold text-primary underline-offset-4 hover:underline">
+                    <button type="button" onClick={onImport} className="text-button font-semibold text-accent underline-offset-4 hover:underline">
                       Add questions
                     </button>
                   </span>
@@ -169,7 +168,7 @@ function AdaptiveSetup({ adaptive, pool, onImport }) {
   );
 }
 
-function AdaptiveRunning({ adaptive, marbles }) {
+function AdaptiveRunning({ adaptive }) {
   const { isTablet } = useUi();
   const { current, selected, history, level } = adaptive;
   const subject = subjectById(adaptive.subject);
@@ -239,7 +238,7 @@ function AdaptiveRunning({ adaptive, marbles }) {
             <Reveal delay={selected === current.correctIndex ? 0.05 : 0.15} className="mt-6">
               <Feedback q={current} picked={selected} />
               <p className="mt-4 flex items-start gap-2 font-semibold">
-                <move.Icon aria-hidden="true" size={18} strokeWidth={2.5} className="mt-0.5 shrink-0 text-primary" />
+                <move.Icon aria-hidden="true" size={18} strokeWidth={2.5} className="mt-0.5 shrink-0 text-accent" />
                 {move.text}
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
@@ -252,10 +251,10 @@ function AdaptiveRunning({ adaptive, marbles }) {
           )}
         </QuestionSwap>
       </Panel>
-      <CornerJar counts={groupCountsFrom(marbles)} label="Your jar">
-        <p className="font-semibold tnum">{history.length ? `${right} of ${history.length} right` : 'Right answers add marbles'}</p>
+      <CornerStats label="This session">
+        <p className="font-semibold tnum">{history.length ? `${right} of ${history.length} right` : 'No answers yet'}</p>
         <p className="text-ink-muted">This session</p>
-      </CornerJar>
+      </CornerStats>
     </>
   );
 }
@@ -306,7 +305,7 @@ function AdaptiveSummary({ adaptive }) {
                 <LevelPath history={history} level={level} max={60} row={28} step={Math.max(12, Math.min(40, Math.floor(560 / history.length)))} labels />
               </div>
               <details className="mt-3">
-                <summary className={`inline-flex cursor-pointer items-center font-semibold text-primary ${isTablet ? 'min-h-11' : 'min-h-10'}`}>Show as a table</summary>
+                <summary className={`inline-flex cursor-pointer items-center font-semibold text-accent ${isTablet ? 'min-h-11' : 'min-h-10'}`}>Show as a table</summary>
                 <table className="mt-2 w-full t-small">
                   <caption className="sr-only">Every question this session</caption>
                   <thead>

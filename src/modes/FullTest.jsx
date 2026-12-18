@@ -11,7 +11,7 @@ import { analyzeFullTestPrompt } from '../lib/ai/prompts.js';
 import { QuestionView } from '../components/QuestionView.jsx';
 import { PrevNext, QuestionNavigator, TestColumn, TestTopBar } from '../components/TestChrome.jsx';
 import { ResultsReport } from '../components/ResultsReport.jsx';
-import { TestResultsJar } from '../components/MarbleJar.jsx';
+import { TestTally } from '../components/Tally.jsx';
 import { idleAi } from '../components/AiText.jsx';
 import { Button, FieldLabel, Notice, SectionTag, inputBase } from '../components/ui.jsx';
 
@@ -408,7 +408,7 @@ function FullTestResults({ sim, gemini, requireKey, progress }) {
       simulated={state.meta.simulated}
       extra={timeTable}
       reviewDefault={report.total > 60 ? 'WRONG' : 'ALL'}
-      jar={<TestResultsJar kind="full" state={state} progress={progress} />}
+      tally={<TestTally kind="full" state={state} progress={progress} />}
       primaryAction={<Button variant="primary" onClick={sim.reset}>Set up another test</Button>}
       ai={{
         onAnalyze: analyze,

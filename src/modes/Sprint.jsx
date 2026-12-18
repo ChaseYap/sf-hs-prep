@@ -7,7 +7,7 @@ import { analyzeSprintPrompt } from '../lib/ai/prompts.js';
 import { QuestionView } from '../components/QuestionView.jsx';
 import { PrevNext, QuestionNavigator, TestColumn, TestTopBar } from '../components/TestChrome.jsx';
 import { ResultsReport } from '../components/ResultsReport.jsx';
-import { TestResultsJar } from '../components/MarbleJar.jsx';
+import { TestTally } from '../components/Tally.jsx';
 import { idleAi } from '../components/AiText.jsx';
 import { Button } from '../components/ui.jsx';
 
@@ -124,7 +124,7 @@ function SprintResults({ session, exam, onStart, gemini, requireKey, progress })
       details={`${SPRINT_COUNT} questions from every section, ${Math.round(SPRINT_TOTAL_SECONDS / 60)} minutes on the clock.`}
       report={report}
       simulated={state.meta.simulated}
-      jar={<TestResultsJar kind="sprint" state={state} progress={progress} />}
+      tally={<TestTally kind="sprint" state={state} progress={progress} />}
       primaryAction={
         <Button variant="primary" onClick={onStart}>
           Start another sprint

@@ -4,7 +4,7 @@
 //   node scripts/contrast.mjs            (in another)
 //
 // 1. Tokens: every text pair the design uses (4.5:1) and every graphic pair (3:1: field edges,
-//    focus ring, icons, section dots and bars), read from the live CSS variables.
+//    focus ring, the accent's bars and dots, status marks), read from the live CSS variables.
 // 2. Screens: every visible piece of text on Home, Settings, the key drawer, practice (unanswered,
 //    right, wrong), the custom test builder, Import, a running sprint, results (all 30 rows), and
 //    the tablet layout with a passage. Each is compared with the color actually behind it (its
@@ -161,13 +161,14 @@ function tokenPairs(dark) {
   const { rgba, over, ratio } = window.__contrast;
   const css = getComputedStyle(document.documentElement);
   const v = (name) => rgba(css.getPropertyValue(`--${name}`).trim());
-  const backs = ['bg', 'surface', 'surface-2', 'tint-success', 'tint-error', 'tint-primary'];
+  const backs = ['bg', 'surface', 'surface-2', 'tint-success', 'tint-error', 'tint-accent'];
   const solid = (name) => over(v(name), v('surface'));
   const rows = [];
-  const text = ['ink', 'ink-muted', 'primary', 'success', 'error', ...(dark ? ['warning'] : [])];
+  const text = ['text', 'text-muted', 'accent', 'success', 'error', ...(dark ? ['warning'] : [])];
   for (const fg of text) for (const bg of backs) rows.push({ kind: 'text', pair: `${fg} on ${bg}`, ratio: ratio(solid(fg), solid(bg)), need: 4.5 });
-  rows.push({ kind: 'text', pair: 'primary-ink on primary', ratio: ratio(solid('primary-ink'), solid('primary')), need: 4.5 });
-  const graphics = ['field', 'primary', 'success', 'error', 'warning', 'reward-edge', 'sec-verbal', 'sec-quant', 'sec-reading', 'sec-math', 'sec-language'];
+  rows.push({ kind: 'text', pair: 'accent-contrast on accent', ratio: ratio(solid('accent-contrast'), solid('accent')), need: 4.5 });
+  // Graphics that carry meaning: field edges, the focus ring, the accent (bars, dots), status marks.
+  const graphics = ['field', 'focus', 'accent', 'success', 'error', 'warning'];
   for (const fg of graphics) for (const bg of ['bg', 'surface', 'surface-2']) rows.push({ kind: 'graphic', pair: `${fg} on ${bg}`, ratio: ratio(solid(fg), solid(bg)), need: 3 });
   return rows;
 }
@@ -233,7 +234,7 @@ for (const theme of ['light', 'dark']) {
   failures += bad.length;
 
   // Screens
-  await page.getByRole('heading', { name: /questions today$/ }).waitFor();
+  await page.getByRole('heading', { level: 1, name: /^Get ready for the / }).waitFor();
   await scan(page, theme, 'home');
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('dialog').waitFor();

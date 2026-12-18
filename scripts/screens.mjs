@@ -3,7 +3,7 @@
 //   npm run build && npm run preview     (in one terminal)
 //   node scripts/screens.mjs [prefix] [f2|f3|f4|f5|f6|all]   (in another; prefix defaults to "f2")
 //
-// "seeded" shots load a made-up progress record into this test browser only, so the jar,
+// "seeded" shots load a made-up progress record into this test browser only, so the counts,
 // streak and recent list have something to show. It never touches a real browser profile.
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ import { richProgress } from './seedProgress.mjs';
 const URL = process.env.SMOKE_URL || 'http://localhost:4173/';
 const OUT = 'screenshots';
 const PREFIX = process.argv[2] || 'f2';
-const SET = process.argv[3] || 'all'; // f2 (home, practice) | f3 (tests, results, import, drawers, HUD) | f4 (jar) | f5 (motion) | f6 (load sequence, animations setting) | all
+const SET = process.argv[3] || 'all'; // f2 (home, practice) | f3 (tests, results, import, drawers, HUD) | f4 (3D desk, tallies) | f5 (motion) | f6 (load sequence, animations setting) | all
 fs.mkdirSync(OUT, { recursive: true });
 
 const day = (offset) => {
@@ -38,11 +38,13 @@ const SEEDED = {
   },
 };
 
-// A long-time user: 400 marbles, far past the 80 drawn in the jar.
+// A long-time user: 400 right answers (saved under "marbles", the record's name for them).
 const FULL = { ...SEEDED, marbles: Object.fromEntries(Object.entries(SEEDED.marbles).map(([k, v]) => [k, v * 6])) };
 // Seven weeks of study on both tracks, for the dashboard (scripts/seedProgress.mjs).
 const RICH = richProgress();
 
+// Deprecation notices printed by three.js and Rapier themselves (library code, not ours).
+const LIB_NOTICES = /THREE\.Clock: This module has been deprecated|using deprecated parameters for the initialization function/;
 const problems = [];
 async function shoot({ name, theme, seeded = false, viewport = { width: 1366, height: 768 }, layout = 'COMPUTER', query = '', fullPage = false, clip, reducedMotion = 'no-preference', init, act }) {
   const browser = await chromium.launch({ channel: 'msedge', headless: true });
@@ -58,7 +60,7 @@ async function shoot({ name, theme, seeded = false, viewport = { width: 1366, he
     [theme, layout, seed ? JSON.stringify(seed) : null],
   );
   const page = await context.newPage();
-  page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && problems.push(`${name}: ${m.text()}`));
+  page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && !LIB_NOTICES.test(m.text()) && problems.push(`${name}: ${m.text()}`));
   page.on('pageerror', (e) => problems.push(`${name}: ${e.message}`));
   await page.goto(URL + query);
   await page.getByRole('navigation', { name: 'Study mode' }).waitFor();
@@ -150,23 +152,31 @@ const hud = async (page) => {
   await page.getByRole('complementary', { name: 'Developer test HUD' }).waitFor();
 };
 
-// ---- F.4 jar helpers. `exact` acts take the shot at the moment they return (mid-drop, mid-pour).
-const jarReady = (page, scope = 'main') => page.locator(`${scope} [data-jar="physics"]`).first().waitFor({ timeout: 20000 });
+// ---- F.4 desk helpers. `exact` acts take the shot at the moment they return (mid-drop).
 const exact = (fn) => Object.assign(fn, { exact: true });
-const homeJar = async (page) => {
-  await jarReady(page);
+/** Home with the 3D desk drawn and settled (or the still, if the scene was too slow). */
+const homeDesk = async (page) => {
+  await page
+    .waitForFunction(() => {
+      const st = document.querySelector('main .hero-stage');
+      return st?.dataset.live === 'true' || Boolean(st?.querySelector('.hero-drop'));
+    }, null, { timeout: 30000 })
+    .catch(() => {});
+  await page.waitForSelector('main .hero-stage[data-frameloop="demand"]', { timeout: 20000 }).catch(() => {});
   await page.waitForTimeout(300);
 };
-const homeShake = exact(async (page) => {
-  await jarReady(page);
-  await page.getByRole('button', { name: /^Shake the marble jar/ }).click();
-  await page.waitForTimeout(220);
-});
-/** Answers with A until one is right (her own answer, so a marble drops), then waits `ms`. */
+/** "Drop them again", shot `ms` later (mid-fall). */
+const deskDrop = (ms) =>
+  exact(async (page) => {
+    await homeDesk(page);
+    await page.locator('main .hero-stage').scrollIntoViewIfNeeded();
+    await page.locator('main .hero-drop').click();
+    await page.waitForTimeout(ms);
+  });
+/** Answers with A until one is right (her own answer), then waits `ms`. */
 const practiceDrop = (ms) =>
   exact(async (page) => {
     await toPractice(page);
-    await jarReady(page, 'aside');
     for (let i = 0; i < 25; i++) {
       await page.locator('[data-option="0"]').click();
       await page.getByRole('button', { name: 'Next question' }).waitFor();
@@ -175,11 +185,10 @@ const practiceDrop = (ms) =>
     }
     await page.waitForTimeout(ms);
   });
-/** Sprint results (18 answered, A to D in turn), shot `ms` after the jar is ready and starts pouring. */
-const resultsPour = (ms) =>
+/** Sprint results (18 answered, A to D in turn), shot `ms` after they show. */
+const resultsTally = (ms) =>
   exact(async (page) => {
     await sprintResults(page);
-    await jarReady(page);
     await page.waitForTimeout(ms);
   });
 const CORNER = { x: 1050, y: 640, width: 316, height: 128 };
@@ -242,7 +251,7 @@ const resultsAt = (right, ms) =>
 // times into it (the CSS animations paused and seeked), so each frame is the same every run.
 function holdIntro() {
   const mo = new MutationObserver(() => {
-    if (!document.querySelector('.intro-jar')) return;
+    if (!document.querySelector('.intro-line')) return;
     mo.disconnect();
     for (const a of document.getAnimations()) if (a.animationName?.startsWith('intro-')) a.pause();
   });
@@ -429,7 +438,7 @@ if (SET === 'f6' || SET === 'all') {
   for (const t of [100, 260, 420, 560]) await shoot({ name: `home-intro-${t}ms`, theme: 'light', seeded: 'full', init: holdIntro, act: introAt(t) });
   await shoot({ name: 'home-intro-560ms', theme: 'dark', seeded: 'full', init: holdIntro, act: introAt(560) });
   for (const theme of ['light', 'dark']) {
-    await shoot({ name: 'home-after-intro', theme, seeded: 'full', act: homeJar });
+    await shoot({ name: 'home-after-intro', theme, seeded: 'full', act: homeDesk });
     await shoot({ name: 'settings-animations-auto', theme, act: settingsOpen(false) });
   }
   await shoot({ name: 'settings-animations-chosen-on', theme: 'light', act: settingsOpen(true) });
@@ -460,17 +469,14 @@ if (SET === 'f5' || SET === 'all') {
 
 if (SET === 'f4' || SET === 'all') {
   for (const theme of ['light', 'dark']) {
-    await shoot({ name: 'home-jar', theme, seeded: true, act: homeJar });
-    await shoot({ name: 'results-pouring', theme, seeded: true, act: resultsPour(900) });
+    await shoot({ name: 'home-desk', theme, seeded: true, act: homeDesk });
+    await shoot({ name: 'results-tally', theme, seeded: true, act: resultsTally(1600) });
   }
-  await shoot({ name: 'home-jar-shake', theme: 'light', seeded: true, act: homeShake });
-  await shoot({ name: 'home-jar-full', theme: 'dark', seeded: 'full', act: homeJar });
-  await shoot({ name: 'home-jar-empty', theme: 'light', act: homeJar });
-  await shoot({ name: 'home-jar-reduced-motion', theme: 'light', seeded: true, reducedMotion: 'reduce' });
-  await shoot({ name: 'results-poured', theme: 'light', seeded: true, act: resultsPour(4000) });
-  await shoot({ name: 'corner-drop-falling', theme: 'light', seeded: true, clip: CORNER, act: practiceDrop(260) });
-  await shoot({ name: 'corner-drop-landed', theme: 'light', seeded: true, clip: CORNER, act: practiceDrop(2500) });
-  await shoot({ name: 'corner-drop-landed', theme: 'dark', seeded: true, clip: CORNER, act: practiceDrop(2500) });
+  await shoot({ name: 'home-desk-dropping', theme: 'light', seeded: true, act: deskDrop(320) });
+  await shoot({ name: 'home-desk-empty', theme: 'light', act: homeDesk });
+  await shoot({ name: 'home-desk-reduced-motion', theme: 'light', seeded: true, reducedMotion: 'reduce' });
+  await shoot({ name: 'corner-stats', theme: 'light', seeded: true, clip: CORNER, act: practiceDrop(600) });
+  await shoot({ name: 'corner-stats', theme: 'dark', seeded: true, clip: CORNER, act: practiceDrop(600) });
 }
 
 if (SET === 'f2' || SET === 'all') {

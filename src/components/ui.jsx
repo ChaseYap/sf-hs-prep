@@ -4,13 +4,12 @@ import { useId, useRef } from 'react';
 import { m } from 'motion/react';
 import { CircleAlert, Info, TriangleAlert, Check, X } from 'lucide-react';
 import { useUi } from '../hooks/useSettings.js';
-import { sectionColor } from '../config/exams.js';
 import { useMagnetic } from './pointerFx.jsx';
 
 const VARIANTS = {
-  primary: 'rounded-full bg-primary text-primary-ink hover:bg-[color-mix(in_srgb,var(--primary)_86%,var(--ink))]',
+  primary: 'rounded-full bg-accent text-accent-contrast hover:bg-[color-mix(in_srgb,var(--accent)_86%,var(--text))]',
   secondary: 'rounded-full border border-line bg-transparent text-ink hover:border-field hover:bg-surface',
-  quiet: 'u-link rounded-tight text-primary',
+  quiet: 'u-link rounded-tight text-accent',
 };
 
 /** Primary buttons lean toward a nearby mouse pointer (useMagnetic). */
@@ -38,11 +37,10 @@ export function Card({ className = '', children, ...props }) {
   );
 }
 
-/** Topic: a section-colored dot beside the name, in ink (color never carries the meaning alone). */
+/** A topic's name, set as a small label. */
 export function SectionTag({ section, className = '' }) {
   return (
     <span data-section-tag className={`inline-flex items-center gap-2 t-small font-semibold text-ink ${className}`}>
-      <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ background: sectionColor(section) }} />
       {section}
     </span>
   );
@@ -91,7 +89,7 @@ export function FieldLabel({ children, htmlFor }) {
 /** Text fields and selects: tight corners, and a --field edge that meets the 3:1 rule for controls. */
 /** inputBase has no width, so a caller can pick one without two width classes fighting. */
 // Focused fields keep the global 2 px focus ring (index.css) and also turn their edge blue.
-export const inputBase = 'rounded-tight border border-field bg-surface px-3 text-ink focus:border-primary';
+export const inputBase = 'rounded-tight border border-field bg-surface px-3 text-ink focus:border-accent';
 export const inputClass = `${inputBase} w-full py-2 text-base`;
 
 /** Segmented choice (track switch, theme, layout): a pill group of aria-pressed buttons whose
@@ -109,7 +107,7 @@ export function Segmented({ label, value, options, onChange, className = '' }) {
           aria-pressed={value === id}
           onClick={() => onChange(id)}
           className={`press relative shrink-0 whitespace-nowrap rounded-full px-4 t-small font-semibold ${isTablet ? 'min-h-11' : 'min-h-8'} ${
-            value === id ? 'text-primary-ink' : 'text-ink-muted hover:text-ink'
+            value === id ? 'text-accent-contrast' : 'text-ink-muted hover:text-ink'
           }`}
         >
           {value === id && (

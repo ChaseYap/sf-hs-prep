@@ -1,11 +1,15 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { KEYS, readString, writeString } from '../lib/storage.js';
+import { brand } from '../brand.ts';
 
 /** Dark mode: saved choice, else the OS preference (index.html applies it before first paint). */
 export function useTheme() {
   const [dark, setDarkState] = useState(() => document.documentElement.classList.contains('dark'));
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
+    // The browser's own bars follow her choice, not only the OS setting index.html starts from.
+    const color = dark ? brand.themeColor.dark : brand.themeColor.light;
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.setAttribute('content', color);
   }, [dark]);
   const setDark = (d) => {
     writeString(KEYS.theme, d ? 'dark' : 'light');

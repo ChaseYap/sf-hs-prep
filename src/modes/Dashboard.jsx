@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { EXAMS, sectionColor } from '../config/exams.js';
+import { EXAMS } from '../config/exams.js';
 import { useSmoothScroll } from '../hooks/useSmoothScroll.js';
 import { useUi } from '../hooks/useSettings.js';
 import { DAYS_SHOWN, HISTORY_POINTS, MIN_FOR_WEAK, WEEKS, buildDashboard, formatDuration, shortDate } from '../lib/dashboardStats.js';
@@ -33,7 +33,7 @@ function TableView({ caption, head, rows }) {
   const { isTablet } = useUi();
   return (
     <details className="mt-3 t-small">
-      <summary className={`inline-flex cursor-pointer items-center font-semibold text-primary underline-offset-4 hover:underline ${isTablet ? 'min-h-11' : 'min-h-8'}`}>
+      <summary className={`inline-flex cursor-pointer items-center font-semibold text-accent underline-offset-4 hover:underline ${isTablet ? 'min-h-11' : 'min-h-8'}`}>
         Show as a table
       </summary>
       {/* A wide table scrolls in its own box on a narrow screen (Chrome lets the keyboard scroll it too). */}
@@ -204,7 +204,7 @@ function BySection({ sections, weekStarts }) {
                 <p className="t-small text-ink-muted tnum">{s.answered ? `${plural(s.answered, 'answer')}` : 'No answers yet'}</p>
               </div>
               <div className="order-last col-span-2 sm:order-none sm:col-span-1">
-                <Sparkline values={line} {...scaleOf(line)} color={sectionColor(s.id)} />
+                <Sparkline values={line} {...scaleOf(line)} color="var(--text)" />
               </div>
               <span className="text-right t-heading tnum">{fmt(value)}</span>
             </li>

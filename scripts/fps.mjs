@@ -27,12 +27,14 @@ const RATES = (process.env.FPS_RATES || '1,6').split(',').map(Number);
 const FILTER = process.argv[2] || '';
 const OUT = process.env.FPS_OUT || 'screenshots/fps-report.txt';
 const SLOT = 1e6 / 60; // µs
+// Deprecation notices printed by three.js and Rapier themselves (library code, not ours).
+const LIB_NOTICES = /THREE\.Clock: This module has been deprecated|using deprecated parameters for the initialization function/;
 // Windows with no action of hers in them: no response time, every slot counts as motion.
-const NO_ACTION = new Set(['home jar takes over (physics)', 'sprint timer ring (2 ticks)', 'full test: section clock (2 ticks)']);
+const NO_ACTION = new Set(['home desk takes over (3D)', 'sprint timer ring (2 ticks)', 'full test: section clock (2 ticks)']);
 // Changes that don't animate (drawers open and close at once): only the response time counts.
 const INSTANT = ['settings drawer opens (instant)', 'settings drawer closes (instant)'];
 
-// A long-time user: 400 marbles, so the jar draws its full 80.
+// A long-time user: 400 right answers (saved under "marbles", the record's name for them).
 const MARBLES = {
   'Verbal Skills': 84, 'Star Reading: Vocab in Context': 24, 'Quantitative Skills': 54, 'Star Math: Algebra & Functions': 18,
   Reading: 36, 'Star Reading: Inference & Craft': 12, Mathematics: 72, 'Star Math: Geometry & Data': 18, Language: 78,
@@ -67,16 +69,16 @@ function pageSetup([seed]) {
     /* not supported */
   }
   // Home's window starts when its DOM goes in (the response is its first paint) and covers the
-  // whole load sequence; the jar's take-over window follows until physics is showing.
+  // whole load sequence; the desk's take-over window follows until the 3D scene is showing.
   const mo = new MutationObserver(() => {
-    if (document.querySelector('.intro-jar')) {
+    if (document.querySelector('.intro-line')) {
       mo.disconnect();
       performance.mark('fps:home load sequence:start');
       requestAnimationFrame(() => requestAnimationFrame(() => performance.mark('fps-shown:home load sequence')));
-      // The sequence is about 700 ms from the first paint; the jar's physics loads right after.
+      // The sequence is about 700 ms from the first paint; the 3D desk loads in idle time after.
       setTimeout(() => {
         performance.mark('fps:home load sequence:end');
-        performance.mark('fps:home jar takes over (physics):start');
+        performance.mark('fps:home desk takes over (3D):start');
       }, 900);
     }
   });
@@ -135,9 +137,20 @@ const answerIs = (page, right) =>
     },
     right,
   );
-// Under heavy CPU throttling the browser's emulation starves idle callbacks, so the physics jar
-// (which only sets up in idle time) can take many seconds; real devices get normal idle periods.
-const jarReady = (page, scope = 'main') => page.locator(`${scope} [data-jar="physics"]`).first().waitFor({ timeout: 90000 });
+// The 3D desk: "live" once it is drawn, or "late" when it took too long and the still stayed with
+// "Drop them again" (by design on a slow device).
+const deskReady = (page) =>
+  page
+    .waitForFunction(
+      () => {
+        const st = document.querySelector('main .hero-stage');
+        if (st?.dataset.live === 'true') return 'live';
+        return st?.querySelector('.hero-drop') ? 'late' : null;
+      },
+      null,
+      { timeout: 90000 },
+    )
+    .then((h) => h.jsonValue());
 const motionReady = (page) => page.locator('html[data-motion="ready"]').waitFor({ timeout: 15000 });
 const nav = (page, name) => page.getByRole('navigation', { name: 'Study mode' }).getByRole('button', { name, exact: true }).click();
 const toPractice = async (page) => {
@@ -150,30 +163,43 @@ const SCENARIOS = [
     name: 'home-load',
     traceFromStart: true,
     run: async (page) => {
-      await page.waitForFunction(() => performance.getEntriesByName('fps:home jar takes over (physics):start').length > 0, null, { timeout: 30000 });
-      await jarReady(page);
-      await page.waitForTimeout(700); // the still jar fades out
-      await mark(page, 'home jar takes over (physics)', 'end');
+      await page.waitForFunction(() => performance.getEntriesByName('fps:home desk takes over (3D):start').length > 0, null, { timeout: 30000 });
+      await deskReady(page);
+      await page.waitForTimeout(1200); // the still fades out and the pieces fall into view
+      await mark(page, 'home desk takes over (3D)', 'end');
     },
   },
   {
     name: 'home',
     viewport: { width: 1366, height: 560 }, // short, so Home scrolls
     setup: async (page) => {
-      await jarReady(page);
+      await deskReady(page);
       await page.locator('html[data-smooth-scroll="on"]').waitFor({ timeout: 15000 });
-      await page.waitForTimeout(1500);
+      await page.waitForSelector('main .hero-stage[data-frameloop="demand"]', { timeout: 30000 }).catch(() => {});
+      await page.waitForTimeout(600);
     },
     run: async (page) => {
-      await measure(page, 'jar shake', 1600, { click: 'button[aria-label^="Shake the marble jar"]' });
-      await page.waitForTimeout(600);
-      await page.mouse.move(900, 300);
+      await page.mouse.move(1300, 300); // off the desk: a pointer over it keeps the scene drawing
       await measure(page, 'home wheel scroll (Lenis)', 1700, async () => {
         for (let i = 0; i < 3; i++) {
           await page.mouse.wheel(0, 200);
           await page.waitForTimeout(90);
         }
       });
+      await page.waitForTimeout(400);
+      // The desk is in view now: drop the pieces again, then push them with the mouse.
+      await measure(page, 'desk: drop them again', 1600, { click: 'main .hero-drop' });
+      await page.waitForTimeout(400);
+      const box = await page.locator('main .hero-stage').boundingBox();
+      const y = Math.min(540, box.y + box.height * 0.55);
+      await page.mouse.move(box.x + 40, y);
+      await measure(page, 'desk: the mouse pushes the pieces', 1400, async () => {
+        for (let i = 1; i <= 16; i++) {
+          await page.mouse.move(box.x + 40 + (i * (box.width - 80)) / 16, y + Math.sin(i / 2) * 30);
+          await page.waitForTimeout(50);
+        }
+      });
+      await page.mouse.move(1300, 300);
       await page.waitForTimeout(400);
       await measure(page, INSTANT[0], 500, { click: 'header button', text: 'Settings' });
       await measure(page, INSTANT[1], 500, { press: 'Escape' });
@@ -185,11 +211,10 @@ const SCENARIOS = [
       await toPractice(page);
       await learnAnswers(page);
       await motionReady(page);
-      await jarReady(page, 'aside');
       await page.waitForTimeout(1200);
     },
     run: async (page) => {
-      await measure(page, 'answer right (check, explanation, marble drops)', 1300, { press: await answerIs(page, true) });
+      await measure(page, 'answer right (check, explanation)', 1300, { press: await answerIs(page, true) });
       await press(page, 'Enter');
       await page.waitForTimeout(700);
       await measure(page, 'answer wrong (shake, explanation)', 800, { press: await answerIs(page, false) });
@@ -222,8 +247,8 @@ const SCENARIOS = [
     },
   },
   {
-    // Untimed custom test with answers shown right away: feedback, a live drop into the corner
-    // jar, moving on, and results that don't pour again.
+    // Untimed custom test with answers shown right away: feedback, the corner's live count,
+    // moving on, and the results.
     name: 'custom',
     setup: async (page) => {
       await toPractice(page);
@@ -236,11 +261,11 @@ const SCENARIOS = [
       await page.getByLabel('Question source').selectOption('practice');
       await page.getByRole('button', { name: /^Start \d+-question test/ }).click();
       await page.getByText('Question 1 of 10', { exact: true }).waitFor();
-      await jarReady(page, 'aside[aria-label="Your jar"]');
+      await page.locator('aside[aria-label="This test"]').waitFor();
       await page.waitForTimeout(1200);
     },
     run: async (page) => {
-      await measure(page, 'custom: answer right (feedback, live drop)', 1300, { press: await answerIs(page, true) });
+      await measure(page, 'custom: answer right (feedback, live count)', 1300, { press: await answerIs(page, true) });
       await measure(page, 'custom: next question', 600, { press: 'Enter' });
       for (let i = 0; i < 2; i++) {
         await press(page, await answerIs(page, true));
@@ -248,7 +273,7 @@ const SCENARIOS = [
         await press(page, 'Enter');
         await page.waitForTimeout(400);
       }
-      await measure(page, 'custom: submit, results (no second pour)', 2000, { click: 'button', text: 'Submit test' });
+      await measure(page, 'custom: submit, results', 2000, { click: 'button', text: 'Submit test' });
     },
   },
   {
@@ -261,7 +286,6 @@ const SCENARIOS = [
       await toPractice(page);
       await learnAnswers(page);
       await motionReady(page);
-      await jarReady(page, 'aside');
       await page.waitForTimeout(1200);
     },
     run: async (page) => {
@@ -287,7 +311,7 @@ const SCENARIOS = [
       await page.waitForTimeout(400);
     },
     run: async (page) => {
-      await measure(page, 'results 26/30 (count-up, bars, confetti, pour)', 3600, { click: 'button', text: 'Submit test' });
+      await measure(page, 'results 26/30 (count-up, bars, confetti)', 3600, { click: 'button', text: 'Submit test' });
       await page.waitForTimeout(2500);
       await page.mouse.move(683, 400);
       await measure(page, 'results wheel scroll (Lenis)', 1700, async () => {
@@ -304,7 +328,7 @@ const SCENARIOS = [
     viewport: { width: 1366, height: 700 },
     storage: { sfprep_progress_v1: JSON.stringify(richProgress()) },
     setup: async (page) => {
-      await jarReady(page);
+      await deskReady(page);
       await motionReady(page);
       await page.waitForTimeout(1200);
       // A pointer resting on the tab before the click, as with a real mouse: the dashboard's code
@@ -615,10 +639,10 @@ log(`Frame rates, ${new Date().toISOString().slice(0, 16).replace('T', ' ')}, ${
   await warm.addInitScript(pageSetup, [JSON.stringify(SEED)]);
   const page = await warm.newPage();
   await page.goto(URL);
-  await jarReady(page);
+  await deskReady(page);
   await browser.startTracing(page, { categories: ['benchmark', 'blink.user_timing'] });
   await page.reload();
-  await jarReady(page);
+  await deskReady(page);
   await page.waitForTimeout(500);
   await browser.stopTracing();
   await warm.close();
@@ -635,7 +659,7 @@ for (const rate of RATES) {
     // Per-scenario settings (theme, layout), written after pageSetup's defaults.
     if (sc.storage) await context.addInitScript((s) => Object.entries(s).forEach(([k, v]) => localStorage.setItem(k, v)), sc.storage);
     const page = await context.newPage();
-    page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && problems.push(`${sc.name} ${rate}x: ${m.text()}`));
+    page.on('console', (m) => (m.type() === 'error' || m.type() === 'warning') && !LIB_NOTICES.test(m.text()) && problems.push(`${sc.name} ${rate}x: ${m.text()}`));
     page.on('pageerror', (e) => problems.push(`${sc.name} ${rate}x: ${e.message}`));
     const cdp = await context.newCDPSession(page);
     const categories = [

@@ -9,7 +9,6 @@
 // entrances check motionReady() and skip their hidden first frame when it's false.
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { m } from 'motion/react';
-import { MARBLE_GROUPS } from '../config/exams.js';
 import { useUi } from '../hooks/useSettings.js';
 import { afterIntro } from '../lib/introGate.js';
 
@@ -135,15 +134,25 @@ export function CountUp({ value, play = true, duration = 0.6, delay = 0 }) {
 }
 
 let confettiModule = null;
+/** A color token as sRGB hex (the tokens are OKLCH; canvas-confetti only takes hex). */
+function tokenHex(name) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 1;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(name).trim() || '#000';
+  ctx.fillRect(0, 0, 1, 1);
+  const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
+  return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+}
 /**
- * One small burst in the marble colors. canvas-confetti loads the first time it's needed and
+ * One small burst in the page's own colors. canvas-confetti loads the first time it's needed and
  * draws in a worker (OffscreenCanvas), so it stays off the main thread where it can.
  */
 export async function fireConfetti() {
   confettiModule ??= import('canvas-confetti');
   const { default: confetti } = await confettiModule;
-  const css = getComputedStyle(document.documentElement);
-  const colors = MARBLE_GROUPS.map((g) => css.getPropertyValue(`--marble-${g.id}`).trim()).filter((c) => /^#[0-9a-f]{6}$/i.test(c));
+  const colors = ['--accent', '--text', '--hero-mid', '--surface-2'].map(tokenHex).filter(Boolean);
   return confetti({
     particleCount: 60,
     spread: 70,
