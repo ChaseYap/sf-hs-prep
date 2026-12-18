@@ -2,6 +2,8 @@
 
 Get ready for ninth grade, one right answer at a time. Free practice for the HSPT and the Lowell Star tests (formerly "SF High School Prep").
 
+**Try it:** https://sf-hs-prep-y5yz.netlify.app
+
 HSPT and Lowell Star practice, rebuilt from the single-file app in `legacy/index.html`
 as a Vite + React project for a budget Chromebook.
 
@@ -208,7 +210,7 @@ The app is a static site: `npm run build` puts everything in `dist/`, and any st
 There is no server. Each browser keeps its own progress and its own Gemini key in localStorage, so the
 person using the link starts fresh and adds her own key if she wants AI questions.
 
-**Live site:** https://sfhsptstartestpractice.netlify.app, built by Netlify from this repository. Every push
+**Live site:** https://sf-hs-prep-y5yz.netlify.app, built by Netlify from this repository. Every push
 to `main` rebuilds and publishes it; `netlify.toml` holds the build settings (`npm run build`, publish
 `dist`, Node 24). A failed build leaves the last good version live. Older versions can be restored
 from the project's Deploys page in Netlify.
