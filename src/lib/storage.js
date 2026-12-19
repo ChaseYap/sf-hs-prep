@@ -15,6 +15,7 @@ export const KEYS = {
   simState: 'sfprep_sim_state_v1', // ...and where she is in it (answers, clock)
   simLanguageMinutes: 'sfprep_sim_language_min',
   adaptiveLevel: 'sfprep_adaptive_level_v1', // { reading: 2, math: 3 }: where the next Star session starts
+  jarSound: 'sfprep_jar_sound', // 'off' when the marble jar's clinks are switched off (default on)
 };
 
 export function readString(key, fallback = null) {

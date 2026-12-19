@@ -14,10 +14,12 @@
     "fps3d": "node scripts/fps3d.mjs",
     "shots": "node scripts/shots.mjs",
     "desk3d": "node scripts/desk3d.mjs",
+    "jar3d": "node scripts/jar3d.mjs",
     "stills": "node scripts/stills.mjs",
     "aikey": "node scripts/aikey.mjs"
   },
   "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.2",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@react-three/drei": "^10.7.9",

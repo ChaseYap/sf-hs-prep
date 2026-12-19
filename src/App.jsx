@@ -465,7 +465,7 @@ export default function App() {
                 />
               </Suspense>
             )}
-            {mode === 'INFINITE' && <InfinitePractice practice={practice} {...shared} />}
+            {mode === 'INFINITE' && <InfinitePractice practice={practice} total={progress.marbleTotal} jarLog={progress.jarLog} marbleCounts={progress.marbles} {...shared} />}
             {mode === 'SPRINT' && <Sprint session={sprint} onStart={startSprint} progress={progress} {...shared} />}
             {mode === 'CUSTOM' && (
               <Suspense fallback={null}>
@@ -546,6 +546,7 @@ export default function App() {
                 onFps={toggleFps}
                 countForced={countForced}
                 onCountForced={toggleCountForced}
+                jarTotal={progress.marbleTotal}
                 onClose={() => setHudOpen(false)}
               />
             </Suspense>

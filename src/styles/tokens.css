@@ -53,6 +53,16 @@
   --hero-light: var(--bone-0);
   --hero-accent: var(--cobalt);
 
+  /* The marble jar's subject colors (components/jar), glass marbles. Graphics only, never text:
+     the key under the jar names each one and rings its dot. Every pair stays at least 11 apart
+     (OKLab x100) under every kind of color blindness, in both themes. Verbal steps up to
+     espresso-2 in dark, where espresso-3 would vanish against the page. */
+  --marble-verbal: var(--espresso-3);
+  --marble-quantitative: var(--cobalt-light);
+  --marble-reading: var(--bone-0);
+  --marble-math: var(--cobalt);
+  --marble-language: oklch(0.68 0.13 72); /* #C9892B honey */
+
   /* Fonts: Bricolage Grotesque for display (weight and optical-size axes), Atkinson Hyperlegible
      Next for everything she reads and answers (it keeps 0 and O, 1 and l and I apart). */
   --font-display-family: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
@@ -101,6 +111,8 @@
   --hero-mid: var(--espresso-2);
   --hero-light: var(--bone-2);
   --hero-accent: oklch(0.6 0.16 258);
+
+  --marble-verbal: var(--espresso-2);
 
   color-scheme: dark;
 }

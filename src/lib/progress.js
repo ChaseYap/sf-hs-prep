@@ -1,5 +1,7 @@
 // Saved study progress (this browser only): answers per day, recent sessions, and
 // correct answers per section (`marbles`, a name kept from the first version so saved progress still loads). Pure functions; useProgress wraps them.
+// `jarLog`: the subjects of the latest right answers in order, one letter each (lib/jar/subjects.js),
+// for the marble jar's colors.
 // Simulated dev-HUD runs are never passed in here.
 //
 // A day: { answered, correct, seconds, sec: { [section]: { a, c, s } } }, where a = answered,
@@ -7,6 +9,7 @@
 // day, blank test questions included. Days saved before step 8 have no seconds or sec; the
 // dashboard counts them in totals only.
 import { isSection } from '../config/exams.js';
+import { appendJarLog, sanitizeJarLog } from './jar/subjects.js';
 
 export const DEFAULT_GOAL = 30;
 export const GOAL_OPTIONS = [10, 20, 30, 45, 60];
@@ -21,7 +24,7 @@ export function dayKey(d = new Date()) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
-export const emptyProgress = () => ({ version: 1, goal: DEFAULT_GOAL, days: {}, sessions: [], marbles: {} });
+export const emptyProgress = () => ({ version: 1, goal: DEFAULT_GOAL, days: {}, sessions: [], marbles: {}, jarLog: '' });
 
 const count = (n) => (Number.isFinite(n) && n > 0 ? Math.floor(n) : 0);
 
@@ -67,6 +70,7 @@ export function sanitizeProgress(raw) {
   if (raw.marbles && typeof raw.marbles === 'object') {
     for (const [k, v] of Object.entries(raw.marbles)) if (isSection(k)) p.marbles[k] = count(v);
   }
+  p.jarLog = sanitizeJarLog(raw.jarLog);
   return p;
 }
 
@@ -121,6 +125,7 @@ export function recordPracticeAnswer(p, { exam, section, correct, seconds = 0 },
     days: addToDay(p.days, day, { answered: 1, correct: c, seconds: secs, sec: { [section]: { a: 1, c, s: secs } } }),
     sessions: [row, ...p.sessions.filter((s) => s.id !== id)].slice(0, MAX_SESSIONS),
     marbles: correct ? addMarbles(p.marbles, { [section]: 1 }) : p.marbles,
+    jarLog: correct ? appendJarLog(p.jarLog || '', [section]) : p.jarLog || '',
   };
 }
 
@@ -147,6 +152,7 @@ export function recordTest(p, { kind, exam, questions, answers, timeSpent = {}, 
   let correct = 0;
   let seconds = 0;
   const bySection = {};
+  const rightSections = [];
   const sec = {};
   questions.forEach((q, i) => {
     const t = wholeSeconds(timeSpent[i]);
@@ -161,6 +167,7 @@ export function recordTest(p, { kind, exam, questions, answers, timeSpent = {}, 
       correct++;
       o.c++;
       bySection[q.section] = (bySection[q.section] || 0) + 1;
+      rightSections.push(q.section);
     }
   });
   const day = dayKey(now);
@@ -170,6 +177,7 @@ export function recordTest(p, { kind, exam, questions, answers, timeSpent = {}, 
     days: addToDay(p.days, day, { answered, correct, seconds, sec }),
     sessions: [row, ...p.sessions].slice(0, MAX_SESSIONS),
     marbles: addMarbles(p.marbles, bySection),
+    jarLog: appendJarLog(p.jarLog || '', rightSections),
   };
 }
 

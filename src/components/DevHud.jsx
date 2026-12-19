@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Check, X } from 'lucide-react';
 import { SPRINT_COUNT } from '../config/exams.js';
+import { CAPACITY } from '../lib/jar/jarShape.js';
+import { inJar, jarNumber, jarStore, useJarStore } from '../lib/jar/jarStore.js';
 
 const MODE_NAMES = { HOME: 'Home', INFINITE: 'Practice', SPRINT: 'Sprint', CUSTOM: 'Custom test', EXAM: 'Full test or Adaptive', DASHBOARD: 'Progress', IMPORT: 'Import' };
 const base = 'inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full px-3 font-semibold';
@@ -10,7 +12,7 @@ const btn = `${base} border border-line bg-surface hover:border-field`;
  * Konami-code developer HUD. Only in dev builds or with ?dev=1 (see lib/devFlags.js).
  * Bottom-left, so it never covers the practice screen's corner jar.
  */
-export function DevHud({ mode, target, setTarget, onForce, onAutoFinish, onSimulateFull = null, fps, onFps, countForced, onCountForced, onClose }) {
+export function DevHud({ mode, target, setTarget, onForce, onAutoFinish, onSimulateFull = null, fps, onFps, countForced, onCountForced, jarTotal = 0, onClose }) {
   return (
     <aside aria-label="Developer test HUD" className="fixed bottom-4 left-4 z-40 w-80 rounded-soft border border-field bg-surface p-4 t-small text-ink">
       <div className="mb-3 flex items-start justify-between gap-3 border-b border-line pb-3">
@@ -53,6 +55,8 @@ export function DevHud({ mode, target, setTarget, onForce, onAutoFinish, onSimul
           </div>
         </div>
 
+        {mode === 'INFINITE' && <JarControls real={jarTotal} />}
+
         <div className="border-t border-line pt-3">
           <p className="mb-2 text-ink-muted">Finish a {SPRINT_COUNT}-question sprint with a set score</p>
           <div className="mb-2 grid grid-cols-2 gap-2">
@@ -88,6 +92,57 @@ export function DevHud({ mode, target, setTarget, onForce, onAutoFinish, onSimul
         </div>
       </div>
     </aside>
+  );
+}
+
+/**
+ * The marble jar beside Practice, for testing: a test offset on top of the real count of right
+ * answers (never saved; Reset puts it back to the real count), the lid, a stir test, and a live
+ * readout from the scene. +1 drops a marble from the top of the window (when the jar's mouth is
+ * on screen); +5 and more drop in at the mouth. Force right with "Forced answers count" on adds
+ * real marbles too.
+ */
+function JarControls({ real }) {
+  const offset = useJarStore((s) => s.offset);
+  const info = useJarStore((s) => s.info);
+  const shown = Math.max(0, real + offset);
+  const setShown = (total) => jarStore.set({ offset: Math.max(0, total) - real });
+  const small = `${base} border border-line bg-surface px-2 hover:border-field`;
+  const sealedNow = info ? info.lid === 'sealed' || info.lid === 'closing' : false;
+  return (
+    <div className="border-t border-line pt-3" data-jar-hud="">
+      <p className="mb-1 text-ink-muted">Marble jar (test count, never saved)</p>
+      <p className="mb-2 tnum" data-jar-readout="">
+        {real} real {offset >= 0 ? '+' : '-'} {Math.abs(offset)} test: {inJar(shown)} of {CAPACITY} in jar {jarNumber(shown)}
+        {info ? `. ${info.landed} landed of ${info.count}, ${info.resting ? 'resting' : 'moving'}, lid ${info.lid}, ${info.falls} fell, tier ${info.tier}` : '. Not loaded'}
+      </p>
+      <div className="grid grid-cols-4 gap-2">
+        <button type="button" className={small} onClick={() => setShown(shown + 1)} aria-label="+1, one marble dropped from the top">
+          +1
+        </button>
+        <button type="button" className={small} onClick={() => setShown(shown + 5)}>
+          +5
+        </button>
+        <button type="button" className={`${small} col-span-2`} onClick={() => setShown(jarNumber(shown) * CAPACITY)}>
+          Fill jar
+        </button>
+        <button type="button" className={`${small} col-span-2`} onClick={() => setShown(0)}>
+          Empty
+        </button>
+        <button type="button" className={`${small} col-span-2`} onClick={() => jarStore.set((s) => ({ turnSeq: s.turnSeq + 1 }))}>
+          Turn over
+        </button>
+        <button type="button" className={`${small} col-span-2`} onClick={() => jarStore.set((s) => ({ lidSeq: s.lidSeq + 1, lidWant: sealedNow ? 'open' : 'sealed' }))}>
+          {sealedNow ? 'Open lid' : 'Close lid'}
+        </button>
+        <button type="button" className={`${small} col-span-2`} onClick={() => jarStore.set((s) => ({ stirSeq: s.stirSeq + 1 }))}>
+          Stir test
+        </button>
+      </div>
+      <button type="button" className={`${btn} mt-2 w-full`} onClick={() => jarStore.set({ offset: 0 })} disabled={offset === 0}>
+        Back to the real count
+      </button>
+    </div>
   );
 }
 

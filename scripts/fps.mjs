@@ -152,6 +152,12 @@ const deskReady = (page) =>
     )
     .then((h) => h.jsonValue());
 const motionReady = (page) => page.locator('html[data-motion="ready"]').waitFor({ timeout: 15000 });
+// Practice's marble jar starts up once the page has been still for a moment (key presses restart
+// the wait), so a setup that answers by keyboard waits for it: the answers are measured with the
+// jar running (data-live: drawn, its marbles settled), its falling marble included, not with its
+// start-up. No jar on this device: no wait.
+const jarSettled = (page) =>
+  page.waitForFunction(() => !document.querySelector('.jar-stage') || document.querySelector('.jar-stage[data-live="true"]'), null, { timeout: 20000 }).catch(() => {});
 const nav = (page, name) => page.getByRole('navigation', { name: 'Study mode' }).getByRole('button', { name, exact: true }).click();
 const toPractice = async (page) => {
   await page.getByRole('button', { name: 'Practice', exact: true }).click();
@@ -211,6 +217,7 @@ const SCENARIOS = [
       await toPractice(page);
       await learnAnswers(page);
       await motionReady(page);
+      await jarSettled(page);
       await page.waitForTimeout(1200);
     },
     run: async (page) => {
@@ -286,6 +293,7 @@ const SCENARIOS = [
       await toPractice(page);
       await learnAnswers(page);
       await motionReady(page);
+      await jarSettled(page);
       await page.waitForTimeout(1200);
     },
     run: async (page) => {
@@ -410,6 +418,7 @@ const SCENARIOS = [
       await toPractice(page);
       await page.getByLabel('Topic').selectOption('Reading');
       await page.getByRole('region', { name: 'Passage' }).waitFor();
+      await jarSettled(page);
       await top();
       await wheel('practice: scroll a passage question');
       // Custom test builder, opening it the first time (its code loads on pointer over the tab).

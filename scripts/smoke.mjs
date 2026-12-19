@@ -127,7 +127,7 @@ async function run(rate) {
       const p = JSON.parse(localStorage.getItem('sfprep_progress_v1') || '{"days":{},"sessions":[],"marbles":{}}');
       const marbles = Object.values(p.marbles || {}).reduce((a, b) => a + b, 0);
       const answered = Object.values(p.days || {}).reduce((a, d) => a + d.answered, 0);
-      return { marbles, answered, sessions: (p.sessions || []).map((s) => s.kind), goal: p.goal };
+      return { marbles, answered, sessions: (p.sessions || []).map((s) => s.kind), goal: p.goal, jarLog: p.jarLog || '' };
     });
 
   try {
@@ -144,7 +144,7 @@ async function run(rate) {
     const canvases = await page.locator('main .hero-stage canvas').count();
     check(
       SOFTWARE_GL ? 'home: no real GPU, so the still of the desk stays and no 3D code loads' : 'home: the 3D desk goes live (WebGL canvas), or keeps the still with "Drop them again" when slow',
-      SOFTWARE_GL ? hero === 'still' && canvases === 0 && !(await loaded(page, /DeskScene|rapier/)) : hero === 'live' ? canvases === 1 : rate > 1 && canvases === 0,
+      SOFTWARE_GL ? hero === 'still' && canvases === 0 && !(await loaded(page, /DeskScene|JarScene|rapier/)) : hero === 'live' ? canvases === 1 : rate > 1 && canvases === 0,
       `${hero} after ${heroMs} ms`,
     );
     const goalBar = page.getByRole('progressbar', { name: 'Daily goal' });
@@ -178,6 +178,16 @@ async function run(rate) {
     const p1 = await progress();
     check('progress: answer is logged for today', p1.answered === p0.answered + 1, `${p0.answered} -> ${p1.answered}`);
     check('progress: right answers go up only for a right answer', p1.marbles - p0.marbles === (right ? 1 : 0), `${right ? 'right' : 'wrong'}, right answers ${p0.marbles} -> ${p1.marbles}`);
+    const letter = { 'Verbal Skills': 'V', 'Quantitative Skills': 'Q', Reading: 'R', Mathematics: 'M', Language: 'L' }[await sectionTag()];
+    check(
+      "progress: a right answer adds its subject's letter to the jar's log",
+      right ? p1.jarLog === (p0.jarLog + letter).slice(-60) : p1.jarLog === p0.jarLog,
+      `${letter}: ${JSON.stringify(p0.jarLog)} -> ${JSON.stringify(p1.jarLog)}`,
+    );
+    // The marble jar: live 3D beside the question on a real GPU (rate 1); none without one.
+    const jarLive = await page.locator('.jar-stage[data-live="true"]').waitFor({ timeout: 15000 }).then(() => true, () => false);
+    if (SOFTWARE_GL) check('practice: no real GPU, so the visit stats show without the 3D jar and no jar code loads', (await page.locator('.jar-stage').count()) === 0 && !(await loaded(page, /JarScene|rapier/)));
+    else if (rate === 1) check('practice: the 3D marble jar goes live beside the question, open, with its color key', jarLive && (await page.locator('.jar-stage[data-lid="open"]').count()) === 1 && (await page.locator('.jar-key li').count()) >= 5);
     const corner = 'aside[aria-label="This visit"]';
     const inRow = await page.locator(corner).getByText(/^\d+ in a row$/).textContent();
     check('practice: the corner shows the run of right answers', inRow === `${right ? 1 : 0} in a row`, inRow);
@@ -700,6 +710,7 @@ async function run(rate) {
       return { clipped: fb.getBoundingClientRect().bottom > panel.getBoundingClientRect().bottom, moving: moved.length, what };
     });
     check('reduced motion: the explanation opens at once, nothing moves', !still.clipped && still.moving === 0, `clipped ${still.clipped}, ${still.moving} transformed ${still.what?.join('; ') || ''}`);
+    check('reduced motion: Practice shows the visit stats without the 3D jar, and no jar code downloads', (await rmPage.locator('.jar-stage').count()) === 0 && !(await loaded(rmPage, /JarScene|rapier/)));
     await rmPage.getByRole('navigation', { name: 'Study mode' }).getByRole('button', { name: 'Sprint', exact: true }).click();
     await rmPage.getByRole('button', { name: 'Start the sprint' }).click();
     await rmPage.getByRole('timer').waitFor();
@@ -725,7 +736,7 @@ async function run(rate) {
       await le.waitForTimeout(1500);
       check(
         'low-end device (2 cores): animations start reduced, no load sequence, no Lenis, no 3D',
-        (await le.locator('[data-reduce-motion]').count()) === 1 && (await le.locator('main .intro-line').count()) === 0 && !(await loaded(le, /smoothScroll|DeskScene|rapier/)),
+        (await le.locator('[data-reduce-motion]').count()) === 1 && (await le.locator('main .intro-line').count()) === 0 && !(await loaded(le, /smoothScroll|DeskScene|JarScene|rapier/)),
       );
       await leContext.close();
 

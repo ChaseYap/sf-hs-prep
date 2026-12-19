@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import { SHAPES, buildShape, extentOf, pencilHull } from './deskObjects.js';
 import { linkOfKind } from './deskLinks.js';
 import { devHudEnabled } from '../../lib/devFlags.js';
+import { cssToHex } from '../../lib/cssColor.js';
 
 /* ------------------------------------------------------------------ */
 /* Quality tiers. Degrade in order: resolution, then shadows, then     */
@@ -168,22 +169,6 @@ function makeSpecs(n, halfW, size) {
       featured,
     };
   });
-}
-
-/* CSS colors (the tokens are OKLCH) as sRGB hex, through a 1 px canvas: three.js can't parse oklch. */
-function cssToHex(value, fallback) {
-  try {
-    const c = document.createElement('canvas');
-    c.width = c.height = 1;
-    const ctx = c.getContext('2d', { willReadFrequently: true });
-    ctx.fillStyle = fallback;
-    ctx.fillStyle = value || fallback;
-    ctx.fillRect(0, 0, 1, 1);
-    const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
-    return `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
-  } catch {
-    return fallback;
-  }
 }
 
 /** The four tones from the page's tokens (styles/tokens.css), so the scene follows the brand and the theme. */

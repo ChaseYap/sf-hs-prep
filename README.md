@@ -29,7 +29,7 @@ HSPT section. Set `CHECK_SAMPLES` to change the sample count.
 and saves screenshots to `screenshots/`. It never enters or sends a Gemini key.
 `node scripts/screens.mjs [prefix] [f2|f3|f4|f5|f6|f8|f9|all]` (with `npm run preview` running) saves design screenshots in
 light and dark: `f2` is Home and Practice, `f3` is the sprint, results, custom test, Import, key drawer and HUD,
-`f4` is the marble jar (settled, shaken, full, reduced motion, a live drop, a results pour), using a made-up progress
+`f4` is Home's 3D desk (settled, dropping, empty) and the results tally, using a made-up progress
 record inside the test browser only. `f5` catches the animations mid-way (answer feedback, the explanation
 opening, the next question, streak sparks, the results count-up, bars and confetti). `f6` is Home's load
 sequence at 100, 260, 420 and 560 ms, and the "Reduce animations" switch in each of its states.
@@ -52,6 +52,12 @@ runs only the scenarios whose name contains it (`home-load`, `home`, `practice`,
 screens the others don't (a reading question, the custom test builder, Import, the full test set-up) and
 opens the two screens whose code loads on first use. A screen opening counts as shown only once its
 heading is on the page, so a screen held back by React's reveal timer can't look instant.
+
+`npm run desk3d` and `npm run jar3d` (with `npm run preview` running) check the two 3D scenes in Edge: Home's
+desk, and Practice's marble jar (it goes live, marbles land inside, a right answer's marble falls from the top
+of the window, the lid screws on and off, turning, stirring, a full jar sealing and the next one, the phone
+layout, clearance from Netlify's badge, and the visit stats with no jar code for reduced motion and software
+WebGL). They write `screenshots/desk3d-report.txt` and `screenshots/jar3d-report.txt`.
 
 `node scripts/contrast.mjs` (with `npm run preview` running, the dashboard included) checks contrast with the WCAG formula in
 light and dark: every token pair, then every piece of visible text and every field edge on each
@@ -81,10 +87,10 @@ when a results screen earns it. The shared pieces live in `src/components/anim.j
 - Timed tests keep only feedback: no layout animation, just a short fade between questions.
 - Results: the score counts up, the section bars fill one by one, and a real run at 80% or better gets
   one small confetti burst. Revisiting the same results shows them finished.
-- Home's load sequence plays once per visit, the first time Home shows: the jar draws in, its marbles
-  settle, then the goal, tracks, streak and recent list rise in one sequence (700 ms in all). It is
-  CSS (`.intro-*` in `src/index.css`). The physics jar, Motion's features and smooth scrolling wait until it
-  ends (`src/lib/introGate.js`), so nothing loads or runs while it plays.
+- Home's load sequence plays once per visit, the first time Home shows: the headline and "Start
+  practicing", then today's goal and streak, the tracks and the recent list rise in one sequence (700 ms in all). It is CSS (`.intro-*` in `src/index.css`).
+  The 3D desk, Motion's features and smooth scrolling wait until it ends (`src/lib/introGate.js`), so
+  nothing loads or runs while it plays.
 - The progress dashboard's blocks rise in turn as it opens (400 ms in all), its chart lines fade in
   and the study-time columns grow from the baseline.
 - Smooth scrolling (Lenis, `src/lib/smoothScroll.js`) runs on Home, the dashboard and results only, and starts once the
@@ -94,11 +100,12 @@ when a results screen earns it. The shared pieces live in `src/components/anim.j
   on when the device asks for reduced motion, or when it has 2 or fewer processor cores or 4 GB or less
   of memory. Once she flips it, her choice wins until she picks "Use the device setting".
   With animations reduced, every Motion animation jumps to its end state, there is no load sequence or
-  smooth scrolling, and the jar stays still. Only brief color changes remain.
+  smooth scrolling, Home shows a still of the desk and Practice shows the visit's stats in place of the
+  3D jar. Only brief color changes remain.
 
 ## Progress and settings
 
-The app opens on Home: the marble jar, today's goal, the two tracks, the day streak and recent activity.
+The app opens on Home: the 3D study desk, today's goal, the two tracks, the day streak and recent activity.
 Practice answers, finished sprints and custom tests are logged in this browser (`sfprep_progress_v1`).
 Every right answer adds a marble for its section. Runs simulated from the dev HUD, and any sprint or
 custom test where the HUD forced an answer, are never logged and add no marbles.
@@ -168,17 +175,27 @@ renders it at once.
 
 ## The marble jar
 
-The jar is a Matter.js simulation (`src/lib/jarPhysics.js`), loaded on demand as its own file once the
-page is idle after Home's load sequence. It adds and settles the marbles in small slices of idle time,
-so it never holds up a frame. Until it is ready, and always with reduced animations, the jar is a still
-SVG drawing with the same glass (`src/components/JarArt.jsx`).
+Practice has a 3D glass mason jar beside the question (`src/components/jar/`, physics and sounds in
+`src/lib/jar/`). Every right answer, in every mode, adds a marble; 40 fill a jar, and the next right
+answer brings a fresh one. Each marble's color is its subject, named in a key by the jar: Verbal,
+Quantitative, Reading, Math and Language (Star's reading and math count as Reading and Math). Progress
+keeps the subjects of the last 60 right answers in order (`jarLog`); older marbles take their colors
+from the per-section counts.
 
-- Practice and untimed tests that show answers right away drop each new marble in live, into a small
-  jar in the corner. Timed sprints and tests show no jar while running. Their marbles pour into the
-  jar on the results screen, once per test.
-- At most 80 marbles are drawn. Past that, the oldest fade out while the saved total keeps counting.
-- Clicking or tapping a jar gives it a gentle shake. The simulation stops when the marbles are still,
-  and pauses when the jar is off screen or the tab is hidden.
+- The jar stands open with its cap beside it. A right answer's marble falls from the top of the window
+  into the mouth and lands with a plink; the caption counts it once it lands. More than three at once drop in
+  at the mouth instead.
+- Moving the pointer through the open jar stirs the marbles (a sideways drag on touch).
+- A click, or "Close lid", screws the cap on. Sealed, dragging (or "Turn over") turns the jar over and
+  the marbles roll around inside; let go, it rights itself and opens again after a few quiet seconds.
+  A full jar seals itself and stays sealed.
+- The physics is Rapier (the same engine as Home's desk), run in the jar's own frame with an invisible
+  ceiling at the rim, so a marble can't leave the glass whatever the stirring or turning.
+- It loads on its own once the page has been still for a moment after Practice opens, draws only while
+  something moves, and pauses off screen or in a hidden tab. Quality steps down (resolution, then a
+  simpler glass) when frames run long.
+- With reduced animations, on low-power devices and without a real GPU, Practice shows the visit's stats
+  instead and the jar's code is never downloaded.
 
 ## Where questions come from
 
@@ -245,18 +262,20 @@ and has a copyable example. Imported options keep the order given.
 | `src/data/generators.js`, `src/data/bank.js` | Math templates and the bank builder |
 | `src/lib/items.js` | Question format, validator, source tags, JSON import parsing |
 | `src/lib/ai/` | Gemini client, prompts, strict parsing of Gemini's questions |
-| `src/lib/progress.js` | Activity log: daily goal, day streak, recent sessions, per-section answers and time, marbles |
+| `src/lib/progress.js` | Activity log: daily goal, day streak, recent sessions, per-section answers and time, marbles and the jar's subject log |
 | `src/lib/dashboardStats.js`, `src/modes/Dashboard.jsx`, `src/components/charts.jsx` | The progress dashboard: its numbers, its screen, its SVG charts |
 | `src/lib/smoothScroll.js`, `src/hooks/useSmoothScroll.js` | Lenis settings, and starting and stopping it on Home, the dashboard and results |
-| `src/lib/introGate.js` | Holds back the physics jar, Motion's features and Lenis until Home's load sequence ends |
+| `src/lib/introGate.js` | Holds back the 3D desk, Motion's features and Lenis until Home's load sequence ends |
+| `src/components/hero/` | Home's 3D study desk: the stage, the stills, the scene and its pieces |
+| `src/components/jar/`, `src/lib/jar/` | Practice's 3D marble jar: the stage and its key, the scene, the glass and cap models, the physics, sounds and subject colors |
 | `src/hooks/` | Settings, Gemini key, question bank, progress, practice and test-session state |
 | `src/lib/simulation.js`, `src/hooks/useSimulation.js`, `src/modes/FullTest.jsx` | The full HSPT test: which questions, section times, saving and resuming, its screens |
 | `src/lib/adaptive.js`, `src/hooks/useAdaptive.js`, `src/modes/Adaptive.jsx` | Adaptive Star practice: levels, picking the next question, its screens |
 | `src/modes/` | Home, practice, 30-question sprint, custom test, full test and adaptive (`ExamMode.jsx`), progress dashboard, import. Custom test, Import, the dashboard and `ExamMode.jsx` load on first use (`LOADERS` in `src/App.jsx`) |
-| `src/components/` | Header, drawers (settings, key), marble jar (physics and still), question view, test chrome, results, streak flame, motion helpers (`anim.jsx`), dev HUD |
+| `src/components/` | Header, drawers (settings, key), question view, test chrome, results, streak flame, motion helpers (`anim.jsx`), dev HUD |
 | `src/index.css` | "Bay Glass" color tokens (light and dark), type styles, radii |
 | `docs/design-plan.md` | The Bay Glass design plan and build notes |
-| `scripts/check-bank.mjs`, `scripts/smoke.mjs`, `scripts/screens.mjs`, `scripts/fps.mjs`, `scripts/contrast.mjs`, `scripts/audit.mjs` | The checks, screenshots, frame rates, contrast and accessibility audit above (`scripts/answers.mjs` and `scripts/seedProgress.mjs` are shared by them) |
+| `scripts/check-bank.mjs`, `scripts/smoke.mjs`, `scripts/screens.mjs`, `scripts/fps.mjs`, `scripts/contrast.mjs`, `scripts/audit.mjs`, `scripts/desk3d.mjs`, `scripts/jar3d.mjs` | The checks, screenshots, frame rates, contrast, accessibility audit and 3D scene checks above (`scripts/answers.mjs` and `scripts/seedProgress.mjs` are shared by them) |
 
 The Gemini key is stored only in this browser's localStorage and is never committed or logged.
 

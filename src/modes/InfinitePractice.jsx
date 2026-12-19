@@ -7,7 +7,7 @@ import { askWhyPrompt } from '../lib/ai/prompts.js';
 import { ORIGINS, ORIGIN_IDS } from '../lib/items.js';
 import { Feedback, QuestionView } from '../components/QuestionView.jsx';
 import { AiPanel } from '../components/AiText.jsx';
-import { CornerStats } from '../components/Tally.jsx';
+import { JarCorner } from '../components/jar/JarCorner.jsx';
 import { Button, inputBase } from '../components/ui.jsx';
 import { Panel, QuestionSwap, Steady } from '../components/TestChrome.jsx';
 import { Reveal } from '../components/anim.jsx';
@@ -16,12 +16,12 @@ const selectClass = `${inputBase} py-1.5 t-small`;
 
 /**
  * This visit's share of right answers (once she has answered one), then the run of right answers,
- * in the corner, outside the question column.
+ * outside the question column, under the marble jar (which counts every right answer).
  */
-function Corner({ stats }) {
+function Corner({ stats, jar, columnPx }) {
   const pct = stats.answered ? Math.round((stats.correct / stats.answered) * 100) : null;
   return (
-    <CornerStats label="This visit">
+    <JarCorner jar={jar} columnPx={columnPx}>
       <div className="flex items-center gap-4">
         {pct !== null && (
           <p className="border-r border-line pr-4">
@@ -33,7 +33,7 @@ function Corner({ stats }) {
           <StreakLines stats={stats} />
         </div>
       </div>
-    </CornerStats>
+    </JarCorner>
   );
 }
 
@@ -51,7 +51,7 @@ function StreakLines({ stats }) {
   );
 }
 
-export function InfinitePractice({ practice, exam, gemini, requireKey }) {
+export function InfinitePractice({ practice, total, jarLog, marbleCounts, exam, gemini, requireKey }) {
   const { isTablet } = useUi();
   const { current, selected } = practice;
   const [why, setWhy] = useState({ id: null, loading: false, text: '', error: '' });
@@ -104,14 +104,15 @@ export function InfinitePractice({ practice, exam, gemini, requireKey }) {
   );
 
   // Wider column only when a passage sits beside the question (tablet layout).
-  const columnWidth = current?.passage && isTablet ? 'max-w-5xl' : 'max-w-[46rem]';
+  const wideColumn = !!current?.passage && isTablet;
+  const columnWidth = wideColumn ? 'max-w-5xl' : 'max-w-[46rem]';
   const column = (children) => (
     <>
       <Panel className={`mx-auto ${columnWidth}`}>
         <Steady>{filters}</Steady>
         {children}
       </Panel>
-      <Corner stats={practice.stats} />
+      <Corner stats={practice.stats} jar={{ total, log: jarLog, counts: marbleCounts, exam }} columnPx={wideColumn ? 1024 : 736} />
     </>
   );
 

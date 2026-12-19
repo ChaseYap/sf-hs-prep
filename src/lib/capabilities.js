@@ -19,7 +19,13 @@ export function isLowPower() {
  * blocklisted GPUs, VMs, remote desktops, headless browsers) counts as no WebGL: the live scene
  * would stall the main thread there, so the still stays instead.
  */
+let webgl = null;
 export function hasWebGL() {
+  if (webgl === null) webgl = probeWebGL();
+  return webgl;
+}
+
+function probeWebGL() {
   try {
     const canvas = document.createElement('canvas');
     const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');

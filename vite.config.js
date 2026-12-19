@@ -27,8 +27,17 @@ export default defineConfig({
   build: {
     target: 'es2022',
     reportCompressedSize: true,
-    // The 3D hero's physics engine ships its WebAssembly inside one large chunk. It loads only
-    // after Home's first screen, on devices that get the 3D hero, so its size is expected.
-    chunkSizeWarningLimit: 2600,
+    // three.js, React Three Fiber and the Rapier physics engine (its WebAssembly inlined) in one
+    // named chunk, shared by Home's desk and Practice's marble jar. It loads only after the page's
+    // first screen, on devices that get live 3D, so its size is expected. The tests look for
+    // "rapier" in its name to tell whether any 3D code was downloaded.
+    chunkSizeWarningLimit: 3300,
+    rolldownOptions: {
+      output: {
+        // Name only (the splitting is the bundler's own): the chunk holding Rapier is three-rapier.
+        chunkFileNames: (chunk) =>
+          chunk.moduleIds.some((id) => id.includes('@dimforge')) ? 'assets/three-rapier-[hash].js' : 'assets/[name]-[hash].js',
+      },
+    },
   },
 });
