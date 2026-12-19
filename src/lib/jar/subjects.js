@@ -38,9 +38,9 @@ export const sanitizeJarLog = (raw) => (typeof raw === 'string' ? raw.replace(ne
  * The subjects of the marbles in the current jar, oldest first, for `total` right answers in all:
  * the latest letters of the log, and for answers older than the log, letters drawn from the
  * per-section counts in proportion, interleaved. `extra` letters come after (the dev HUD's test
- * marbles), cycling through the subjects.
+ * marbles): test marble t takes testLog[t] when the HUD chose its subject, else cycles.
  */
-export function jarSubjects(total, log, counts, extra = 0) {
+export function jarSubjects(total, log, counts, extra = 0, testLog = '') {
   const all = total + extra;
   const n = all <= 0 ? 0 : ((all - 1) % CAPACITY) + 1;
   const real = Math.max(0, n - Math.max(0, extra));
@@ -74,6 +74,10 @@ export function jarSubjects(total, log, counts, extra = 0) {
     }
   }
   const test = [];
-  for (let i = real; i < n; i++) test.push(SUBJECT_KEYS[(i * 3 + 1) % SUBJECT_KEYS.length]);
+  for (let i = real; i < n; i++) {
+    const t = all - n + i - total; // which test marble this is, from 0
+    const chosen = t >= 0 ? testLog[t] : '';
+    test.push(chosen && SUBJECT_KEYS.includes(chosen) ? chosen : SUBJECT_KEYS[(i * 3 + 1) % SUBJECT_KEYS.length]);
+  }
   return [...old, ...fromLog, ...test];
 }

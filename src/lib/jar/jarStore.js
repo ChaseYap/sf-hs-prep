@@ -1,12 +1,13 @@
 // What the dev HUD and the marble jar share, for testing: a test offset added to the real count
 // of right answers (never saved, never touches progress), requests to turn the jar over, to put
-// its cap on or take it off, and to run a stir test, and a live readout the jar's scene writes a
-// few times a second. Production pages without ?dev=1
+// its cap on or take it off, and to run a stir test, the subjects of test marbles (testLog: one
+// letter per test marble, in order; missing ones cycle), a forced quality tier (null: automatic),
+// a scene reload counter, and a live readout the jar's scene writes a few times a second. Production pages without ?dev=1
 // never set any of it, so the jar always shows the real count there.
 import { useSyncExternalStore } from 'react';
 import { CAPACITY } from './jarShape.js';
 
-let state = { offset: 0, turnSeq: 0, lidSeq: 0, lidWant: null, stirSeq: 0, info: null };
+let state = { offset: 0, testLog: '', turnSeq: 0, lidSeq: 0, lidWant: null, stirSeq: 0, tierWant: null, reloadSeq: 0, info: null };
 const listeners = new Set();
 
 export const jarStore = {

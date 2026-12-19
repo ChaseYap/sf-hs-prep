@@ -29,7 +29,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { CAPACITY, G, JAR, JarSim, MARBLE_R, MOUTH_R } from '../../lib/jar/jarShape.js';
 import { clink, metalTink, plink, sealClick, threadTick } from '../../lib/jar/clink.js';
-import { jarStore } from '../../lib/jar/jarStore.js';
+import { jarStore, useJarStore } from '../../lib/jar/jarStore.js';
 import { subjectIndex } from '../../lib/jar/subjects.js';
 import { devHudEnabled } from '../../lib/devFlags.js';
 import { tokenHex } from '../../lib/cssColor.js';
@@ -395,7 +395,17 @@ function makeOverlay() {
 }
 
 export default function JarScene({ stageRef, count, jarNo, subjects, mobile, dark, turnSeq, lidReq, stirSeq, onReady, onStatus, onError }) {
-  const [tier, setTier] = useState(() => startTier(mobile));
+  const [autoTier, setTier] = useState(() => startTier(mobile));
+  // The dev HUD can hold a tier for testing (null: the automatic one).
+  const tierWant = useJarStore((s) => (devHudEnabled() ? s.tierWant : null));
+  const tier = tierWant ?? autoTier;
+  // React Three Fiber drops the WebGL context on purpose shortly after the scene unmounts; only a
+  // loss while mounted is a failure.
+  const gone = useRef(false);
+  useEffect(() => {
+    gone.current = false; // set again when Strict Mode mounts a second time
+    return () => void (gone.current = true);
+  }, []);
   const [dpr] = useState(() => Math.min(2, Math.max(1, window.devicePixelRatio || 1)));
   const tierDpr = Math.min(dpr, TIERS[tier].dpr);
 
@@ -410,7 +420,7 @@ export default function JarScene({ stageRef, count, jarNo, subjects, mobile, dar
       onCreated={({ gl }) => {
         gl.domElement.addEventListener('webglcontextlost', (e) => {
           e.preventDefault();
-          onError();
+          if (!gone.current) onError();
         });
       }}
     >
@@ -421,7 +431,7 @@ export default function JarScene({ stageRef, count, jarNo, subjects, mobile, dar
         subjects={subjects}
         dark={dark}
         tier={tier}
-        onSlow={() => setTier((t) => Math.min(2, t + 1))}
+        onSlow={() => tierWant == null && setTier((t) => Math.min(2, t + 1))}
         turnSeq={turnSeq}
         lidReq={lidReq}
         stirSeq={stirSeq}
@@ -824,12 +834,13 @@ function Jar({ stageRef, count, jarNo, subjects, dark, tier, onSlow, turnSeq, li
       gravity: { ...sim.gravity },
       frames: st.frames,
       tier,
+      subjects: subjects.join(''),
       knocks: st.knocks,
       escapes: sim.marbles.reduce((n, m) => n + (m.escapes || 0), 0),
       marbles: sim.marbles.map((m) => ({ x: m.cur.x, y: m.cur.y, z: m.cur.z, sleeping: m.body.isSleeping() })),
     });
     return () => delete window.__jar;
-  }, [sim, st, tier]);
+  }, [sim, st, tier, subjects]);
 
   // ------------------------------------------------------------------ helpers for the loop
   const tmp = useMemo(

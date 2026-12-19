@@ -1,147 +1,215 @@
 import { useEffect, useRef } from 'react';
-import { Check, X } from 'lucide-react';
 import { SPRINT_COUNT } from '../config/exams.js';
 import { CAPACITY } from '../lib/jar/jarShape.js';
 import { inJar, jarNumber, jarStore, useJarStore } from '../lib/jar/jarStore.js';
+import { SUBJECTS } from '../lib/jar/subjects.js';
+import { clink, metalTink, plink, sealClick, threadTick } from '../lib/jar/clink.js';
 
 const MODE_NAMES = { HOME: 'Home', INFINITE: 'Practice', SPRINT: 'Sprint', CUSTOM: 'Custom test', EXAM: 'Full test or Adaptive', DASHBOARD: 'Progress', IMPORT: 'Import' };
-const base = 'inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full px-3 font-semibold';
-const btn = `${base} border border-line bg-surface hover:border-field`;
+// Testing only, so it is plain on purpose: system colors, a monospace face, square outlined buttons.
+const btn = 'border border-current px-2 py-1 text-left disabled:opacity-40';
+const row = 'flex flex-wrap gap-1';
+const head = 'mt-3 border-t border-current pt-2 font-bold';
 
 /**
  * Konami-code developer HUD. Only in dev builds or with ?dev=1 (see lib/devFlags.js).
- * Bottom-left, so it never covers the practice screen's corner jar.
+ * Bottom-left, so it never covers the practice screen's jar.
  */
-export function DevHud({ mode, target, setTarget, onForce, onAutoFinish, onSimulateFull = null, fps, onFps, countForced, onCountForced, jarTotal = 0, onClose }) {
+export function DevHud({ mode, target, setTarget, onForce, onAutoFinish, onSimulateFull = null, fps, onFps, countForced, onCountForced, jarTotal = 0, dark = false, onTheme = null, onClose }) {
   return (
-    <aside aria-label="Developer test HUD" className="fixed bottom-4 left-4 z-40 w-80 rounded-soft border border-field bg-surface p-4 t-small text-ink">
-      <div className="mb-3 flex items-start justify-between gap-3 border-b border-line pb-3">
-        <div>
-          <p className="font-semibold">Developer HUD</p>
-          <p className="text-ink-muted">Simulated runs are labeled and never saved.</p>
-        </div>
-        <button type="button" onClick={onClose} className="min-h-9 rounded-tight px-1 font-semibold text-accent underline-offset-4 hover:underline">
+    <aside
+      aria-label="Developer test HUD"
+      className="fixed bottom-2 left-2 z-40 max-h-[calc(100dvh-1rem)] w-80 overflow-y-auto border border-current bg-[Canvas] p-2 font-mono text-xs text-[CanvasText]"
+    >
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-bold">DEV HUD · {MODE_NAMES[mode] || mode}</span>
+        <button type="button" onClick={onClose} className={btn}>
           Hide
         </button>
       </div>
+      <p>Simulated runs are labeled and never saved.</p>
 
-      <div className="space-y-4">
-        <label className="flex items-center justify-between gap-3">
-          <span>
-            <span className="block font-semibold">FPS counter</span>
-            <span className="block text-ink-muted">Stays on screen after Hide.</span>
-          </span>
-          <input type="checkbox" role="switch" className="switch" checked={fps} onChange={(e) => onFps(e.target.checked)} />
+      <div className={`${row} mt-2`}>
+        <label className="flex items-center gap-1">
+          <input type="checkbox" role="switch" checked={fps} onChange={(e) => onFps(e.target.checked)} />
+          FPS counter
         </label>
-
-        <div className="border-t border-line pt-3">
-          <p className="mb-2 text-ink-muted">This question ({MODE_NAMES[mode] || mode})</p>
-          <label className="mb-2 flex items-center justify-between gap-3">
-            <span>
-              <span className="block font-semibold">Forced answers count</span>
-              <span className="block text-ink-muted">{countForced ? 'Saved like real answers: they count in your progress.' : 'Off: the run is labeled Simulated and not saved.'}</span>
-            </span>
-            <input type="checkbox" role="switch" className="switch" checked={countForced} onChange={(e) => onCountForced(e.target.checked)} />
-          </label>
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" className={btn} onClick={() => onForce(true)}>
-              <Check aria-hidden="true" size={16} strokeWidth={2.75} className="text-success" />
-              Force right
-            </button>
-            <button type="button" className={btn} onClick={() => onForce(false)}>
-              <X aria-hidden="true" size={16} strokeWidth={2.75} className="text-error" />
-              Force wrong
-            </button>
-          </div>
-        </div>
-
-        {mode === 'INFINITE' && <JarControls real={jarTotal} />}
-
-        <div className="border-t border-line pt-3">
-          <p className="mb-2 text-ink-muted">Finish a {SPRINT_COUNT}-question sprint with a set score</p>
-          <div className="mb-2 grid grid-cols-2 gap-2">
-            <button type="button" className={btn} onClick={() => onAutoFinish(26)}>
-              Strong, 26 of {SPRINT_COUNT}
-            </button>
-            <button type="button" className={btn} onClick={() => onAutoFinish(18)}>
-              Mixed, 18 of {SPRINT_COUNT}
-            </button>
-          </div>
-          <div className="flex items-center gap-2">
-            <label className="sr-only" htmlFor="dev-score">
-              Custom score
-            </label>
-            <input
-              id="dev-score"
-              type="number"
-              min="0"
-              max={SPRINT_COUNT}
-              value={target}
-              onChange={(e) => setTarget(e.target.value)}
-              className="min-h-9 w-16 rounded-tight border border-field bg-surface px-2 text-center tnum"
-            />
-            <button type="button" className={`${base} flex-1 bg-accent text-accent-contrast`} onClick={() => onAutoFinish(null)}>
-              Simulate {target} of {SPRINT_COUNT}
-            </button>
-          </div>
-          {onSimulateFull && (
-            <button type="button" className={`${btn} mt-2 w-full`} onClick={onSimulateFull}>
-              Full HSPT test at the same rate
-            </button>
-          )}
-        </div>
+        {onTheme && (
+          <button type="button" className={btn} onClick={onTheme}>
+            {dark ? 'Light theme' : 'Dark theme'}
+          </button>
+        )}
       </div>
+
+      <p className={head}>This question</p>
+      <label className="flex items-center gap-1">
+        <input type="checkbox" role="switch" checked={countForced} onChange={(e) => onCountForced(e.target.checked)} />
+        Forced answers count
+      </label>
+      <p>{countForced ? 'On: saved like real answers.' : 'Off: labeled Simulated, not saved.'}</p>
+      <div className={`${row} mt-1`}>
+        <button type="button" className={btn} onClick={() => onForce(true)}>
+          Force right
+        </button>
+        <button type="button" className={btn} onClick={() => onForce(false)}>
+          Force wrong
+        </button>
+      </div>
+
+      {mode === 'INFINITE' && <JarControls real={jarTotal} />}
+
+      <p className={head}>Sprint ({SPRINT_COUNT} questions) with a set score</p>
+      <div className={row}>
+        <button type="button" className={btn} onClick={() => onAutoFinish(26)}>
+          Strong, 26 of {SPRINT_COUNT}
+        </button>
+        <button type="button" className={btn} onClick={() => onAutoFinish(18)}>
+          Mixed, 18 of {SPRINT_COUNT}
+        </button>
+        <button type="button" className={btn} onClick={() => onAutoFinish(SPRINT_COUNT)}>
+          Perfect
+        </button>
+        <button type="button" className={btn} onClick={() => onAutoFinish(0)}>
+          Zero
+        </button>
+      </div>
+      <div className={`${row} mt-1 items-center`}>
+        <label htmlFor="dev-score">Score</label>
+        <input
+          id="dev-score"
+          type="number"
+          min="0"
+          max={SPRINT_COUNT}
+          value={target}
+          onChange={(e) => setTarget(e.target.value)}
+          className="w-14 border border-current bg-transparent px-1 py-1"
+        />
+        <button type="button" className={btn} onClick={() => onAutoFinish(null)}>
+          Simulate {target} of {SPRINT_COUNT}
+        </button>
+      </div>
+      {onSimulateFull && (
+        <button type="button" className={`${btn} mt-1`} onClick={onSimulateFull}>
+          Full HSPT test at the same rate
+        </button>
+      )}
     </aside>
   );
 }
 
+const SOUNDS = [
+  ['Plink', () => plink(0.8, 0, Math.random())],
+  ['Clink', () => clink(0.8, 0, Math.random())],
+  ['Thread tick', () => threadTick(0.6)],
+  ['Seal click', sealClick],
+  ['Cap tink', metalTink],
+];
+
 /**
  * The marble jar beside Practice, for testing: a test offset on top of the real count of right
- * answers (never saved; Reset puts it back to the real count), the lid, a stir test, and a live
- * readout from the scene. +1 drops a marble from the top of the window (when the jar's mouth is
- * on screen); +5 and more drop in at the mouth. Force right with "Forced answers count" on adds
- * real marbles too.
+ * answers (never saved; "Real count" puts it back), marbles of a chosen subject, the lid, turning,
+ * a stir test, the quality tier, a scene reload, each sound, and a live readout from the scene.
+ * Up to three new marbles fall from the top of the window (when the jar's mouth is on screen);
+ * more at once drop in at the mouth. Force right with "Forced answers count" on adds real marbles.
  */
 function JarControls({ real }) {
   const offset = useJarStore((s) => s.offset);
+  const testLog = useJarStore((s) => s.testLog);
+  const tierWant = useJarStore((s) => s.tierWant);
   const info = useJarStore((s) => s.info);
   const shown = Math.max(0, real + offset);
-  const setShown = (total) => jarStore.set({ offset: Math.max(0, total) - real });
-  const small = `${base} border border-line bg-surface px-2 hover:border-field`;
+  const here = inJar(shown);
+  // Test marbles keep their chosen subjects while the count only grows; going down clears them.
+  const setShown = (total, letters = '') => {
+    const next = Math.max(0, total) - real;
+    jarStore.set({ offset: next, testLog: next > offset && offset >= 0 ? (testLog.padEnd(offset, '?') + letters).slice(0, next) : '' });
+  };
   const sealedNow = info ? info.lid === 'sealed' || info.lid === 'closing' : false;
+  const bump = (key) => jarStore.set((s) => ({ [key]: s[key] + 1 }));
   return (
-    <div className="border-t border-line pt-3" data-jar-hud="">
-      <p className="mb-1 text-ink-muted">Marble jar (test count, never saved)</p>
-      <p className="mb-2 tnum" data-jar-readout="">
-        {real} real {offset >= 0 ? '+' : '-'} {Math.abs(offset)} test: {inJar(shown)} of {CAPACITY} in jar {jarNumber(shown)}
-        {info ? `. ${info.landed} landed of ${info.count}, ${info.resting ? 'resting' : 'moving'}, lid ${info.lid}, ${info.falls} fell, tier ${info.tier}` : '. Not loaded'}
+    <div data-jar-hud="">
+      <p className={head}>Marble jar (test count, never saved)</p>
+      <p className="tnum" data-jar-readout="">
+        {real} real {offset >= 0 ? '+' : '-'} {Math.abs(offset)} test = {here}/{CAPACITY} in jar {jarNumber(shown)}
+        {info ? `. ${info.landed} landed of ${info.count}, ${info.resting ? 'resting' : 'moving'}, lid ${info.lid}, ${info.falls} fell, tier ${info.tier}${tierWant == null ? ' (auto)' : ' (held)'}, ${info.frames} frames` : '. Not loaded'}
       </p>
-      <div className="grid grid-cols-4 gap-2">
-        <button type="button" className={small} onClick={() => setShown(shown + 1)} aria-label="+1, one marble dropped from the top">
+
+      <p className="mt-2">Add</p>
+      <div className={row}>
+        <button type="button" className={btn} onClick={() => setShown(shown + 1)} aria-label="+1, one marble dropped from the top">
           +1
         </button>
-        <button type="button" className={small} onClick={() => setShown(shown + 5)}>
+        <button type="button" className={btn} onClick={() => setShown(shown + 3)}>
+          +3
+        </button>
+        <button type="button" className={btn} onClick={() => setShown(shown + 5)}>
           +5
         </button>
-        <button type="button" className={`${small} col-span-2`} onClick={() => setShown(jarNumber(shown) * CAPACITY)}>
-          Fill jar
-        </button>
-        <button type="button" className={`${small} col-span-2`} onClick={() => setShown(0)}>
-          Empty
-        </button>
-        <button type="button" className={`${small} col-span-2`} onClick={() => jarStore.set((s) => ({ turnSeq: s.turnSeq + 1 }))}>
-          Turn over
-        </button>
-        <button type="button" className={`${small} col-span-2`} onClick={() => jarStore.set((s) => ({ lidSeq: s.lidSeq + 1, lidWant: sealedNow ? 'open' : 'sealed' }))}>
-          {sealedNow ? 'Open lid' : 'Close lid'}
-        </button>
-        <button type="button" className={`${small} col-span-2`} onClick={() => jarStore.set((s) => ({ stirSeq: s.stirSeq + 1 }))}>
-          Stir test
+        <button type="button" className={btn} onClick={() => setShown(shown + 10)}>
+          +10
         </button>
       </div>
-      <button type="button" className={`${btn} mt-2 w-full`} onClick={() => jarStore.set({ offset: 0 })} disabled={offset === 0}>
-        Back to the real count
-      </button>
+      <div className={`${row} mt-1`}>
+        {SUBJECTS.map((sub) => (
+          <button key={sub.key} type="button" className={`${btn} flex items-center gap-1`} onClick={() => setShown(shown + 1, sub.key)}>
+            <span aria-hidden="true" className="inline-block size-2.5 rounded-full border border-current" style={{ background: `var(--marble-${sub.name.toLowerCase()})` }} />+{sub.name}
+          </button>
+        ))}
+      </div>
+
+      <p className="mt-2">Count</p>
+      <div className={row}>
+        <button type="button" className={btn} onClick={() => setShown(shown - here + CAPACITY - 1)} disabled={here === CAPACITY - 1}>
+          One short of full
+        </button>
+        <button type="button" className={btn} onClick={() => setShown(jarNumber(shown) * CAPACITY)}>
+          Fill jar
+        </button>
+        <button type="button" className={btn} onClick={() => setShown(jarNumber(shown) * CAPACITY + 1)}>
+          Next jar
+        </button>
+        <button type="button" className={btn} onClick={() => setShown(0)}>
+          Empty
+        </button>
+        <button type="button" className={btn} onClick={() => jarStore.set({ offset: 0, testLog: '' })} disabled={offset === 0}>
+          Real count
+        </button>
+      </div>
+
+      <p className="mt-2">Act</p>
+      <div className={row}>
+        <button type="button" className={btn} onClick={() => jarStore.set((s) => ({ lidSeq: s.lidSeq + 1, lidWant: sealedNow ? 'open' : 'sealed' }))}>
+          {sealedNow ? 'Open lid' : 'Close lid'}
+        </button>
+        <button type="button" className={btn} onClick={() => bump('turnSeq')}>
+          Turn over
+        </button>
+        <button type="button" className={btn} onClick={() => bump('stirSeq')}>
+          Stir test
+        </button>
+        <button type="button" className={btn} onClick={() => bump('reloadSeq')}>
+          Reload scene
+        </button>
+      </div>
+
+      <p className="mt-2">Quality tier</p>
+      <div className={row} role="group" aria-label="Quality tier">
+        {[null, 0, 1, 2].map((t) => (
+          <button key={String(t)} type="button" className={btn} aria-pressed={tierWant === t} onClick={() => jarStore.set({ tierWant: t })}>
+            {tierWant === t ? '[x] ' : ''}
+            {t == null ? 'Auto' : `Tier ${t}`}
+          </button>
+        ))}
+      </div>
+
+      <p className="mt-2">Sounds (silent while the jar's sound is off)</p>
+      <div className={row}>
+        {SOUNDS.map(([name, play]) => (
+          <button key={name} type="button" className={btn} onClick={play}>
+            {name}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -217,7 +285,7 @@ export function FpsMeter() {
       ref={ref}
       aria-hidden="true"
       data-fps-meter=""
-      className="pointer-events-none fixed left-1/2 top-1 z-50 -translate-x-1/2 whitespace-nowrap rounded-tight border border-field bg-surface px-2 py-0.5 font-mono text-xs text-ink tnum"
+      className="pointer-events-none fixed left-1/2 top-1 z-50 -translate-x-1/2 whitespace-nowrap border border-current bg-[Canvas] px-2 py-0.5 font-mono text-xs text-[CanvasText] tnum"
     >
       measuring...
     </div>

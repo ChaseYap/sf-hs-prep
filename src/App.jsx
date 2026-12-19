@@ -547,6 +547,8 @@ export default function App() {
                 countForced={countForced}
                 onCountForced={toggleCountForced}
                 jarTotal={progress.marbleTotal}
+                dark={theme.dark}
+                onTheme={theme.toggle}
                 onClose={() => setHudOpen(false)}
               />
             </Suspense>

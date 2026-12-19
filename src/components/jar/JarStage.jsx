@@ -73,7 +73,9 @@ export function JarStage({ total, log = '', counts = {}, exam = 'HSPT', compact 
   const offset = useJarOffset();
   const shown = Math.max(0, total + offset);
   const count = inJar(shown);
-  const subjects = useMemo(() => jarSubjects(total, log, counts, offset), [total, log, counts, offset]);
+  const testLog = useJarStore((s) => (devHudEnabled() ? s.testLog : ''));
+  const reloadSeq = useJarStore((s) => s.reloadSeq);
+  const subjects = useMemo(() => jarSubjects(total, log, counts, offset, testLog), [total, log, counts, offset, testLog]);
   const [status, setStatus] = useState(() => ({ lid: count === CAPACITY ? 'sealed' : 'open', pending: 0 }));
   const liveScene = ready && !failed;
   // A marble counts once it lands: the caption waits for the scene's marbles still on their way.
@@ -156,7 +158,7 @@ export function JarStage({ total, log = '', counts = {}, exam = 'HSPT', compact 
         data-cursor-label={open ? 'Close' : 'Turn'}
       >
         {live && !failed && (
-          <SceneBoundary onError={onError}>
+          <SceneBoundary key={reloadSeq} onError={onError}>
             <Suspense fallback={null}>
               <JarScene
                 stageRef={stageRef}
